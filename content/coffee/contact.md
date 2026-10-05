@@ -1,4 +1,4 @@
-# [COFFEE BRAND]: Contact
+# Dripster Coffee Co.: Contact
 
 ## Hero
 
@@ -16,7 +16,7 @@
 
 **Roastery address:**
 Unit 4, [Street Name]
-[Town]
+New Orleans
 [Postcode]
 
 Please note the roastery isn't open to the public, but we hold open days a few times a year. Join the newsletter to hear about the next one.

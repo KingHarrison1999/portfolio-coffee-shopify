@@ -1,4 +1,4 @@
-# [COFFEE BRAND]: About
+# Dripster Coffee Co.: About
 
 ## Hero
 
@@ -10,7 +10,7 @@
 
 ## Our story
 
-[COFFEE BRAND] began in 2019 with a second-hand 1kg roaster and a garage that smelt permanently of toast. We were home brewers who wanted to know why some coffees tasted of fruit and others tasted of nothing much at all.
+Dripster Coffee Co. began in 2019 with a second-hand 1kg roaster and a garage that smelt permanently of toast. We were home brewers who wanted to know why some coffees tasted of fruit and others tasted of nothing much at all.
 
 The answer, it turned out, was mostly about where the coffee came from and how fresh it was when it reached the cup. So we started buying better green coffee, roasting it carefully and giving it to friends. Friends told their friends, a few local cafés asked for wholesale, and in 2022 we moved into a proper roastery.
 

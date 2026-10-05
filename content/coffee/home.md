@@ -1,4 +1,4 @@
-# [COFFEE BRAND]: Homepage
+# Dripster Coffee Co.: Homepage
 
 ## Hero
 

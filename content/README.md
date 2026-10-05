@@ -1,8 +1,8 @@
 # Placeholder content
 
-Placeholder copy for the [COFFEE BRAND] site. Replace the `[COFFEE BRAND]` and address placeholders before going live. The phone number is in Ofcom's reserved drama range (01632 960xxx), and all email addresses use the `.example` domain, so neither will reach a real person.
+Placeholder copy for the Dripster Coffee Co. site. Replace the address placeholders in `coffee/contact.md` before going live. The phone number is in Ofcom's reserved drama range (01632 960xxx), and all email addresses use the `.example` domain, so neither will reach a real person.
 
-## coffee/ ([COFFEE BRAND])
+## coffee/ (Dripster Coffee Co.)
 
 | File           | Contents                                       |
 | -------------- | ---------------------------------------------- |
