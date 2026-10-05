@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-coffee-shopify",
+  "private": true,
+  "description": "Custom Shopify theme for [COFFEE BRAND], built on Dawn",
+  "scripts": {
+    "dev": "shopify theme dev",
+    "check": "shopify theme check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@shopify/prettier-plugin-liquid": "^1.5.0",
+    "prettier": "^3.3.0"
+  }
+}

@@ -1,0 +1,10 @@
+name: Theme Check
+on: [push, pull_request]
+jobs:
+  theme-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shopify/theme-check-action@v2
+        with:
+          token: ${{ github.token }}

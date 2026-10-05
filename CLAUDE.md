@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+## Project
+
+A custom Shopify theme for [COFFEE BRAND], a UK specialty coffee roaster. It is a portfolio piece built on Shopify's Dawn theme (v16.0.0). Dawn's git history was removed, so this repo does not track upstream.
+
+## Design
+
+The design comes from a Figma file. Link: _to be added_.
+
+- Treat the Figma file as the source of truth for layout, spacing, type and colour.
+- Map design tokens (colours, fonts, spacing) to theme settings in `config/settings_schema.json` and Dawn's colour schemes where possible, not hardcoded values.
+
+## Rules
+
+1. **Every section must stay editable in the Shopify theme editor.**
+   - All merchant-facing content (text, images, links, colours, toggles) goes in the section `{% schema %}` as settings or blocks. Never hardcode copy or images in Liquid.
+   - Give every section a `presets` entry so it can be added from the editor, unless it is a fixed section on purpose.
+   - Use blocks for repeatable items so merchants can add, remove and reorder them.
+   - Include `{{ block.shopify_attributes }}` on block wrappers so the editor can select them.
+   - Any JavaScript must handle the editor events (`shopify:section:load`, `shopify:section:unload`, `shopify:block:select`) so sections work after being re-rendered in the editor.
+2. **UK English** everywhere: copy, setting labels, comments and docs (colour, favourite, organise, centre, licence as a noun).
+3. **No em dashes** (the long dash character) in any copy, labels, comments or docs. Use a comma, colon, full stop or brackets instead.
+
+## Conventions
+
+- Prefer creating new files (for example `sections/cb-hero.liquid`, `assets/cb-*.css`) over heavily editing Dawn's core files. This keeps the custom work easy to find.
+- Put translatable strings in `locales/en.default.json` and schema labels in `locales/en.default.schema.json`.
+- Run `npm run check` (Theme Check) and `npm run format` before committing.
+- Preview locally with `shopify theme dev`.
