@@ -10,50 +10,15 @@
             "link": "/collections/coffee"
           }
         },
-        "category_subscriptions": {
-          "type": "category",
-          "settings": {
-            "label": "Subscriptions",
-            "link": "/collections/subscriptions"
-          }
-        },
         "category_tasting_sets": {
           "type": "category",
           "settings": {
             "label": "Tasting sets",
             "link": "/collections/tasting-sets"
           }
-        },
-        "category_open_days": {
-          "type": "category",
-          "settings": {
-            "label": "Open days",
-            "link": "/collections/open-days"
-          }
-        },
-        "category_brewing_kit": {
-          "type": "category",
-          "settings": {
-            "label": "Brewing kit",
-            "link": "/collections/brewing-kit"
-          }
-        },
-        "category_merch": {
-          "type": "category",
-          "settings": {
-            "label": "Merch",
-            "link": "/collections/merch"
-          }
         }
       },
-      "block_order": [
-        "category_coffee",
-        "category_subscriptions",
-        "category_tasting_sets",
-        "category_open_days",
-        "category_brewing_kit",
-        "category_merch"
-      ],
+      "block_order": ["category_coffee", "category_tasting_sets"],
       "settings": {
         "heading": "",
         "show_heading": false,
