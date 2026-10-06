@@ -1,6 +1,28 @@
 {
   "sections": {
-    "cb_product_carousel": {
+    "hero": {
+      "type": "cb-hero",
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "video": "",
+        "overlay_opacity": 30,
+        "height_desktop": 560,
+        "height_mobile": 360,
+        "color_scheme": "scheme-5",
+        "heading": "",
+        "heading_size": "h1",
+        "text": "We buy green coffee from farms we know, roast it in small batches every week and post it to you within days of roasting.",
+        "button_label_1": "Shop coffee",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Our story",
+        "button_link_2": "",
+        "tagline": "Small-batch coffee, roasted in the UK",
+        "tagline_accent": true,
+        "strap_color_scheme": "scheme-3"
+      }
+    },
+    "core_range": {
       "type": "cb-product-carousel",
       "settings": {
         "heading": "This week's coffees",
@@ -17,74 +39,33 @@
         "quick_add": "none",
         "color_scheme": "scheme-1",
         "decorative_shape": "circle-right",
+        "background_image": "",
         "padding_top": 64,
         "padding_bottom": 64
       }
     },
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": ["heading", "button"],
+    "reserve_range": {
+      "type": "cb-product-carousel",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
+        "heading": "Single origins",
+        "intro": "",
+        "button_label": "See all coffee",
+        "button_link": "",
+        "collection": "",
         "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "show_tasting_notes": true,
+        "image_ratio": "square",
+        "show_secondary_image": false,
         "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "color_scheme": "scheme-4",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 64,
+        "padding_bottom": 80
       }
     }
   },
-  "order": ["cb_product_carousel", "image_banner", "featured_collection"]
+  "order": ["hero", "core_range", "reserve_range"]
 }

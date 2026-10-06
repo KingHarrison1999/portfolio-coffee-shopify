@@ -1,0 +1,330 @@
+{% comment %}
+  Dripster hero: full-width image or background video with optional overlay text and buttons,
+  and a tagline strap underneath (overlaid on the media on mobile).
+  Styles live in assets/cb-hero.css. The only script is the video pause control below.
+{% endcomment %}
+
+{{ 'cb-hero.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign has_video = false
+  if section.settings.video != blank
+    assign has_video = true
+  endif
+  assign overlay_opacity = section.settings.overlay_opacity | divided_by: 100.0
+  assign has_content = false
+  if section.settings.heading != blank or section.settings.text != blank or section.settings.button_label_1 != blank or section.settings.button_label_2 != blank
+    assign has_content = true
+  endif
+-%}
+
+{%- style -%}
+  #CbHero-{{ section.id }} {
+    --cb-hero-height-mobile: {{ section.settings.height_mobile }}px;
+    --cb-hero-height-desktop: {{ section.settings.height_desktop }}px;
+    --cb-hero-overlay-opacity: {{ overlay_opacity }};
+  }
+{%- endstyle -%}
+
+<div
+  id="CbHero-{{ section.id }}"
+  class="cb-hero{% if has_content %} cb-hero--has-content{% endif %}{% if section.settings.tagline != blank %} cb-hero--has-tagline{% endif %}"
+>
+  <div class="cb-hero__media color-{{ section.settings.color_scheme }} gradient">
+    {%- if has_video -%}
+      <cb-hero-video class="cb-hero__video">
+        {{
+          section.settings.video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            controls: false,
+            playsinline: true,
+            preload: 'metadata',
+            image_size: '2400x'
+        }}
+        <button type="button" class="cb-hero__video-toggle focus-inset" aria-pressed="false">
+          <span class="cb-hero__video-label cb-hero__video-label--pause">
+            {{- 'sections.cb_hero.pause_video' | t -}}
+          </span>
+          <span class="cb-hero__video-label cb-hero__video-label--play">
+            {{- 'sections.cb_hero.play_video' | t -}}
+          </span>
+        </button>
+      </cb-hero-video>
+    {%- elsif section.settings.image != blank -%}
+      {%- liquid
+        assign image_mobile = section.settings.image_mobile | default: section.settings.image
+        assign image_alt = section.settings.image.alt | escape
+      -%}
+      <picture class="cb-hero__picture">
+        <source
+          media="(max-width: 749px)"
+          srcset="
+            {{ image_mobile | image_url: width: 750 }} 750w,
+            {{ image_mobile | image_url: width: 1100 }} 1100w,
+            {{ image_mobile | image_url: width: 1500 }} 1500w
+          "
+          sizes="100vw"
+        >
+        {{
+          section.settings.image
+          | image_url: width: 3000
+          | image_tag:
+            class: 'cb-hero__image',
+            widths: '750, 1100, 1500, 2000, 2400, 3000',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: image_alt
+        }}
+      </picture>
+    {%- endif -%}
+
+    {%- if has_video or section.settings.image != blank -%}
+      <div class="cb-hero__overlay" aria-hidden="true"></div>
+    {%- endif -%}
+
+    {%- if has_content -%}
+      <div class="cb-hero__content page-width">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cb-hero__heading {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="cb-hero__text">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+          <div class="cb-hero__buttons">
+            {%- if section.settings.button_label_1 != blank -%}
+              <a
+                {% if section.settings.button_link_1 != blank %}
+                  href="{{ section.settings.button_link_1 }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="button cb-button--accent"
+              >
+                {{- section.settings.button_label_1 | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_label_2 != blank -%}
+              <a
+                {% if section.settings.button_link_2 != blank %}
+                  href="{{ section.settings.button_link_2 }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="button button--secondary"
+              >
+                {{- section.settings.button_label_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.tagline != blank -%}
+    <div class="cb-hero__strap color-{{ section.settings.strap_color_scheme }} gradient">
+      <p class="cb-hero__tagline cb-tagline{% if section.settings.tagline_accent %} cb-hero__tagline--accent{% endif %}">
+        {{ section.settings.tagline | escape }}
+      </p>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if has_video -%}
+  <script>
+    if (!customElements.get('cb-hero-video')) {
+      // Pauses the background video for visitors who prefer reduced motion and adds a pause/play toggle.
+      // As a custom element it re-initialises itself when the theme editor re-renders the section.
+      customElements.define(
+        'cb-hero-video',
+        class CbHeroVideo extends HTMLElement {
+          connectedCallback() {
+            this.video = this.querySelector('video');
+            this.button = this.querySelector('.cb-hero__video-toggle');
+            if (!this.video || !this.button) return;
+
+            this.onClick = () => (this.video.paused ? this.play() : this.pause());
+            this.button.addEventListener('click', this.onClick);
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.pause();
+          }
+
+          disconnectedCallback() {
+            if (this.button && this.onClick) this.button.removeEventListener('click', this.onClick);
+          }
+
+          play() {
+            this.video.play();
+            this.button.setAttribute('aria-pressed', 'false');
+          }
+
+          pause() {
+            this.video.pause();
+            this.button.setAttribute('aria-pressed', 'true');
+          }
+        },
+      );
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.cb_hero.name",
+  "tag": "section",
+  "class": "section cb-hero-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.cb_hero.settings.header__media.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.cb_hero.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "t:sections.cb_hero.settings.image_mobile.label",
+      "info": "t:sections.cb_hero.settings.image_mobile.info"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.cb_hero.settings.video.label",
+      "info": "t:sections.cb_hero.settings.video.info"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "label": "t:sections.cb_hero.settings.overlay_opacity.label"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 560,
+      "label": "t:sections.cb_hero.settings.height_desktop.label"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 160,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
+      "default": 360,
+      "label": "t:sections.cb_hero.settings.height_mobile.label",
+      "info": "t:sections.cb_hero.settings.height_mobile.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.cb_hero.settings.color_scheme.label",
+      "default": "scheme-5"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_hero.settings.header__content.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.cb_hero.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.cb_hero.settings.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.cb_hero.settings.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.cb_hero.settings.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.cb_hero.settings.heading_size.label"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "default": "We buy green coffee from farms we know, roast it in small batches every week and post it to you within days of roasting.",
+      "label": "t:sections.cb_hero.settings.text.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "default": "Shop coffee",
+      "label": "t:sections.cb_hero.settings.button_label_1.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "t:sections.cb_hero.settings.button_link_1.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "default": "Our story",
+      "label": "t:sections.cb_hero.settings.button_label_2.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.cb_hero.settings.button_link_2.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_hero.settings.header__strap.content"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "default": "Small-batch coffee, roasted in the UK",
+      "label": "t:sections.cb_hero.settings.tagline.label",
+      "info": "t:sections.cb_hero.settings.tagline.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "tagline_accent",
+      "default": true,
+      "label": "t:sections.cb_hero.settings.tagline_accent.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "strap_color_scheme",
+      "label": "t:sections.cb_hero.settings.strap_color_scheme.label",
+      "default": "scheme-3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_hero.presets.name"
+    }
+  ]
+}
+{% endschema %}

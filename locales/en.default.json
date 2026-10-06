@@ -379,6 +379,10 @@
     "cb_footer": {
       "copyright": "© {{ year }} {{ shop_name }}",
       "social_empty": "Add your social media links under Theme settings > Social media."
+    },
+    "cb_hero": {
+      "pause_video": "Pause video",
+      "play_video": "Play video"
     }
   },
   "localization": {

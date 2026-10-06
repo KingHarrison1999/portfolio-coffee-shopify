@@ -1,0 +1,154 @@
+/* Dripster hero (sections/cb-hero.liquid) */
+
+.cb-hero {
+  position: relative;
+}
+
+.cb-hero__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cb-hero-height-mobile);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cb-hero__picture,
+.cb-hero__video,
+.cb-hero__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.cb-hero__picture,
+.cb-hero__video {
+  z-index: -2;
+}
+
+.cb-hero__image,
+.cb-hero__video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb-hero__overlay {
+  z-index: -1;
+  background-color: rgb(var(--color-background));
+  opacity: var(--cb-hero-overlay-opacity);
+}
+
+/* Overlay text and buttons */
+
+.cb-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  text-align: center;
+}
+
+.cb-hero__heading {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-hero__text {
+  margin: 0;
+  max-width: 56rem;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+/* Tagline strap: a bar under the media on desktop, laid over the bottom of the media on mobile */
+
+.cb-hero__strap {
+  padding: 1.4rem 1.5rem;
+  text-align: center;
+}
+
+.cb-hero__tagline {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-hero__tagline--accent {
+  color: var(--cb-color-yellow);
+}
+
+@media screen and (max-width: 749px) {
+  .cb-hero--has-tagline .cb-hero__media {
+    padding-bottom: 6rem;
+  }
+
+  .cb-hero--has-tagline .cb-hero__strap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding-top: 2.4rem;
+    background: linear-gradient(to top, rgb(var(--color-background)) 40%, rgba(var(--color-background), 0));
+  }
+}
+
+/* Background video pause control */
+
+.cb-hero__video-toggle {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1;
+  padding: 0.6rem 1.2rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.6);
+  background: rgba(var(--color-background), 0.6);
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cb-hero__video-toggle[aria-pressed='false'] .cb-hero__video-label--play,
+.cb-hero__video-toggle[aria-pressed='true'] .cb-hero__video-label--pause {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .cb-hero--has-tagline .cb-hero__video-toggle {
+    top: 1.5rem;
+    bottom: auto;
+  }
+}
+
+/* Desktop */
+
+@media screen and (min-width: 750px) {
+  .cb-hero__media {
+    min-height: var(--cb-hero-height-desktop);
+  }
+
+  .cb-hero__content {
+    gap: 2.4rem;
+  }
+
+  .cb-hero__text {
+    font-size: 1.8rem;
+  }
+
+  .cb-hero__strap {
+    padding: 1.6rem 5rem;
+  }
+}

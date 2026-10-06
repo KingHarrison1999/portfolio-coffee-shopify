@@ -3655,6 +3655,88 @@
       "presets": {
         "name": "Product carousel"
       }
+    },
+    "cb_hero": {
+      "name": "Hero",
+      "settings": {
+        "header__media": {
+          "content": "Media"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "image_mobile": {
+          "label": "Mobile image",
+          "info": "Optional. Leave blank to use the main image."
+        },
+        "video": {
+          "label": "Background video",
+          "info": "Plays muted on a loop and replaces the image. Visitors can pause it."
+        },
+        "overlay_opacity": {
+          "label": "Overlay opacity"
+        },
+        "height_desktop": {
+          "label": "Height on desktop"
+        },
+        "height_mobile": {
+          "label": "Height on mobile",
+          "info": "The section grows taller if the text needs more room."
+        },
+        "color_scheme": {
+          "label": "Media colour scheme"
+        },
+        "header__content": {
+          "content": "Text and buttons"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Medium"
+          },
+          "options__3": {
+            "label": "Large"
+          }
+        },
+        "text": {
+          "label": "Text"
+        },
+        "button_label_1": {
+          "label": "First button label"
+        },
+        "button_link_1": {
+          "label": "First button link"
+        },
+        "button_label_2": {
+          "label": "Second button label"
+        },
+        "button_link_2": {
+          "label": "Second button link"
+        },
+        "header__strap": {
+          "content": "Tagline strap"
+        },
+        "tagline": {
+          "label": "Tagline",
+          "info": "Shown in the strap under the hero. Leave blank to hide the strap."
+        },
+        "tagline_accent": {
+          "label": "Use yellow accent for the tagline",
+          "info": "Turn off if the strap uses a light colour scheme."
+        },
+        "strap_color_scheme": {
+          "label": "Strap colour scheme"
+        }
+      },
+      "presets": {
+        "name": "Hero"
+      }
     }
   }
 }
