@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -c ' *)",
+      "Bash(git *)",
+      "Bash(py *)",
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(shopify *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(mkdir *)",
+      "Bash(mv *)",
+      "Bash(cp *)"
+    ],
+    "ask": ["Bash(rm *)", "Bash(rmdir *)", "Bash(find * -delete*)", "Bash(find * -exec rm*)"]
+  }
+}
