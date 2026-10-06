@@ -3737,6 +3737,136 @@
       "presets": {
         "name": "Hero"
       }
+    },
+    "cb_feature_banner": {
+      "name": "Feature banner",
+      "settings": {
+        "content_position": {
+          "label": "Text position on desktop",
+          "options__1": {
+            "label": "Top"
+          },
+          "options__2": {
+            "label": "Middle"
+          },
+          "options__3": {
+            "label": "Bottom"
+          }
+        },
+        "heading_size": {
+          "label": "Heading size",
+          "options__1": {
+            "label": "Medium"
+          },
+          "options__2": {
+            "label": "Large"
+          }
+        },
+        "overlay_opacity": {
+          "label": "Image overlay opacity"
+        },
+        "height_desktop": {
+          "label": "Image height on desktop"
+        },
+        "height_mobile": {
+          "label": "Image height on mobile"
+        },
+        "color_scheme": {
+          "label": "Text colour scheme",
+          "info": "Sets the text colour over the image, and the panel behind the text on mobile."
+        },
+        "controls_color_scheme": {
+          "label": "Arrows strip colour scheme"
+        },
+        "accessibility_label": {
+          "label": "Slideshow description",
+          "info": "Read by screen readers when the first slide has no heading."
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "image": {
+              "label": "Image"
+            },
+            "image_mobile": {
+              "label": "Mobile image",
+              "info": "Optional. Leave blank to use the main image."
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "button_label": {
+              "label": "Button label"
+            },
+            "button_link": {
+              "label": "Button link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Feature banner"
+      }
+    },
+    "cb_steps_with_image": {
+      "name": "Steps with image",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "illustration": {
+          "label": "Illustration",
+          "info": "Small decorative image beside the heading. A transparent PNG or SVG works best."
+        },
+        "intro": {
+          "label": "Intro"
+        },
+        "header__image": {
+          "content": "Image"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position on desktop",
+          "options__1": {
+            "label": "Right"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        },
+        "image_height_mobile": {
+          "label": "Image height on mobile"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        }
+      },
+      "blocks": {
+        "step": {
+          "name": "Step",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "text": {
+              "label": "Description"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Steps with image"
+      }
     }
   }
 }

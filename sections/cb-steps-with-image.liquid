@@ -1,0 +1,219 @@
+{% comment %}
+  Dripster steps with image: heading with an optional small illustration, a rule and intro, then a list of
+  steps (dot and label beside a description), next to a full-height image with a button over it.
+  On mobile the image comes first. Styles live in assets/cb-steps-with-image.css.
+{% endcomment %}
+
+{{ 'cb-steps-with-image.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #CbSteps-{{ section.id }} {
+    --cb-steps-image-height-mobile: {{ section.settings.image_height_mobile }}px;
+  }
+{%- endstyle -%}
+
+<div
+  id="CbSteps-{{ section.id }}"
+  class="cb-steps cb-steps--image-{{ section.settings.image_position }} color-{{ section.settings.color_scheme }} gradient"
+>
+  <div class="cb-steps__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2000
+        | image_tag:
+          class: 'cb-steps__image',
+          widths: '600, 900, 1200, 1600, 2000',
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          loading: 'lazy'
+      }}
+    {%- else -%}
+      {{ 'product-apparel-2' | placeholder_svg_tag: 'cb-steps__image placeholder-svg' }}
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <a
+        {% if section.settings.button_link != blank %}
+          href="{{ section.settings.button_link }}"
+        {% else %}
+          role="link" aria-disabled="true"
+        {% endif %}
+        class="button cb-button--accent cb-steps__button"
+      >
+        {{- section.settings.button_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div class="cb-steps__content">
+    <div class="cb-steps__header">
+      {%- if section.settings.illustration != blank -%}
+        {{
+          section.settings.illustration
+          | image_url: width: 400
+          | image_tag:
+            class: 'cb-steps__illustration',
+            widths: '150, 200, 300, 400',
+            sizes: '15rem',
+            loading: 'lazy',
+            alt: ''
+        }}
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cb-steps__heading cb-heading-caps">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    <hr class="cb-rule cb-steps__rule">
+
+    {%- if section.settings.intro != blank -%}
+      <div class="cb-steps__intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="cb-steps__list list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          <li class="cb-steps__step" {{ block.shopify_attributes }}>
+            <p class="cb-steps__label">
+              <span class="cb-steps__dot" aria-hidden="true"></span>
+              {{- block.settings.label | escape -}}
+            </p>
+            {%- if block.settings.text != blank -%}
+              <div class="cb-steps__text rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_steps_with_image.name",
+  "tag": "section",
+  "class": "section cb-steps-with-image-section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Never run out",
+      "label": "t:sections.cb_steps_with_image.settings.heading.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "illustration",
+      "label": "t:sections.cb_steps_with_image.settings.illustration.label",
+      "info": "t:sections.cb_steps_with_image.settings.illustration.info"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "t:sections.cb_steps_with_image.settings.intro.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_steps_with_image.settings.header__image.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.cb_steps_with_image.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:sections.cb_steps_with_image.settings.image_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.cb_steps_with_image.settings.image_position.options__2.label"
+        }
+      ],
+      "default": "right",
+      "label": "t:sections.cb_steps_with_image.settings.image_position.label"
+    },
+    {
+      "type": "range",
+      "id": "image_height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 380,
+      "label": "t:sections.cb_steps_with_image.settings.image_height_mobile.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Start a subscription",
+      "label": "t:sections.cb_steps_with_image.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cb_steps_with_image.settings.button_link.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "t:sections.cb_steps_with_image.blocks.step.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Step",
+          "label": "t:sections.cb_steps_with_image.blocks.step.settings.label.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.cb_steps_with_image.blocks.step.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_steps_with_image.presets.name",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "label": "Pick",
+            "text": "<p>Pick a coffee, or let us choose for you.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Decide",
+            "text": "<p>Decide how often it arrives.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "label": "Pause",
+            "text": "<p>Pause, skip or cancel whenever you like, with no fees and no fuss.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

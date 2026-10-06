@@ -65,7 +65,72 @@
         "padding_top": 64,
         "padding_bottom": 80
       }
+    },
+    "feature_banner": {
+      "type": "cb-feature-banner",
+      "blocks": {
+        "slide_brew_guides": {
+          "type": "slide",
+          "settings": {
+            "image": "",
+            "image_mobile": "",
+            "heading": "Getting the most from your beans",
+            "text": "Whether you use a cafetière, an AeroPress or an espresso machine, our brew guides walk you through the basics in a few minutes.",
+            "button_label": "Read the guides",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": ["slide_brew_guides"],
+      "settings": {
+        "content_position": "middle",
+        "heading_size": "h1",
+        "overlay_opacity": 25,
+        "height_desktop": 640,
+        "height_mobile": 300,
+        "color_scheme": "scheme-5",
+        "controls_color_scheme": "scheme-1",
+        "accessibility_label": "Featured"
+      }
+    },
+    "subscriptions": {
+      "type": "cb-steps-with-image",
+      "blocks": {
+        "step_pick": {
+          "type": "step",
+          "settings": {
+            "label": "Pick",
+            "text": "<p>Pick a coffee, or let us choose for you.</p>"
+          }
+        },
+        "step_decide": {
+          "type": "step",
+          "settings": {
+            "label": "Decide",
+            "text": "<p>Decide how often it arrives.</p>"
+          }
+        },
+        "step_pause": {
+          "type": "step",
+          "settings": {
+            "label": "Pause",
+            "text": "<p>Pause, skip or cancel whenever you like, with no fees and no fuss.</p>"
+          }
+        }
+      },
+      "block_order": ["step_pick", "step_decide", "step_pause"],
+      "settings": {
+        "heading": "Never run out",
+        "illustration": "",
+        "intro": "",
+        "image": "",
+        "image_position": "right",
+        "image_height_mobile": 380,
+        "button_label": "Start a subscription",
+        "button_link": "",
+        "color_scheme": "scheme-1"
+      }
     }
   },
-  "order": ["hero", "core_range", "reserve_range"]
+  "order": ["hero", "core_range", "reserve_range", "feature_banner", "subscriptions"]
 }
