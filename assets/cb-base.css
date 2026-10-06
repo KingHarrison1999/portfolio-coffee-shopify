@@ -1,0 +1,125 @@
+/*
+  Dripster base styles: shared tokens and utilities for the custom cb-* sections.
+  Brand colours and spacing come from snippets/cb-brand-variables.liquid (theme settings).
+  Fixed scales below (type sizes, space steps) match the layout reference. See BRAND.md.
+*/
+
+:root {
+  /* Space scale */
+  --cb-space-1: 0.4rem;
+  --cb-space-2: 0.8rem;
+  --cb-space-3: 1.6rem;
+  --cb-space-4: 2.4rem;
+  --cb-space-5: 4rem;
+  --cb-space-6: 6.4rem;
+  --cb-space-7: 9.6rem;
+
+  /* Type scale for custom elements (headings h0 to h6 use Dawn's heading scale setting) */
+  --cb-font-size-caps: 1.3rem;
+  --cb-font-size-label: 1.8rem;
+  --cb-font-size-tagline: 1.6rem;
+  --cb-letter-spacing-caps: 0.08em;
+  --cb-letter-spacing-tagline: 0.3em;
+
+  --cb-button-small-height: 3.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --cb-font-size-caps: 1.4rem;
+    --cb-font-size-label: 2.2rem;
+    --cb-font-size-tagline: 2.2rem;
+  }
+}
+
+/* Section spacing */
+
+.cb-section {
+  padding-top: var(--cb-section-spacing-mobile);
+  padding-bottom: var(--cb-section-spacing-mobile);
+}
+
+@media screen and (min-width: 750px) {
+  .cb-section {
+    padding-top: var(--cb-section-spacing-desktop);
+    padding-bottom: var(--cb-section-spacing-desktop);
+  }
+}
+
+/* Buttons: applies the brand button style to Dawn's buttons as well as custom ones */
+
+.button,
+.shopify-challenge__button,
+.customer button,
+button.shopify-payment-button__button--unbranded {
+  text-transform: var(--cb-buttons-text-transform);
+  letter-spacing: var(--cb-buttons-letter-spacing);
+  font-size: var(--cb-font-size-caps);
+}
+
+/* Compact button used beside section headings ("Shop all") */
+.button.cb-button--small {
+  min-height: var(--cb-button-small-height);
+  min-width: auto;
+  padding: 0 var(--cb-space-4);
+  font-size: 1.3rem;
+}
+
+/* Yellow accent button that works in any colour scheme */
+.button.cb-button--accent {
+  --color-button: var(--cb-color-yellow-rgb);
+  --color-button-text: var(--cb-color-navy-rgb);
+}
+
+/* Label-box heading: navy block with white bold uppercase text */
+
+.cb-label-box {
+  display: inline-block;
+  margin: 0;
+  padding: var(--cb-space-2) var(--cb-space-4);
+  background-color: var(--cb-color-navy);
+  color: #fff;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: var(--cb-font-size-label);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-label-box {
+    padding: var(--cb-space-2) var(--cb-space-5) var(--cb-space-2) var(--cb-space-4);
+  }
+}
+
+/* Bold uppercase subheading, e.g. "History" */
+.cb-heading-caps {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Small uppercase text: nav links, card titles, intros */
+.cb-caps {
+  font-size: var(--cb-font-size-caps);
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+/* Spaced-out tagline strap text */
+.cb-tagline {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: var(--cb-font-size-tagline);
+  letter-spacing: var(--cb-letter-spacing-tagline);
+  text-transform: uppercase;
+}
+
+/* Thin rule in the current text colour, used under headings and card titles */
+.cb-rule {
+  border: 0;
+  border-top: 0.2rem solid rgb(var(--color-foreground));
+  margin: var(--cb-space-3) 0;
+}

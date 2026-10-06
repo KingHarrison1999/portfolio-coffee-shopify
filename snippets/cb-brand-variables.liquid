@@ -1,0 +1,25 @@
+{% comment %}
+  Outputs the Dripster brand tokens as CSS custom properties.
+  Values come from Theme settings > Dripster brand, so they stay editable in the theme editor.
+  See BRAND.md for where each value came from.
+{% endcomment %}
+{% style %}
+  :root {
+    --cb-color-cream: {{ settings.cb_color_cream }};
+    --cb-color-cream-rgb: {{ settings.cb_color_cream.red }},{{ settings.cb_color_cream.green }},{{ settings.cb_color_cream.blue }};
+    --cb-color-navy: {{ settings.cb_color_navy }};
+    --cb-color-navy-rgb: {{ settings.cb_color_navy.red }},{{ settings.cb_color_navy.green }},{{ settings.cb_color_navy.blue }};
+    --cb-color-navy-deep: {{ settings.cb_color_navy_deep }};
+    --cb-color-navy-deep-rgb: {{ settings.cb_color_navy_deep.red }},{{ settings.cb_color_navy_deep.green }},{{ settings.cb_color_navy_deep.blue }};
+    --cb-color-yellow: {{ settings.cb_color_yellow }};
+    --cb-color-yellow-rgb: {{ settings.cb_color_yellow.red }},{{ settings.cb_color_yellow.green }},{{ settings.cb_color_yellow.blue }};
+    --cb-color-gold: {{ settings.cb_color_gold }};
+    --cb-color-gold-rgb: {{ settings.cb_color_gold.red }},{{ settings.cb_color_gold.green }},{{ settings.cb_color_gold.blue }};
+
+    --cb-section-spacing-desktop: {{ settings.cb_section_spacing_desktop }}px;
+    --cb-section-spacing-mobile: {{ settings.cb_section_spacing_mobile }}px;
+
+    --cb-buttons-text-transform: {% if settings.cb_buttons_uppercase %}uppercase{% else %}none{% endif %};
+    --cb-buttons-letter-spacing: {{ settings.cb_buttons_letter_spacing }}px;
+  }
+{% endstyle %}

@@ -10,3 +10,5 @@ Thumbs.db
 .shopify
 node_modules
 *.zip
+# Layout reference screenshots (third-party branding, not for the repo)
+images/

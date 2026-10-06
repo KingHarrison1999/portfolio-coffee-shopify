@@ -1453,6 +1453,94 @@
     ]
   },
   {
+    "name": "t:settings_schema.cb_brand.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.cb_brand.settings.paragraph.content"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cb_brand.settings.header__colours.content"
+      },
+      {
+        "type": "color",
+        "id": "cb_color_cream",
+        "default": "#FCF3E0",
+        "label": "t:settings_schema.cb_brand.settings.cb_color_cream.label"
+      },
+      {
+        "type": "color",
+        "id": "cb_color_navy",
+        "default": "#002857",
+        "label": "t:settings_schema.cb_brand.settings.cb_color_navy.label"
+      },
+      {
+        "type": "color",
+        "id": "cb_color_navy_deep",
+        "default": "#001834",
+        "label": "t:settings_schema.cb_brand.settings.cb_color_navy_deep.label"
+      },
+      {
+        "type": "color",
+        "id": "cb_color_yellow",
+        "default": "#FCB600",
+        "label": "t:settings_schema.cb_brand.settings.cb_color_yellow.label"
+      },
+      {
+        "type": "color",
+        "id": "cb_color_gold",
+        "default": "#786D55",
+        "label": "t:settings_schema.cb_brand.settings.cb_color_gold.label",
+        "info": "t:settings_schema.cb_brand.settings.cb_color_gold.info"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cb_brand.settings.header__spacing.content"
+      },
+      {
+        "type": "range",
+        "id": "cb_section_spacing_desktop",
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "unit": "px",
+        "default": 64,
+        "label": "t:settings_schema.cb_brand.settings.cb_section_spacing_desktop.label"
+      },
+      {
+        "type": "range",
+        "id": "cb_section_spacing_mobile",
+        "min": 0,
+        "max": 80,
+        "step": 4,
+        "unit": "px",
+        "default": 40,
+        "label": "t:settings_schema.cb_brand.settings.cb_section_spacing_mobile.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.cb_brand.settings.header__buttons.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "cb_buttons_uppercase",
+        "default": true,
+        "label": "t:settings_schema.cb_brand.settings.cb_buttons_uppercase.label"
+      },
+      {
+        "type": "range",
+        "id": "cb_buttons_letter_spacing",
+        "min": 0,
+        "max": 4,
+        "step": 1,
+        "unit": "px",
+        "default": 1,
+        "label": "t:settings_schema.cb_brand.settings.cb_buttons_letter_spacing.label"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.customer_accounts.name",
     "settings": [
       {
