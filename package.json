@@ -1,7 +1,7 @@
 {
   "name": "portfolio-coffee-shopify",
   "private": true,
-  "description": "Custom Shopify theme for [COFFEE BRAND], built on Dawn",
+  "description": "Custom Shopify theme for Dripster Coffee Co., built on Dawn",
   "scripts": {
     "dev": "shopify theme dev",
     "check": "shopify theme check",

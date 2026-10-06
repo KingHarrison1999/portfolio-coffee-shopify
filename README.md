@@ -1,6 +1,6 @@
-# [COFFEE BRAND] Shopify Theme
+# Dripster Coffee Co. Shopify Theme
 
-A custom Shopify theme for [COFFEE BRAND], a UK specialty coffee roaster. Built as a portfolio project on top of Shopify's [Dawn](https://github.com/Shopify/dawn) theme (v16.0.0).
+A custom Shopify theme for Dripster Coffee Co., a specialty coffee roaster based in Bristol. Built as a portfolio project on top of Shopify's [Dawn](https://github.com/Shopify/dawn) theme (v16.0.0).
 
 ## Getting started
 
