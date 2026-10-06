@@ -14,10 +14,7 @@
 **Phone:** 01632 960 418
 **Hours:** Monday to Friday, 9am to 5pm. We aim to reply within one working day.
 
-**Roastery address:**
-Unit 4, [Street Name]
-New Orleans
-[Postcode]
+**Roastery:** Bristol, UK
 
 Please note the roastery isn't open to the public, but we hold open days a few times a year. Join the newsletter to hear about the next one.
 

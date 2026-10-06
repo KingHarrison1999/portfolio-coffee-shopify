@@ -1,6 +1,6 @@
 # Placeholder content
 
-Placeholder copy for the Dripster Coffee Co. site. Replace the address placeholders in `coffee/contact.md` before going live. The phone number is in Ofcom's reserved drama range (01632 960xxx), and all email addresses use the `.example` domain, so neither will reach a real person.
+Placeholder copy for the Dripster Coffee Co. site, a specialty coffee roaster in Bristol. The phone number is in Ofcom's reserved drama range (01632 960xxx), and all email addresses use the `.example` domain, so neither will reach a real person.
 
 ## coffee/ (Dripster Coffee Co.)
 

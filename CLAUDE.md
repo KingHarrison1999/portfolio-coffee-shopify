@@ -2,13 +2,15 @@
 
 ## Project
 
-A custom Shopify theme for [COFFEE BRAND], a UK specialty coffee roaster. It is a portfolio piece built on Shopify's Dawn theme (v16.0.0). Dawn's git history was removed, so this repo does not track upstream.
+A custom Shopify theme for Dripster Coffee Co., a specialty coffee roaster based in Bristol. It is a portfolio piece built on Shopify's Dawn theme (v16.0.0). Dawn's git history was removed, so this repo does not track upstream.
 
-## Design
+## Design reference
 
-The design comes from a Figma file. Link: _to be added_.
+The layout and structure of this theme are based on darkwoodscoffee.co.uk, which has been imported into Figma as a layout reference. Figma links for each page will be provided as each page is built.
 
-- Treat the Figma file as the source of truth for layout, spacing, type and colour.
+- **Match closely:** page structure, section order, spacing and layout.
+- **Never use** its images, text, logo or brand name. All copy comes from `content/`, and images are placeholders until brand photography exists.
+- **Colours and fonts** come from `BRAND.md` (not created yet). Until it exists, use neutral placeholder values and do not copy the reference site's colours or fonts.
 - Map design tokens (colours, fonts, spacing) to theme settings in `config/settings_schema.json` and Dawn's colour schemes where possible, not hardcoded values.
 
 ## Rules
