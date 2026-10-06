@@ -1861,6 +1861,10 @@
         "show_secondary_image": {
           "label": "Show second image on hover"
         },
+        "show_tasting_notes": {
+          "label": "Show tasting notes",
+          "info": "Uses the product metafield custom.tasting_notes."
+        },
         "show_vendor": {
           "label": "Vendor"
         },
@@ -3924,6 +3928,41 @@
       },
       "presets": {
         "name": "Link tiles"
+      }
+    },
+    "cb_category_buttons": {
+      "name": "Category buttons",
+      "settings": {
+        "heading": {
+          "label": "Page heading",
+          "info": "Used as the page's main heading for screen readers and search engines. Leave blank on pages that already show a title."
+        },
+        "show_heading": {
+          "label": "Show heading"
+        },
+        "accessibility_label": {
+          "label": "Menu label",
+          "info": "Read out by screen readers to describe the buttons."
+        },
+        "show_divider": {
+          "label": "Show divider below buttons"
+        }
+      },
+      "blocks": {
+        "category": {
+          "name": "Category",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Category buttons"
       }
     }
   }

@@ -1,0 +1,136 @@
+/*
+  Dripster restyle for Dawn's single-collection page:
+  sections/main-collection-banner.liquid and sections/main-collection-product-grid.liquid.
+  Cards themselves are styled site-wide in cb-product-card.css.
+*/
+
+/* Banner: collection title as a label-box heading, short description beside it */
+
+.collection-hero__inner {
+  padding-top: var(--cb-space-5);
+}
+
+.collection-hero__title.cb-label-box {
+  margin: 0;
+  font-size: var(--cb-font-size-label);
+  line-height: 1.3;
+}
+
+.collection-hero__text-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cb-space-3);
+}
+
+.collection-hero__text-wrapper .collection-hero__description {
+  max-width: 60rem;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+  .collection-hero__inner {
+    padding-top: var(--cb-space-6);
+  }
+
+  .collection-hero__text-wrapper {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--cb-space-5);
+  }
+}
+
+/* Filter and sort bar: small uppercase labels with a navy rule underneath */
+
+.facets-container .facets__summary,
+.facets-container .facets__heading,
+.facets-container .facet-filters__label,
+.facets-container .facet-filters__sort,
+.facets-container .product-count__text,
+.mobile-facets__open-label {
+  font-size: var(--cb-font-size-caps);
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.facets-container .facets__form,
+.facets-container .facets__wrapper {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.3);
+}
+
+.facets-container .facet-filters__sort {
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* Active filter pills: small navy buttons, matching "See all" */
+.active-facets__button-inner.button.button--tertiary {
+  border-radius: 0;
+  background-color: var(--cb-color-navy);
+  color: #fff;
+  box-shadow: none;
+  font-size: 1.2rem;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.active-facets__button-inner.button.button--tertiary .svg-wrapper,
+.active-facets__button-inner.button.button--tertiary .icon {
+  color: #fff;
+}
+
+/* Product grid: a little more room between rows so notes do not crowd the next card */
+
+#ProductGridContainer .product-grid {
+  row-gap: var(--cb-space-5);
+}
+
+@media screen and (max-width: 749px) {
+  /* Two cards across on mobile: shrink the title and price so they share a row */
+  #ProductGridContainer .grid--2-col-tablet-down .card__heading,
+  #ProductGridContainer .grid--2-col-tablet-down .card__heading.h5,
+  #ProductGridContainer .grid--2-col-tablet-down .price {
+    font-size: 1.2rem;
+  }
+
+  #ProductGridContainer .grid--2-col-tablet-down .card__information {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #ProductGridContainer .grid--2-col-tablet-down .card-information > .price {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  #ProductGridContainer .grid--2-col-tablet-down .card__note {
+    margin-top: var(--cb-space-3);
+    font-size: 1.2rem;
+  }
+}
+
+/* Pagination: navy numbers, current page underlined, yellow round arrows like the carousels */
+
+.pagination-wrapper .pagination__item {
+  color: rgb(var(--color-foreground));
+  font-size: var(--cb-font-size-caps);
+  letter-spacing: 0.04em;
+}
+
+.pagination-wrapper .pagination__item--current::after {
+  height: 0.2rem;
+  background-color: rgb(var(--color-foreground));
+}
+
+.pagination-wrapper .pagination__item-arrow {
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+}
+
+.pagination-wrapper .pagination__item-arrow:hover::after {
+  display: none;
+}

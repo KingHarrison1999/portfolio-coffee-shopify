@@ -1,0 +1,232 @@
+{
+  "sections": {
+    "category_buttons": {
+      "type": "cb-category-buttons",
+      "blocks": {
+        "category_coffee": {
+          "type": "category",
+          "settings": {
+            "label": "Coffee",
+            "link": "/collections/coffee"
+          }
+        },
+        "category_subscriptions": {
+          "type": "category",
+          "settings": {
+            "label": "Subscriptions",
+            "link": "/collections/subscriptions"
+          }
+        },
+        "category_tasting_sets": {
+          "type": "category",
+          "settings": {
+            "label": "Tasting sets",
+            "link": "/collections/tasting-sets"
+          }
+        },
+        "category_open_days": {
+          "type": "category",
+          "settings": {
+            "label": "Open days",
+            "link": "/collections/open-days"
+          }
+        },
+        "category_brewing_kit": {
+          "type": "category",
+          "settings": {
+            "label": "Brewing kit",
+            "link": "/collections/brewing-kit"
+          }
+        },
+        "category_merch": {
+          "type": "category",
+          "settings": {
+            "label": "Merch",
+            "link": "/collections/merch"
+          }
+        }
+      },
+      "block_order": [
+        "category_coffee",
+        "category_subscriptions",
+        "category_tasting_sets",
+        "category_open_days",
+        "category_brewing_kit",
+        "category_merch"
+      ],
+      "settings": {
+        "heading": "Shop",
+        "show_heading": false,
+        "accessibility_label": "Shop categories",
+        "show_divider": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 44,
+        "padding_bottom": 0
+      }
+    },
+    "carousel_everyday_coffee": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Everyday coffee",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/everyday-coffee",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": true,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_single_origins": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Single origins",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/single-origins",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": true,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_subscriptions": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Subscriptions",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/subscriptions",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": false,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_tasting_sets": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Tasting sets and gifts",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/tasting-sets",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": true,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_open_days": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Open days",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/open-days",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": false,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_brewing_kit": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Brewing kit",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/brewing-kit",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": false,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "carousel_merch": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "Merch",
+        "intro": "",
+        "button_label": "See all",
+        "button_link": "/collections/merch",
+        "collection": "",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "show_tasting_notes": false,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "none",
+        "background_image": "",
+        "padding_top": 36,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "category_buttons",
+    "carousel_everyday_coffee",
+    "carousel_single_origins",
+    "carousel_subscriptions",
+    "carousel_tasting_sets",
+    "carousel_open_days",
+    "carousel_brewing_kit",
+    "carousel_merch"
+  ]
+}

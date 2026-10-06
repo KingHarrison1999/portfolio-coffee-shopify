@@ -1,5 +1,69 @@
 {
   "sections": {
+    "category_buttons": {
+      "type": "cb-category-buttons",
+      "blocks": {
+        "category_coffee": {
+          "type": "category",
+          "settings": {
+            "label": "Coffee",
+            "link": "/collections/coffee"
+          }
+        },
+        "category_subscriptions": {
+          "type": "category",
+          "settings": {
+            "label": "Subscriptions",
+            "link": "/collections/subscriptions"
+          }
+        },
+        "category_tasting_sets": {
+          "type": "category",
+          "settings": {
+            "label": "Tasting sets",
+            "link": "/collections/tasting-sets"
+          }
+        },
+        "category_open_days": {
+          "type": "category",
+          "settings": {
+            "label": "Open days",
+            "link": "/collections/open-days"
+          }
+        },
+        "category_brewing_kit": {
+          "type": "category",
+          "settings": {
+            "label": "Brewing kit",
+            "link": "/collections/brewing-kit"
+          }
+        },
+        "category_merch": {
+          "type": "category",
+          "settings": {
+            "label": "Merch",
+            "link": "/collections/merch"
+          }
+        }
+      },
+      "block_order": [
+        "category_coffee",
+        "category_subscriptions",
+        "category_tasting_sets",
+        "category_open_days",
+        "category_brewing_kit",
+        "category_merch"
+      ],
+      "settings": {
+        "heading": "",
+        "show_heading": false,
+        "accessibility_label": "Shop categories",
+        "show_divider": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
     "banner": {
       "type": "main-collection-banner",
       "settings": {
@@ -13,24 +77,22 @@
       "settings": {
         "products_per_page": 16,
         "columns_desktop": 4,
+        "columns_mobile": "2",
         "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": false,
+        "show_tasting_notes": true,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
         "enable_filtering": true,
         "filter_type": "horizontal",
         "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 32,
+        "padding_bottom": 72
       }
     }
   },
-  "order": [
-    "banner",
-    "product-grid"
-  ]
+  "order": ["category_buttons", "banner", "product-grid"]
 }

@@ -1,6 +1,7 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'cb-collection.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -162,6 +163,10 @@
                   {%- if forloop.index > 2 -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
+                  {%- assign card_note = '' -%}
+                  {%- if section.settings.show_tasting_notes -%}
+                    {%- assign card_note = product.metafields.custom.tasting_notes.value -%}
+                  {%- endif -%}
                   <li
                     class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
@@ -180,6 +185,7 @@
                       skip_styles: skip_card_product_styles,
                       quick_add: section.settings.quick_add,
                       section_id: section.id,
+                      card_note: card_note,
                       product_view_context: 'collection'
                     %}
                   </li>
@@ -316,6 +322,13 @@
       "id": "show_secondary_image",
       "default": false,
       "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tasting_notes",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.show_tasting_notes.label",
+      "info": "t:sections.main-collection-product-grid.settings.show_tasting_notes.info"
     },
     {
       "type": "checkbox",

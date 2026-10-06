@@ -1,0 +1,195 @@
+{% comment %}
+  Dripster category buttons: a centred row of equal navy buttons linking to each shop category,
+  then an optional thin rule. Becomes a two-column grid on mobile.
+  The button linking to the current page is marked with aria-current.
+  Styles live in assets/cb-category-buttons.css. No JavaScript.
+{% endcomment %}
+
+{{ 'cb-category-buttons.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="cb-category-buttons color-{{ section.settings.color_scheme }} gradient">
+  <div class="cb-category-buttons__inner page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="cb-category-buttons__heading{% unless section.settings.show_heading %} visually-hidden{% endunless %}">
+        {{- section.settings.heading | escape -}}
+      </h1>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <nav
+        class="cb-category-buttons__nav"
+        aria-label="{{ section.settings.accessibility_label | default: section.settings.heading | escape }}"
+      >
+        <ul class="cb-category-buttons__list list-unstyled" role="list">
+          {%- for block in section.blocks -%}
+            <li class="cb-category-buttons__item" {{ block.shopify_attributes }}>
+              <a
+                {% if block.settings.link != blank %}
+                  href="{{ block.settings.link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="button cb-category-buttons__button"
+                {% if block.settings.link != blank and block.settings.link == request.path %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- block.settings.label | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- if section.settings.show_divider -%}
+      <hr class="cb-category-buttons__divider">
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_category_buttons.name",
+  "tag": "section",
+  "class": "section cb-category-buttons-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Shop",
+      "label": "t:sections.cb_category_buttons.settings.heading.label",
+      "info": "t:sections.cb_category_buttons.settings.heading.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "default": false,
+      "label": "t:sections.cb_category_buttons.settings.show_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "accessibility_label",
+      "default": "Shop categories",
+      "label": "t:sections.cb_category_buttons.settings.accessibility_label.label",
+      "info": "t:sections.cb_category_buttons.settings.accessibility_label.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "default": true,
+      "label": "t:sections.cb_category_buttons.settings.show_divider.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "t:sections.cb_category_buttons.blocks.category.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Coffee",
+          "label": "t:sections.cb_category_buttons.blocks.category.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.cb_category_buttons.blocks.category.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_category_buttons.presets.name",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "label": "Coffee"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Subscriptions"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Tasting sets"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Open days"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Brewing kit"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "label": "Merch"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
