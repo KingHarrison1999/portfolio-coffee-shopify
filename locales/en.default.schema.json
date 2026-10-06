@@ -415,6 +415,16 @@
         },
         "cb_buttons_letter_spacing": {
           "label": "Button letter spacing"
+        },
+        "header__logo_text": {
+          "content": "Text logo"
+        },
+        "cb_logo_text": {
+          "label": "Logo text",
+          "info": "Shown when no logo image is uploaded under Logo."
+        },
+        "cb_logo_subtext": {
+          "label": "Logo second line"
         }
       }
     }
@@ -3439,6 +3449,118 @@
         },
         "open_by_default": {
           "label": "Open by default"
+        }
+      }
+    },
+    "cb_header": {
+      "name": "Dripster header",
+      "settings": {
+        "logo_help": {
+          "content": "Upload a logo image under Theme settings > Logo. Without one, the text logo from Theme settings > Dripster brand is shown."
+        },
+        "show_menu_dividers": {
+          "label": "Show dividers between menu links"
+        },
+        "show_icons_divider": {
+          "label": "Show divider before icons"
+        }
+      }
+    },
+    "cb_footer": {
+      "name": "Dripster footer",
+      "settings": {
+        "header__logo": {
+          "content": "Logo"
+        },
+        "logo": {
+          "label": "Logo for dark backgrounds",
+          "info": "Leave blank to use the text logo from Theme settings > Dripster brand."
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "header__newsletter": {
+          "content": "Newsletter sign-up"
+        },
+        "newsletter_enable": {
+          "label": "Show sign-up form",
+          "info": "Subscribers are added to your customer list with the tag \"newsletter\"."
+        },
+        "newsletter_heading": {
+          "label": "Heading"
+        },
+        "newsletter_text": {
+          "label": "Text"
+        },
+        "newsletter_button_label": {
+          "label": "Button label"
+        },
+        "header__badges": {
+          "content": "Badges"
+        },
+        "badge_height": {
+          "label": "Badge height"
+        },
+        "header__legal": {
+          "content": "Legal bar"
+        },
+        "legal_menu": {
+          "label": "Legal menu",
+          "info": "Leave blank to list your store policies automatically."
+        },
+        "show_policies": {
+          "label": "Show legal links"
+        },
+        "copyright_text": {
+          "label": "Copyright text",
+          "info": "Leave blank to show the year and store name."
+        }
+      },
+      "blocks": {
+        "link_list": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "social": {
+          "name": "Social links",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "paragraph": {
+              "content": "Lists the social accounts added under Theme settings > Social media."
+            }
+          }
+        },
+        "badge": {
+          "name": "Badge",
+          "settings": {
+            "image": {
+              "label": "Image",
+              "info": "Use a transparent PNG or SVG, such as a certification logo."
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
         }
       }
     }

@@ -1,0 +1,47 @@
+{% doc %}
+  Renders the store logo: the uploaded image when there is one, otherwise the two-line text logo
+  from Theme settings > Dripster brand > Text logo.
+
+  @param {object} [image] - Logo image. Falls back to the text logo when blank.
+  @param {number} [width] - Display width of the image in px. Defaults to the theme logo width.
+  @param {string} [class] - Extra classes for the wrapper.
+  @param {boolean} [preload] - Whether to preload the image (use for the header only).
+
+  @example
+  {% render 'cb-logo', image: settings.logo, preload: true %}
+{% enddoc %}
+
+{%- liquid
+  assign logo_width = width | default: settings.logo_width
+  assign logo_text = settings.cb_logo_text | default: shop.name
+-%}
+
+<span class="cb-logo{% if class != blank %} {{ class }}{% endif %}">
+  {%- if image != blank -%}
+    {%- liquid
+      assign logo_alt = image.alt | default: shop.name | escape
+      assign logo_height = logo_width | divided_by: image.aspect_ratio
+    -%}
+    {% capture sizes %}(max-width: {{ logo_width | times: 2 }}px) 50vw, {{ logo_width }}px{% endcapture %}
+    {% capture widths %}{{ logo_width }}, {{ logo_width | times: 1.5 | round }}, {{ logo_width | times: 2 }}{% endcapture %}
+    {{
+      image
+      | image_url: width: 600
+      | image_tag:
+        class: 'cb-logo__image',
+        widths: widths,
+        height: logo_height,
+        width: logo_width,
+        alt: logo_alt,
+        sizes: sizes,
+        preload: preload
+    }}
+  {%- else -%}
+    <span class="cb-logo__text">
+      <span class="cb-logo__primary">{{ logo_text | escape }}</span>
+      {%- if settings.cb_logo_subtext != blank -%}
+        <span class="cb-logo__secondary">{{ settings.cb_logo_subtext | escape }}</span>
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+</span>

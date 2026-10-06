@@ -1,0 +1,22 @@
+/* Dripster styling for Dawn's announcement bar (sections/announcement-bar.liquid) */
+
+.announcement-bar__message {
+  padding: 1.6rem 0;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.announcement-bar .slider-button {
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (min-width: 750px) {
+  .announcement-bar__message {
+    padding: 1rem 0;
+    font-size: var(--cb-font-size-caps);
+  }
+}

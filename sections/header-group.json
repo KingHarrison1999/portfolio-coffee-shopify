@@ -5,31 +5,38 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
-        "color_scheme": "scheme-1",
-        "show_line_separator": true,
+        "color_scheme": "scheme-4",
+        "show_line_separator": false,
         "show_social": false,
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "enable_country_selector": false,
         "enable_language_selector": false
       },
       "blocks": {
-        "announcement-bar-0": {
+        "announcement-delivery": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "Free UK delivery on orders over £30",
             "text_alignment": "center",
-            "color_scheme": "scheme-1",
+            "color_scheme": "scheme-4",
+            "link": ""
+          }
+        },
+        "announcement-roasting": {
+          "type": "announcement",
+          "settings": {
+            "text": "Roasted every Tuesday and Thursday",
+            "text_alignment": "center",
+            "color_scheme": "scheme-4",
             "link": ""
           }
         }
       },
-      "block_order": [
-        "announcement-bar-0"
-      ]
+      "block_order": ["announcement-delivery", "announcement-roasting"]
     },
     "header": {
-      "type": "header",
+      "type": "cb-header",
       "settings": {
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
@@ -38,17 +45,16 @@
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
         "mobile_logo_position": "center",
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "show_menu_dividers": true,
+        "show_icons_divider": true
       }
     }
   },
-  "order": [
-    "announcement-bar",
-    "header"
-  ]
+  "order": ["announcement-bar", "header"]
 }

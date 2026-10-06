@@ -199,7 +199,9 @@
       "cb_section_spacing_desktop": 64,
       "cb_section_spacing_mobile": 40,
       "cb_buttons_uppercase": true,
-      "cb_buttons_letter_spacing": 1
+      "cb_buttons_letter_spacing": 1,
+      "cb_logo_text": "Dripster",
+      "cb_logo_subtext": "Coffee Co."
     }
   }
 }

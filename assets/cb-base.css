@@ -123,3 +123,42 @@ button.shopify-payment-button__button--unbranded {
   border-top: 0.2rem solid rgb(var(--color-foreground));
   margin: var(--cb-space-3) 0;
 }
+
+/* Logo: uploaded image, or the two-line text logo (snippets/cb-logo.liquid) */
+
+.cb-logo {
+  --cb-logo-size: 1.6rem;
+  display: inline-flex;
+  color: rgb(var(--color-foreground));
+  line-height: 1;
+}
+
+.cb-logo__image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cb-logo__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cb-logo-size) * 0.35);
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The negative right margins cancel the trailing letter spacing so the words stay centred */
+.cb-logo__primary {
+  font-size: var(--cb-logo-size);
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+}
+
+.cb-logo__secondary {
+  font-size: calc(var(--cb-logo-size) * 0.5);
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+}

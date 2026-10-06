@@ -1,0 +1,235 @@
+/* Dripster footer (sections/cb-footer.liquid) */
+
+.cb-footer {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.cb-footer__main {
+  display: grid;
+  gap: 4rem;
+  text-align: center;
+}
+
+.cb-footer__heading {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* Brand column: logo and newsletter */
+
+.cb-footer__logo-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.cb-footer__logo {
+  --cb-logo-size: 2.4rem;
+}
+
+.cb-footer__newsletter {
+  max-width: 28rem;
+  margin: 2.8rem auto 0;
+}
+
+.cb-footer__newsletter-text {
+  margin-bottom: 1.6rem;
+  font-size: 1.4rem;
+}
+
+.cb-footer__newsletter-text > :first-child {
+  margin-top: 0;
+}
+
+/* The email field always sits on white with navy text, whatever the footer colour scheme */
+.cb-footer__field {
+  --color-foreground: var(--cb-color-navy-rgb);
+  --color-background: 255, 255, 255;
+  --inputs-border-opacity: 1;
+  background-color: rgb(255, 255, 255);
+  color: rgb(var(--color-foreground));
+}
+
+.cb-footer__field .field__input {
+  height: 4.6rem;
+}
+
+.cb-footer__newsletter-button {
+  width: 100%;
+  min-height: 4.6rem;
+  margin-top: 1rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.15em;
+}
+
+.cb-footer__form-message {
+  justify-content: center;
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+/* Link columns */
+
+.cb-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem 2rem;
+  text-align: left;
+}
+
+.cb-footer__column {
+  padding-left: 1.6rem;
+}
+
+.cb-footer__links {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.cb-footer__link,
+.cb-footer__text {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.75);
+  text-decoration: none;
+}
+
+.cb-footer__link:hover {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.cb-footer__text > :first-child {
+  margin-top: 0;
+}
+
+.cb-footer__hint {
+  margin: 0;
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/* Certification badges */
+
+.cb-footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4rem 2.8rem;
+  margin-top: 5rem;
+}
+
+.cb-footer__badge img,
+.cb-footer__badge-placeholder svg {
+  display: block;
+  width: auto;
+  height: var(--cb-footer-badge-height);
+  max-width: 12rem;
+  object-fit: contain;
+}
+
+.cb-footer__badge-placeholder svg {
+  width: var(--cb-footer-badge-height);
+  background-color: rgba(var(--color-foreground), 0.1);
+  fill: rgba(var(--color-foreground), 0.4);
+}
+
+.cb-footer__badge-link {
+  display: block;
+}
+
+/* Legal bar */
+
+.cb-footer__bottom {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.15);
+}
+
+.cb-footer__bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem 1.6rem;
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+}
+
+.cb-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+}
+
+.cb-footer__legal-link,
+.cb-footer__copyright {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.cb-footer__legal-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* Tablet */
+
+@media screen and (min-width: 750px) {
+  .cb-footer__columns {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .cb-footer__column {
+    padding-left: 0;
+  }
+
+  .cb-footer__legal {
+    flex: 1;
+    justify-content: space-between;
+    max-width: 75%;
+  }
+}
+
+/* Desktop: brand column on the left, links and badges on the right */
+
+@media screen and (min-width: 990px) {
+  .cb-footer__main {
+    grid-template-columns: 26rem 1fr;
+    column-gap: 4.4rem;
+    text-align: left;
+  }
+
+  .cb-footer__newsletter {
+    margin: 3.6rem 0 0;
+    max-width: none;
+  }
+
+  .cb-footer__form-message {
+    justify-content: flex-start;
+  }
+
+  .cb-footer__columns {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 3.2rem 2.4rem;
+  }
+
+  .cb-footer__links {
+    gap: 0.8rem;
+  }
+
+  .cb-footer__badges {
+    justify-content: flex-end;
+    margin-top: 4.8rem;
+  }
+}
