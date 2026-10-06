@@ -1,0 +1,74 @@
+/*
+  Dripster product card: restyles Dawn's card-product snippet (standard card style).
+  Title and price share a row, then a rule and the optional note (card_note).
+  Loaded globally so every product grid on the site matches.
+*/
+
+.product-card-wrapper .card--standard > .card__content .card__information {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.6rem;
+  align-items: start;
+  padding-top: 1.6rem;
+  padding-bottom: 0.8rem;
+}
+
+.product-card-wrapper .card__information > .card__heading {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.product-card-wrapper .card__heading,
+.product-card-wrapper .card__heading.h5 {
+  font-family: var(--font-body-family);
+  font-size: var(--cb-font-size-caps);
+  line-height: 1.4;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* Let price and note join the title's grid */
+.product-card-wrapper .card__information > .card-information {
+  display: contents;
+}
+
+.product-card-wrapper .card-information > * {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.product-card-wrapper .card-information > .caption-large:empty {
+  display: none;
+}
+
+.product-card-wrapper .card-information > .price {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: var(--cb-font-size-caps);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.product-card-wrapper .price .price-item--regular,
+.product-card-wrapper .price .price-item--sale {
+  font-size: inherit;
+}
+
+.product-card-wrapper .card__note {
+  margin: 2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 0.2rem solid rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (max-width: 749px) {
+  .product-card-wrapper .card__heading,
+  .product-card-wrapper .card__heading.h5 {
+    font-size: 1.6rem;
+  }
+}

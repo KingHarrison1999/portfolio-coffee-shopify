@@ -1,5 +1,26 @@
 {
   "sections": {
+    "cb_product_carousel": {
+      "type": "cb-product-carousel",
+      "settings": {
+        "heading": "This week's coffees",
+        "intro": "A short list, changed with the seasons. Everything here was roasted in the last seven days.",
+        "button_label": "See all coffee",
+        "button_link": "",
+        "collection": "",
+        "products_to_show": 8,
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "show_tasting_notes": true,
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "quick_add": "none",
+        "color_scheme": "scheme-1",
+        "decorative_shape": "circle-right",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
@@ -22,10 +43,7 @@
           }
         }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["heading", "button"],
       "settings": {
         "image_overlay_opacity": 40,
         "image_height": "large",
@@ -68,8 +86,5 @@
       }
     }
   },
-  "order": [
-    "image_banner",
-    "featured_collection"
-  ]
+  "order": ["cb_product_carousel", "image_banner", "featured_collection"]
 }

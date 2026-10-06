@@ -1,0 +1,373 @@
+{% comment %}
+  Dripster product carousel: label-box heading, short intro and "Shop all" button, then a row of
+  product cards from a chosen collection.
+  Reuses Dawn's card-product snippet (price, badges, quick add) and slider-component (global.js),
+  so there is no custom JavaScript. Styles live in assets/cb-product-carousel.css.
+{% endcomment %}
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'cb-product-carousel.css' | asset_url | stylesheet_tag }}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign carousel_collection = section.settings.collection
+  assign columns_desktop = section.settings.columns_desktop
+  assign columns_mobile = section.settings.columns_mobile | plus: 0
+  assign columns_tablet = columns_desktop | minus: 1 | at_least: 2
+
+  assign media_ratio = 1
+  if section.settings.image_ratio == 'portrait'
+    assign media_ratio = 0.8
+  endif
+
+  if carousel_collection != blank
+    assign products_to_display = carousel_collection.all_products_count | at_most: section.settings.products_to_show
+  else
+    assign products_to_display = columns_desktop | plus: 1
+  endif
+
+  assign button_link = section.settings.button_link
+  if button_link == blank and carousel_collection != blank
+    assign button_link = carousel_collection.url
+  endif
+
+  assign carousel_classes = ''
+  if products_to_display <= columns_desktop
+    assign carousel_classes = carousel_classes | append: ' cb-carousel--fits-desktop'
+  endif
+  if products_to_display <= columns_mobile
+    assign carousel_classes = carousel_classes | append: ' cb-carousel--fits-mobile'
+  endif
+-%}
+
+<div
+  class="cb-carousel cb-carousel--shape-{{ section.settings.decorative_shape }} color-{{ section.settings.color_scheme }} gradient isolate"
+>
+  {%- if section.settings.background_image != blank -%}
+    <div class="cb-carousel__background" aria-hidden="true">
+      {{
+        section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', alt: ''
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="cb-carousel__inner section-{{ section.id }}-padding">
+    <div class="cb-carousel__header page-width">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cb-label-box cb-carousel__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="cb-carousel__intro cb-caps">{{ section.settings.intro | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and button_link != blank -%}
+        <a href="{{ button_link }}" class="button cb-button--small cb-carousel__button">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <slider-component
+      class="cb-carousel__slider page-width{{ carousel_classes }}"
+      style="--cb-cols-desktop: {{ columns_desktop }}; --cb-cols-tablet: {{ columns_tablet }}; --cb-cols-mobile: {{ columns_mobile }}; --cb-media-ratio: {{ media_ratio }};"
+    >
+      <ul
+        id="Slider-{{ section.id }}"
+        class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} slider slider--everywhere cb-carousel__track"
+        role="list"
+        aria-label="{{ 'general.slider.name' | t }}"
+      >
+        {%- if carousel_collection != blank and carousel_collection.products.size > 0 -%}
+          {%- assign skip_card_product_styles = false -%}
+          {%- for product in carousel_collection.products limit: section.settings.products_to_show -%}
+            {%- liquid
+              assign lazy_load = true
+              if forloop.index <= columns_desktop
+                assign lazy_load = false
+              endif
+
+              assign card_note = ''
+              if section.settings.show_tasting_notes
+                assign card_note = product.metafields.custom.tasting_notes.value
+              endif
+            -%}
+            <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+              {% render 'card-product',
+                card_product: product,
+                media_aspect_ratio: section.settings.image_ratio,
+                lazy_load: lazy_load,
+                show_secondary_image: section.settings.show_secondary_image,
+                show_vendor: false,
+                show_rating: false,
+                skip_styles: skip_card_product_styles,
+                section_id: section.id,
+                quick_add: section.settings.quick_add,
+                card_note: card_note,
+                product_view_context: 'collection'
+              %}
+            </li>
+            {%- assign skip_card_product_styles = true -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..products_to_display) -%}
+            {%- assign placeholder_index = forloop.index | modulo: 4 | plus: 1 -%}
+            {%- assign placeholder_image = 'product-apparel-' | append: placeholder_index -%}
+            <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+              {% render 'card-product',
+                media_aspect_ratio: section.settings.image_ratio,
+                lazy_load: false,
+                placeholder_image: placeholder_image
+              %}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+
+      <div class="slider-buttons cb-carousel__buttons">
+        <button
+          type="button"
+          class="slider-button slider-button--prev cb-carousel__arrow"
+          name="previous"
+          aria-label="{{ 'general.slider.previous_slide' | t }}"
+          aria-controls="Slider-{{ section.id }}"
+        >
+          <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+        <div class="slider-counter visually-hidden">
+          <span class="slider-counter--current">1</span>
+          <span>{{ 'general.slider.of' | t }}</span>
+          <span class="slider-counter--total">{{ products_to_display }}</span>
+        </div>
+        <button
+          type="button"
+          class="slider-button slider-button--next cb-carousel__arrow"
+          name="next"
+          aria-label="{{ 'general.slider.next_slide' | t }}"
+          aria-controls="Slider-{{ section.id }}"
+        >
+          <span class="svg-wrapper">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+        </button>
+      </div>
+    </slider-component>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_product_carousel.name",
+  "tag": "section",
+  "class": "section cb-product-carousel-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "This week's coffees",
+      "label": "t:sections.cb_product_carousel.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "default": "A short list, changed with the seasons. Everything here was roasted in the last seven days.",
+      "label": "t:sections.cb_product_carousel.settings.intro.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "See all coffee",
+      "label": "t:sections.cb_product_carousel.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cb_product_carousel.settings.button_link.label",
+      "info": "t:sections.cb_product_carousel.settings.button_link.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_product_carousel.settings.header__products.content"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.cb_product_carousel.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8,
+      "label": "t:sections.cb_product_carousel.settings.products_to_show.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.cb_product_carousel.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.cb_product_carousel.settings.columns_mobile.options__1.label"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.cb_product_carousel.settings.columns_mobile.options__2.label"
+        }
+      ],
+      "default": "1",
+      "label": "t:sections.cb_product_carousel.settings.columns_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_product_carousel.settings.header__cards.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tasting_notes",
+      "default": true,
+      "label": "t:sections.cb_product_carousel.settings.show_tasting_notes.label",
+      "info": "t:sections.cb_product_carousel.settings.show_tasting_notes.info"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "square",
+          "label": "t:sections.cb_product_carousel.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.cb_product_carousel.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.cb_product_carousel.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.cb_product_carousel.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.cb_product_carousel.settings.show_secondary_image.label"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.cb_product_carousel.settings.quick_add.options__1.label"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.cb_product_carousel.settings.quick_add.options__2.label"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.cb_product_carousel.settings.quick_add.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_product_carousel.settings.header__background.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "decorative_shape",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.cb_product_carousel.settings.decorative_shape.options__1.label"
+        },
+        {
+          "value": "circle-right",
+          "label": "t:sections.cb_product_carousel.settings.decorative_shape.options__2.label"
+        },
+        {
+          "value": "circle-left",
+          "label": "t:sections.cb_product_carousel.settings.decorative_shape.options__3.label"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.cb_product_carousel.settings.decorative_shape.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:sections.cb_product_carousel.settings.background_image.label",
+      "info": "t:sections.cb_product_carousel.settings.background_image.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_product_carousel.presets.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,186 @@
+/* Dripster product carousel (sections/cb-product-carousel.liquid). Uses Dawn's slider-component. */
+
+.cb-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.cb-carousel__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.cb-carousel__background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Decorative yellow circle behind the cards */
+.cb-carousel--shape-circle-right::before,
+.cb-carousel--shape-circle-left::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 140vw;
+  aspect-ratio: 1;
+  top: 18%;
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+}
+
+.cb-carousel--shape-circle-right::before {
+  right: -70vw;
+}
+
+.cb-carousel--shape-circle-left::before {
+  left: -70vw;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-carousel--shape-circle-right::before,
+  .cb-carousel--shape-circle-left::before {
+    width: 72rem;
+    top: auto;
+    bottom: 8%;
+  }
+
+  .cb-carousel--shape-circle-right::before {
+    right: max(-12rem, calc(50% - 72rem));
+  }
+
+  .cb-carousel--shape-circle-left::before {
+    left: max(-12rem, calc(50% - 72rem));
+  }
+}
+
+/* Heading row */
+
+.cb-carousel__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: 2.4rem;
+}
+
+.cb-carousel__intro {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-carousel__button {
+  margin-top: 0.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-carousel__header {
+    flex-direction: row;
+    gap: 2.8rem;
+    margin-bottom: 3rem;
+  }
+
+  .cb-carousel__intro {
+    font-size: 1.3rem;
+  }
+
+  .cb-carousel__button {
+    margin: 0 0 0 auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Track: fixed number of cards per view, snapping to the start of each card */
+
+.cb-carousel__slider {
+  --cb-cols: var(--cb-cols-mobile);
+  --cb-gap: var(--grid-mobile-horizontal-spacing);
+  --cb-gutter: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-carousel__slider {
+    --cb-cols: var(--cb-cols-tablet);
+    --cb-gap: var(--grid-desktop-horizontal-spacing);
+    --cb-gutter: 5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cb-carousel__slider {
+    --cb-cols: var(--cb-cols-desktop);
+  }
+}
+
+.cb-carousel__track {
+  margin-bottom: 0;
+  column-gap: var(--cb-gap);
+}
+
+.cb-carousel__track .slider__slide {
+  flex: 0 0 auto;
+  width: calc((100% - (var(--cb-cols) - 1) * var(--cb-gap)) / var(--cb-cols));
+  max-width: none;
+  scroll-snap-align: start;
+}
+
+/* Arrows: Dawn's slider buttons, moved over the middle of the product images */
+
+.cb-carousel__buttons {
+  position: absolute;
+  top: 0.5rem;
+  left: var(--cb-gutter);
+  right: var(--cb-gutter);
+  aspect-ratio: calc(var(--cb-cols) * var(--cb-media-ratio)) / 1;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cb-carousel__arrow.slider-button {
+  pointer-events: auto;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0 -1.2rem;
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+}
+
+.cb-carousel__arrow .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.cb-carousel__arrow.slider-button[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cb-carousel__arrow.slider-button[disabled] .icon {
+  color: inherit;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-carousel__arrow.slider-button {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 -2rem;
+  }
+}
+
+/* Hide arrows when every card already fits */
+@media screen and (max-width: 749px) {
+  .cb-carousel--fits-mobile .cb-carousel__buttons {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cb-carousel--fits-desktop .cb-carousel__buttons {
+    display: none;
+  }
+}
