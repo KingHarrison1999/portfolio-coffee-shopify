@@ -1,0 +1,213 @@
+{% comment %}
+  Dripster link tiles: label-box heading and a row of portrait image tiles, each with a button-style label,
+  over a large decorative circle. Images can be shown as a navy and cream duotone.
+  Styles live in assets/cb-link-tiles.css.
+{% endcomment %}
+
+{{ 'cb-link-tiles.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="cb-tiles cb-tiles--shape-{{ section.settings.decorative_shape }}{% if section.settings.duotone %} cb-tiles--duotone{% endif %} color-{{ section.settings.color_scheme }} gradient isolate"
+>
+  <div
+    class="cb-tiles__inner page-width section-{{ section.id }}-padding"
+    style="--cb-tiles-columns: {{ section.settings.columns_desktop }}; --cb-tiles-ratio: {{ section.settings.image_ratio }};"
+  >
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cb-label-box cb-tiles__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="cb-tiles__list list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          <li class="cb-tiles__item" {{ block.shopify_attributes }}>
+            <a
+              {% if block.settings.link != blank %}
+                href="{{ block.settings.link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="cb-tiles__tile focus-inset"
+            >
+              <span class="cb-tiles__media">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 1000
+                    | image_tag:
+                      class: 'cb-tiles__image',
+                      widths: '300, 450, 600, 800, 1000',
+                      sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 100vw',
+                      loading: 'lazy',
+                      alt: ''
+                  }}
+                {%- else -%}
+                  {{ 'lifestyle-2' | placeholder_svg_tag: 'cb-tiles__image placeholder-svg' }}
+                {%- endif -%}
+              </span>
+              {%- if block.settings.label != blank -%}
+                <span class="cb-tiles__label">{{ block.settings.label | escape }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_link_tiles.name",
+  "tag": "section",
+  "class": "section cb-link-tiles-section",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Explore",
+      "label": "t:sections.cb_link_tiles.settings.heading.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "t:sections.cb_link_tiles.settings.columns_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "0.7",
+          "label": "t:sections.cb_link_tiles.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "1",
+          "label": "t:sections.cb_link_tiles.settings.image_ratio.options__2.label"
+        }
+      ],
+      "default": "0.7",
+      "label": "t:sections.cb_link_tiles.settings.image_ratio.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "duotone",
+      "default": true,
+      "label": "t:sections.cb_link_tiles.settings.duotone.label",
+      "info": "t:sections.cb_link_tiles.settings.duotone.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_link_tiles.settings.header__background.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "select",
+      "id": "decorative_shape",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.cb_link_tiles.settings.decorative_shape.options__1.label"
+        },
+        {
+          "value": "circle-left",
+          "label": "t:sections.cb_link_tiles.settings.decorative_shape.options__2.label"
+        },
+        {
+          "value": "circle-right",
+          "label": "t:sections.cb_link_tiles.settings.decorative_shape.options__3.label"
+        }
+      ],
+      "default": "circle-left",
+      "label": "t:sections.cb_link_tiles.settings.decorative_shape.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 84
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "t:sections.cb_link_tiles.blocks.tile.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.cb_link_tiles.blocks.tile.settings.image.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Shop coffee",
+          "label": "t:sections.cb_link_tiles.blocks.tile.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.cb_link_tiles.blocks.tile.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_link_tiles.presets.name",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Shop coffee", "link": "shopify://collections/all" } },
+        { "type": "tile", "settings": { "label": "Our story" } },
+        { "type": "tile", "settings": { "label": "Start a subscription" } },
+        { "type": "tile", "settings": { "label": "Read the guides" } },
+        { "type": "tile", "settings": { "label": "Get in touch" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

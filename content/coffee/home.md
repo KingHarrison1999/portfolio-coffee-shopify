@@ -27,6 +27,16 @@ Free UK delivery on orders over £30. Roasted every Tuesday and Thursday.
 
 ---
 
+## Single origins
+
+**Heading:** Single origins
+
+**Intro:** Coffees from a single farm or co-operative, bought in small lots and roasted to show off where they were grown. They change through the year, so try them while they're here.
+
+**Button:** See all coffee
+
+---
+
 ## Three-column feature
 
 **Heading:** Why it tastes better

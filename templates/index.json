@@ -48,7 +48,7 @@
       "type": "cb-product-carousel",
       "settings": {
         "heading": "Single origins",
-        "intro": "",
+        "intro": "Coffees from a single farm or co-operative, bought in small lots and roasted to show off where they were grown. They change through the year, so try them while they're here.",
         "button_label": "See all coffee",
         "button_link": "",
         "collection": "",
@@ -130,7 +130,63 @@
         "button_link": "",
         "color_scheme": "scheme-1"
       }
+    },
+    "link_tiles": {
+      "type": "cb-link-tiles",
+      "blocks": {
+        "tile_shop": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Shop coffee",
+            "link": "shopify://collections/all"
+          }
+        },
+        "tile_story": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Our story",
+            "link": ""
+          }
+        },
+        "tile_subscribe": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Start a subscription",
+            "link": ""
+          }
+        },
+        "tile_guides": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Read the guides",
+            "link": ""
+          }
+        },
+        "tile_contact": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Get in touch",
+            "link": ""
+          }
+        }
+      },
+      "block_order": ["tile_shop", "tile_story", "tile_subscribe", "tile_guides", "tile_contact"],
+      "settings": {
+        "heading": "Explore",
+        "columns_desktop": 5,
+        "image_ratio": "0.7",
+        "duotone": true,
+        "color_scheme": "scheme-3",
+        "decorative_shape": "circle-left",
+        "padding_top": 84,
+        "padding_bottom": 84
+      }
     }
   },
-  "order": ["hero", "core_range", "reserve_range", "feature_banner", "subscriptions"]
+  "order": ["hero", "core_range", "reserve_range", "feature_banner", "subscriptions", "link_tiles"]
 }

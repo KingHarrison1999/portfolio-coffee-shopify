@@ -1,0 +1,166 @@
+/* Dripster link tiles (sections/cb-link-tiles.liquid) */
+
+.cb-tiles {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative yellow circle. On mobile it is large enough to fill most of the section. */
+.cb-tiles--shape-circle-left::before,
+.cb-tiles--shape-circle-right::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 6rem;
+  width: 240vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+}
+
+.cb-tiles--shape-circle-left::before {
+  left: -40vw;
+}
+
+.cb-tiles--shape-circle-right::before {
+  right: -40vw;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-tiles--shape-circle-left::before,
+  .cb-tiles--shape-circle-right::before {
+    top: 50%;
+    width: 80rem;
+    transform: translateY(-50%);
+  }
+
+  .cb-tiles--shape-circle-left::before {
+    left: calc(50% - 62rem);
+  }
+
+  .cb-tiles--shape-circle-right::before {
+    left: auto;
+    right: calc(50% - 62rem);
+  }
+}
+
+/* Heading and grid */
+
+.cb-tiles__heading {
+  margin-bottom: 2.8rem;
+}
+
+.cb-tiles__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-tiles__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cb-tiles__list {
+    grid-template-columns: repeat(var(--cb-tiles-columns), minmax(0, 1fr));
+    gap: 2.8rem;
+  }
+}
+
+/* Tile */
+
+.cb-tiles__tile {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.cb-tiles__media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--cb-tiles-ratio);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: rgba(var(--color-foreground), 0.08);
+}
+
+.cb-tiles__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-long) ease;
+}
+
+.cb-tiles__media .placeholder-svg {
+  fill: rgba(var(--color-foreground), 0.35);
+}
+
+.cb-tiles__tile:hover .cb-tiles__image {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-tiles__tile:hover .cb-tiles__image {
+    transform: none;
+  }
+}
+
+/* Duotone: grey image, cream highlights (multiply) and navy shadows (lighten) */
+.cb-tiles--duotone .cb-tiles__image {
+  filter: grayscale(1) contrast(1.1);
+}
+
+.cb-tiles--duotone .cb-tiles__media::before,
+.cb-tiles--duotone .cb-tiles__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cb-tiles--duotone .cb-tiles__media::before {
+  background-color: var(--cb-color-cream);
+  mix-blend-mode: multiply;
+}
+
+.cb-tiles--duotone .cb-tiles__media::after {
+  background-color: var(--cb-color-navy);
+  mix-blend-mode: lighten;
+}
+
+/* Button-style label near the bottom of each tile */
+.cb-tiles__label {
+  position: absolute;
+  left: 50%;
+  bottom: 1.8rem;
+  z-index: 1;
+  transform: translateX(-50%);
+  min-width: 60%;
+  max-width: calc(100% - 2.4rem);
+  padding: 1.2rem 1.6rem;
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cb-tiles__tile:hover .cb-tiles__label,
+.cb-tiles__tile:focus-visible .cb-tiles__label {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-tiles__label {
+    font-size: 1.2rem;
+  }
+}
