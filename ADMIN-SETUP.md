@@ -118,4 +118,12 @@ Switch the page selector to Products > Default product. Every product uses this 
 
     Optional images can be left blank: the section falls back to its colour scheme, the text logo or the built-in icons. The Hero can use a Background video instead of an image.
 
+    **Preparing the images:** `tools/prep_images.py` crops and resizes everything in the table. Put the raw files in `images-raw/` (in the project root), named as below with any of .jpg, .jpeg, .png, .webp, .tif or .tiff, then run `py tools/prep_images.py`. The results go to `images-ready/`: photos as compressed JPGs, and logos, icons, badges and illustrations as transparent PNGs. Run `py tools/prep_images.py --list` to print the names and sizes. Both folders are ignored by git. The script needs Pillow (`py -m pip install -r tools/requirements.txt`).
+    - Product photos: `product-tasting-set`, `product-hilltop-house-blend`, `product-night-shift-espresso`, `product-ethiopia-gedeo-washed`, `product-colombia-huila-las-flores`, `product-kenya-kirinyaga-aa`, `product-guatemala-huehuetenango`, `product-sumatra-gayo`, `product-peru-swiss-water-decaf`
+    - Logos: `logo`, `favicon`, `footer-logo`, and `badge-<name>` for each footer badge (for example `badge-organic`)
+    - Home page: `hero`, `hero-mobile`, `feature-banner`, `feature-banner-mobile`, `never-run-out`, `never-run-out-illustration`, `carousel-background`
+    - Explore tiles (home and product page): `tile-shop-coffee`, `tile-our-story`, `tile-start-a-subscription`, `tile-read-the-guides`, `tile-get-in-touch`
+    - Product page: `about-illustration`, `how-to-brew-background`, `icon-pour-over`, `icon-espresso`, `icon-aeropress`, `icon-moka-pot`, `icon-cafetiere`, `icon-chemex`
+    - Contact page: `contact`
+
 27. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.

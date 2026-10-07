@@ -16,3 +16,8 @@ images/
 # Local editor settings and Shopify CLI store config
 .vscode/
 shopify.theme.toml
+
+# Theme photos before and after tools/prep_images.py
+images-raw/
+images-ready/
+__pycache__/
