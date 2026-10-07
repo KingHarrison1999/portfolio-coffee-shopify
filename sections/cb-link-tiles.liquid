@@ -41,10 +41,15 @@
               {% else %}
                 role="link" aria-disabled="true"
               {% endif %}
-              class="cb-tiles__tile focus-inset"
+              class="cb-tiles__tile"
             >
               <span class="cb-tiles__media">
                 {%- if block.settings.image != blank -%}
+                  {%- comment -%} The label names the link; without one, the image alt has to {%- endcomment -%}
+                  {%- assign tile_alt = '' -%}
+                  {%- if block.settings.label == blank -%}
+                    {%- assign tile_alt = block.settings.image.alt | escape -%}
+                  {%- endif -%}
                   {{
                     block.settings.image
                     | image_url: width: 1000
@@ -53,7 +58,7 @@
                       widths: '300, 450, 600, 800, 1000',
                       sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 100vw',
                       loading: 'lazy',
-                      alt: ''
+                      alt: tile_alt
                   }}
                 {%- else -%}
                   {{ 'lifestyle-2' | placeholder_svg_tag: 'cb-tiles__image placeholder-svg' }}

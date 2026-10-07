@@ -60,7 +60,7 @@
                 >
                 {%- liquid
                   assign loading = 'lazy'
-                  if forloop.first
+                  if forloop.first and section.index == 1
                     assign loading = 'eager'
                   endif
                 -%}

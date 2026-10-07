@@ -113,8 +113,9 @@
             {%- assign skip_card_product_styles = false -%}
             {%- for product in carousel_collection.products limit: section.settings.products_to_show -%}
               {%- liquid
+                # Eager only for the cards visible at load, when the carousel is near the top of the page
                 assign lazy_load = true
-                if forloop.index <= columns_desktop
+                if section.index <= 2 and forloop.index <= columns_desktop
                   assign lazy_load = false
                 endif
 

@@ -153,6 +153,13 @@
   text-transform: uppercase;
 }
 
+/* Solid ring outside the tile, so it shows against both the photo and the yellow circle */
+.cb-tiles__tile:focus-visible {
+  outline: 0.3rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+  box-shadow: none;
+}
+
 .cb-tiles__tile:hover .cb-tiles__label,
 .cb-tiles__tile:focus-visible .cb-tiles__label {
   text-decoration: underline;

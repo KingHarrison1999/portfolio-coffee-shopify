@@ -214,10 +214,11 @@
               <li class="cb-footer__badge" {{ block.shopify_attributes }}>
                 {%- capture badge_image -%}
                   {%- if block.settings.image != blank -%}
+                    {%- assign badge_alt = block.settings.image.alt | default: block.settings.label | escape -%}
                     {{
                       block.settings.image
                       | image_url: width: 300
-                      | image_tag: loading: 'lazy', widths: '100, 150, 200, 300', sizes: '150px'
+                      | image_tag: loading: 'lazy', widths: '100, 150, 200, 300', sizes: '150px', alt: badge_alt
                     }}
                   {%- elsif request.design_mode -%}
                     <span class="cb-footer__badge-placeholder">
@@ -225,8 +226,9 @@
                     </span>
                   {%- endif -%}
                 {%- endcapture -%}
-                {%- if block.settings.link != blank -%}
-                  <a href="{{ block.settings.link }}" class="cb-footer__badge-link focus-inset">{{ badge_image }}</a>
+                {%- comment -%} Only link a real image, so the live site never shows an empty link {%- endcomment -%}
+                {%- if block.settings.link != blank and block.settings.image != blank -%}
+                  <a href="{{ block.settings.link }}" class="cb-footer__badge-link">{{ badge_image }}</a>
                 {%- else -%}
                   {{ badge_image }}
                 {%- endif -%}
@@ -460,6 +462,12 @@
           "id": "image",
           "label": "t:sections.cb_footer.blocks.badge.settings.image.label",
           "info": "t:sections.cb_footer.blocks.badge.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.cb_footer.blocks.badge.settings.label.label",
+          "info": "t:sections.cb_footer.blocks.badge.settings.label.info"
         },
         {
           "type": "url",

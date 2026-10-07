@@ -121,8 +121,8 @@
   cursor: pointer;
 }
 
-.cb-hero__video-toggle[aria-pressed='false'] .cb-hero__video-label--play,
-.cb-hero__video-toggle[aria-pressed='true'] .cb-hero__video-label--pause {
+.cb-hero__video-toggle[data-paused='false'] .cb-hero__video-label--play,
+.cb-hero__video-toggle[data-paused='true'] .cb-hero__video-label--pause {
   display: none;
 }
 

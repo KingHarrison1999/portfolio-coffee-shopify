@@ -154,6 +154,8 @@
               class="select__select"
               name="contact[{{ enquiry_label }}]"
             >
+              {%- comment -%} Shows the label in the closed field, like the placeholders on the text fields {%- endcomment -%}
+              <option value="" disabled selected>{{ enquiry_label }}</option>
               {%- for option in enquiry_options -%}
                 {%- assign option_text = option | strip | escape -%}
                 {%- if option_text != blank -%}

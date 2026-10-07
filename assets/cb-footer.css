@@ -146,6 +146,12 @@
   display: block;
 }
 
+.cb-footer__badge-link:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.4rem;
+  box-shadow: none;
+}
+
 /* Legal bar */
 
 .cb-footer__bottom {

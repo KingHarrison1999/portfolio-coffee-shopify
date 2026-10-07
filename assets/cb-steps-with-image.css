@@ -175,7 +175,11 @@
   .cb-steps__list {
     margin-top: 1.6rem;
   }
+}
 
+/* Wide screens: label and description side by side. Below 990px the text column is too narrow for both. */
+
+@media screen and (min-width: 990px) {
   .cb-steps__step {
     display: grid;
     grid-template-columns: 17rem minmax(0, 1fr);

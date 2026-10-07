@@ -44,7 +44,7 @@
             preload: 'metadata',
             image_size: '2400x'
         }}
-        <button type="button" class="cb-hero__video-toggle focus-inset" aria-pressed="false">
+        <button type="button" class="cb-hero__video-toggle focus-inset" data-paused="false">
           <span class="cb-hero__video-label cb-hero__video-label--pause">
             {{- 'sections.cb_hero.pause_video' | t -}}
           </span>
@@ -57,6 +57,14 @@
       {%- liquid
         assign image_mobile = section.settings.image_mobile | default: section.settings.image
         assign image_alt = section.settings.image.alt | escape
+
+        # Only the first section on the page is likely to be the largest thing on screen at load
+        assign image_loading = 'lazy'
+        assign image_priority = 'auto'
+        if section.index == 1
+          assign image_loading = 'eager'
+          assign image_priority = 'high'
+        endif
       -%}
       <picture class="cb-hero__picture">
         <source
@@ -75,8 +83,8 @@
             class: 'cb-hero__image',
             widths: '750, 1100, 1500, 2000, 2400, 3000',
             sizes: '100vw',
-            loading: 'eager',
-            fetchpriority: 'high',
+            loading: image_loading,
+            fetchpriority: image_priority,
             alt: image_alt
         }}
       </picture>
@@ -160,12 +168,12 @@
 
           play() {
             this.video.play();
-            this.button.setAttribute('aria-pressed', 'false');
+            this.button.dataset.paused = 'false';
           }
 
           pause() {
             this.video.pause();
-            this.button.setAttribute('aria-pressed', 'true');
+            this.button.dataset.paused = 'true';
           }
         },
       );
