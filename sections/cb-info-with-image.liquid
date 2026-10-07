@@ -1,0 +1,279 @@
+{% comment %}
+  Dripster info with image: a text column (heading, then blocks for subheadings with text, an
+  address and contact lines) beside a tall image that runs to the edge of the screen.
+  On mobile the image comes first. Styles live in assets/cb-info-with-image.css.
+{% endcomment %}
+
+{{ 'cb-info-with-image.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #CbInfo-{{ section.id }} {
+    --cb-info-padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    --cb-info-padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #CbInfo-{{ section.id }} {
+      --cb-info-padding-top: {{ section.settings.padding_top }}px;
+      --cb-info-padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="CbInfo-{{ section.id }}"
+  class="cb-info cb-info--image-{{ section.settings.image_position }} color-{{ section.settings.color_scheme }} gradient"
+>
+  <div class="cb-info__media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2000
+        | image_tag:
+          class: 'cb-info__image',
+          widths: '600, 900, 1200, 1600, 2000',
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          loading: 'lazy'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'cb-info__image placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="cb-info__content">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cb-info__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'text' -%}
+          <div class="cb-info__block cb-info__block--text" {{ block.shopify_attributes }}>
+            {%- if block.settings.subheading != blank -%}
+              <h3 class="cb-info__subheading cb-heading-caps">{{ block.settings.subheading | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="cb-info__text rte">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </div>
+
+        {%- when 'address' -%}
+          <address class="cb-info__block cb-info__block--address" {{ block.shopify_attributes }}>
+            {{- block.settings.address | escape | newline_to_br -}}
+          </address>
+
+        {%- when 'contact_line' -%}
+          {%- liquid
+            assign value = block.settings.value | strip
+            assign href = blank
+            if block.settings.link_type == 'email'
+              assign href = 'mailto:' | append: value
+            elsif block.settings.link_type == 'phone'
+              assign href = 'tel:' | append: value | remove: ' '
+            endif
+          -%}
+          <p
+            class="cb-info__block cb-info__block--line{% if block.settings.bold %} cb-info__block--bold{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.label != blank -%}
+              <span class="cb-info__label">{{ block.settings.label | escape }}</span>
+            {% endif %}
+            {%- if href != blank -%}
+              <a href="{{ href | escape }}" class="link">{{ value | escape }}</a>
+            {%- else -%}
+              {{- value | escape -}}
+            {%- endif -%}
+          </p>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_info_with_image.name",
+  "tag": "section",
+  "class": "section cb-info-with-image-section",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Contact details",
+      "label": "t:sections.cb_info_with_image.settings.heading.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_info_with_image.settings.header__image.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.cb_info_with_image.settings.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "right",
+          "label": "t:sections.cb_info_with_image.settings.image_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.cb_info_with_image.settings.image_position.options__2.label"
+        }
+      ],
+      "default": "right",
+      "label": "t:sections.cb_info_with_image.settings.image_position.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.cb_info_with_image.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "subheading",
+          "default": "Subheading",
+          "label": "t:sections.cb_info_with_image.blocks.text.settings.subheading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Add some text, with links if you need them.</p>",
+          "label": "t:sections.cb_info_with_image.blocks.text.settings.text.label"
+        }
+      ]
+    },
+    {
+      "type": "address",
+      "name": "t:sections.cb_info_with_image.blocks.address.name",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "address",
+          "default": "Dripster Coffee Co.\nBristol, UK",
+          "label": "t:sections.cb_info_with_image.blocks.address.settings.address.label",
+          "info": "t:sections.cb_info_with_image.blocks.address.settings.address.info"
+        }
+      ]
+    },
+    {
+      "type": "contact_line",
+      "name": "t:sections.cb_info_with_image.blocks.contact_line.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Email:",
+          "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.label.label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "default": "hello@coffeebrand.example",
+          "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.value.label"
+        },
+        {
+          "type": "select",
+          "id": "link_type",
+          "options": [
+            {
+              "value": "email",
+              "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.link_type.options__1.label"
+            },
+            {
+              "value": "phone",
+              "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.link_type.options__2.label"
+            },
+            {
+              "value": "none",
+              "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.link_type.options__3.label"
+            }
+          ],
+          "default": "email",
+          "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.link_type.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "bold",
+          "default": false,
+          "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.bold.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_info_with_image.presets.name",
+      "blocks": [
+        {
+          "type": "text",
+          "settings": {
+            "subheading": "Hours",
+            "text": "<p>Monday to Friday, 9am to 5pm. We aim to reply within one working day.</p>"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "subheading": "Roastery",
+            "text": "<p>Please note the roastery isn't open to the public, but we hold open days a few times a year. Join the newsletter to hear about the next one.</p>"
+          }
+        },
+        {
+          "type": "address"
+        },
+        {
+          "type": "contact_line",
+          "settings": {
+            "label": "Phone:",
+            "value": "01632 960 418",
+            "link_type": "phone",
+            "bold": true
+          }
+        },
+        {
+          "type": "contact_line"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

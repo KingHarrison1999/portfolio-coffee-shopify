@@ -4149,6 +4149,135 @@
       "presets": {
         "name": "Content card over image"
       }
+    },
+    "cb_contact_form": {
+      "name": "Contact form (Dripster)",
+      "settings": {
+        "heading": {
+          "label": "Heading",
+          "info": "Leave blank to use the page title."
+        },
+        "intro": {
+          "label": "Intro"
+        },
+        "header__fields": {
+          "content": "Form fields"
+        },
+        "name_label": {
+          "label": "Name field label"
+        },
+        "email_label": {
+          "label": "Email field label"
+        },
+        "extra_label": {
+          "label": "Extra field label",
+          "info": "An optional single-line field, for example an order number. Leave blank to hide it."
+        },
+        "enquiry_label": {
+          "label": "Enquiry type label",
+          "info": "Read by screen readers and shown in the email you receive."
+        },
+        "enquiry_options": {
+          "label": "Enquiry type options",
+          "info": "One option per line. The first is selected by default. Leave blank to hide the dropdown."
+        },
+        "message_label": {
+          "label": "Message field label"
+        },
+        "consent_text": {
+          "label": "Checkbox text",
+          "info": "For example a terms and conditions agreement, with a link. Leave blank to hide the checkbox."
+        },
+        "consent_required": {
+          "label": "Checkbox must be ticked to send"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "accent_button": {
+          "label": "Use the accent button colour"
+        },
+        "success_message": {
+          "label": "Message after sending"
+        }
+      },
+      "presets": {
+        "name": "Contact form (Dripster)"
+      }
+    },
+    "cb_info_with_image": {
+      "name": "Info with image",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "header__image": {
+          "content": "Image"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "image_position": {
+          "label": "Image position on desktop",
+          "options__1": {
+            "label": "Right"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Subheading and text",
+          "settings": {
+            "subheading": {
+              "label": "Subheading"
+            },
+            "text": {
+              "label": "Text"
+            }
+          }
+        },
+        "address": {
+          "name": "Address",
+          "settings": {
+            "address": {
+              "label": "Address",
+              "info": "Each line shows on its own line, in bold."
+            }
+          }
+        },
+        "contact_line": {
+          "name": "Contact line",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "value": {
+              "label": "Email address, phone number or text"
+            },
+            "link_type": {
+              "label": "Link",
+              "options__1": {
+                "label": "Email"
+              },
+              "options__2": {
+                "label": "Phone"
+              },
+              "options__3": {
+                "label": "No link"
+              }
+            },
+            "bold": {
+              "label": "Bold text"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Info with image"
+      }
     }
   }
 }

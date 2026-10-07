@@ -1,0 +1,365 @@
+{% comment %}
+  Dripster contact form: a narrow centred column with a large title, an optional intro, then Dawn's
+  built-in contact form (so submissions still arrive in the store's inbox). Name and email sit side
+  by side on desktop, followed by an optional extra field, an optional enquiry-type dropdown, the
+  message, an optional terms checkbox and an accent send button. Every label is a section setting.
+  Styles live in assets/section-contact-form.css (Dawn) and assets/cb-contact-form.css.
+{% endcomment %}
+
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+{{ 'cb-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign form_id = 'ContactForm-' | append: section.id
+  assign heading = section.settings.heading
+  if heading == blank and page
+    assign heading = page.title | escape
+  endif
+
+  assign default_name = 'templates.contact.form.name' | t
+  assign default_email = 'templates.contact.form.email' | t
+  assign default_enquiry = 'templates.contact.form.enquiry_type' | t
+  assign default_message = 'templates.contact.form.comment' | t
+  assign default_send = 'templates.contact.form.send' | t
+  assign default_success = 'templates.contact.form.post_success' | t
+
+  assign name_label = section.settings.name_label | default: default_name | escape
+  assign email_label = section.settings.email_label | default: default_email | escape
+  assign extra_label = section.settings.extra_label | escape
+  assign enquiry_label = section.settings.enquiry_label | default: default_enquiry | escape
+  assign message_label = section.settings.message_label | default: default_message | escape
+  assign button_label = section.settings.button_label | default: default_send | escape
+  assign success_message = section.settings.success_message | default: default_success | escape
+  assign enquiry_options = section.settings.enquiry_options | newline_to_br | split: '<br />'
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="contact cb-contact page-width page-width--narrow section-{{ section.id }}-padding">
+    {%- if heading != blank -%}
+      <h1 class="cb-contact__title {{ section.settings.heading_size }}">{{ heading }}</h1>
+    {%- else -%}
+      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.intro != blank -%}
+      <div class="cb-contact__intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+
+    {%- form 'contact', id: form_id, class: 'isolate cb-contact__form' -%}
+      {%- if form.posted_successfully? -%}
+        <h2 class="form-status form-status-list form__message" tabindex="-1" autofocus>
+          {{- 'icon-success.svg' | inline_asset_content -}}
+          {{ success_message }}
+        </h2>
+      {%- elsif form.errors -%}
+        <div class="form__message">
+          <h2 class="form-status caption-large text-body" role="alert" tabindex="-1" autofocus>
+            {{- 'icon-error.svg' | inline_asset_content -}}
+            {{ 'templates.contact.form.error_heading' | t }}
+          </h2>
+        </div>
+        <ul class="form-status-list caption-large" role="list">
+          <li>
+            <a href="#{{ form_id }}-email" class="link">
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+
+      <div class="contact__fields">
+        <div class="field">
+          <input
+            class="field__input"
+            autocomplete="name"
+            type="text"
+            id="{{ form_id }}-name"
+            name="contact[{{ name_label }}]"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="{{ name_label }}"
+          >
+          <label class="field__label" for="{{ form_id }}-name">{{ name_label }}</label>
+        </div>
+        <div class="field field--with-error">
+          <input
+            autocomplete="email"
+            type="email"
+            id="{{ form_id }}-email"
+            class="field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            required
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="{{ form_id }}-email-error"
+            {% endif %}
+            placeholder="{{ email_label }}"
+          >
+          <label class="field__label" for="{{ form_id }}-email">
+            {{- email_label }}
+            <span aria-hidden="true">*</span></label
+          >
+          {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="{{ form_id }}-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                <span class="svg-wrapper">
+                  {{- 'icon-error.svg' | inline_asset_content -}}
+                </span>
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if extra_label != blank -%}
+        <div class="field">
+          <input
+            type="text"
+            id="{{ form_id }}-extra"
+            class="field__input"
+            name="contact[{{ extra_label }}]"
+            placeholder="{{ extra_label }}"
+          >
+          <label class="field__label" for="{{ form_id }}-extra">{{ extra_label }}</label>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.enquiry_options != blank -%}
+        <div class="cb-contact__select">
+          <label class="visually-hidden" for="{{ form_id }}-enquiry">{{ enquiry_label }}</label>
+          <div class="select">
+            <select
+              id="{{ form_id }}-enquiry"
+              class="select__select"
+              name="contact[{{ enquiry_label }}]"
+            >
+              {%- for option in enquiry_options -%}
+                {%- assign option_text = option | strip | escape -%}
+                {%- if option_text != blank -%}
+                  <option value="{{ option_text }}">{{ option_text }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="field">
+        <textarea
+          rows="4"
+          id="{{ form_id }}-body"
+          class="text-area field__input"
+          name="contact[{{ message_label }}]"
+          placeholder="{{ message_label }}"
+        >
+          {{- form.body -}}
+        </textarea>
+        <label class="form__label field__label" for="{{ form_id }}-body">{{ message_label }}</label>
+      </div>
+
+      {%- if section.settings.consent_text != blank -%}
+        <div class="cb-contact__consent">
+          <input
+            type="checkbox"
+            id="{{ form_id }}-consent"
+            class="cb-contact__checkbox"
+            name="contact[{{ section.settings.consent_text | strip_html | escape }}]"
+            value="Yes"
+            {% if section.settings.consent_required %}
+              required
+            {% endif %}
+          >
+          <label for="{{ form_id }}-consent">{{ section.settings.consent_text }}</label>
+        </div>
+      {%- endif -%}
+
+      <div class="contact__button cb-contact__button">
+        <button
+          type="submit"
+          class="button{% if section.settings.accent_button %} cb-button--accent{% endif %}"
+        >
+          {{ button_label }}
+        </button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_contact_form.name",
+  "tag": "section",
+  "class": "section cb-contact-form-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Get in touch",
+      "label": "t:sections.cb_contact_form.settings.heading.label",
+      "info": "t:sections.cb_contact_form.settings.heading.info"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "default": "<p>Questions about an order, a coffee or brewing at home? We're happy to help.</p>",
+      "label": "t:sections.cb_contact_form.settings.intro.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cb_contact_form.settings.header__fields.content"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "default": "Name",
+      "label": "t:sections.cb_contact_form.settings.name_label.label"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "default": "Email",
+      "label": "t:sections.cb_contact_form.settings.email_label.label"
+    },
+    {
+      "type": "text",
+      "id": "extra_label",
+      "default": "Order number (optional)",
+      "label": "t:sections.cb_contact_form.settings.extra_label.label",
+      "info": "t:sections.cb_contact_form.settings.extra_label.info"
+    },
+    {
+      "type": "text",
+      "id": "enquiry_label",
+      "default": "Enquiry type",
+      "label": "t:sections.cb_contact_form.settings.enquiry_label.label",
+      "info": "t:sections.cb_contact_form.settings.enquiry_label.info"
+    },
+    {
+      "type": "textarea",
+      "id": "enquiry_options",
+      "default": "General enquiry\nOrders and delivery\nOur coffee and brewing\nWholesale",
+      "label": "t:sections.cb_contact_form.settings.enquiry_options.label",
+      "info": "t:sections.cb_contact_form.settings.enquiry_options.info"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "default": "Message",
+      "label": "t:sections.cb_contact_form.settings.message_label.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "consent_text",
+      "default": "I agree to the <a href=\"/policies/terms-of-service\">terms and conditions</a>",
+      "label": "t:sections.cb_contact_form.settings.consent_text.label",
+      "info": "t:sections.cb_contact_form.settings.consent_text.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "consent_required",
+      "default": true,
+      "label": "t:sections.cb_contact_form.settings.consent_required.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Send message",
+      "label": "t:sections.cb_contact_form.settings.button_label.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "accent_button",
+      "default": true,
+      "label": "t:sections.cb_contact_form.settings.accent_button.label"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "default": "Thanks for getting in touch. We'll get back to you within one working day.",
+      "label": "t:sections.cb_contact_form.settings.success_message.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_contact_form.presets.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,25 +1,78 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "form": {
+      "type": "cb-contact-form",
       "settings": {
-        "padding_top": 36,
+        "heading": "Get in touch",
+        "heading_size": "h1",
+        "intro": "<p>Questions about an order, a coffee or brewing at home? We're happy to help.</p>",
+        "name_label": "Name",
+        "email_label": "Email",
+        "extra_label": "Order number (optional)",
+        "enquiry_label": "Enquiry type",
+        "enquiry_options": "General enquiry\nOrders and delivery\nOur coffee and brewing\nWholesale",
+        "message_label": "Message",
+        "consent_text": "I agree to the <a href=\"/policies/terms-of-service\">terms and conditions</a>",
+        "consent_required": true,
+        "button_label": "Send message",
+        "accent_button": true,
+        "success_message": "Thanks for getting in touch. We'll get back to you within one working day.",
+        "color_scheme": "scheme-1",
+        "padding_top": 44,
         "padding_bottom": 36
       }
     },
-    "form": {
-      "type": "contact-form",
+    "info": {
+      "type": "cb-info-with-image",
+      "blocks": {
+        "hours": {
+          "type": "text",
+          "settings": {
+            "subheading": "Hours",
+            "text": "<p>Monday to Friday, 9am to 5pm. We aim to reply within one working day.</p>"
+          }
+        },
+        "roastery": {
+          "type": "text",
+          "settings": {
+            "subheading": "Roastery",
+            "text": "<p>Please note the roastery isn't open to the public, but we hold open days a few times a year. Join the newsletter to hear about the next one.</p>"
+          }
+        },
+        "address": {
+          "type": "address",
+          "settings": {
+            "address": "Dripster Coffee Co.\nBristol, UK"
+          }
+        },
+        "phone": {
+          "type": "contact_line",
+          "settings": {
+            "label": "Phone:",
+            "value": "01632 960 418",
+            "link_type": "phone",
+            "bold": true
+          }
+        },
+        "email": {
+          "type": "contact_line",
+          "settings": {
+            "label": "Email:",
+            "value": "hello@coffeebrand.example",
+            "link_type": "email",
+            "bold": false
+          }
+        }
+      },
+      "block_order": ["hours", "roastery", "address", "phone", "email"],
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
-        "color_scheme": "scheme-1",
+        "heading": "Contact details",
+        "image_position": "right",
+        "color_scheme": "scheme-3",
         "padding_top": 36,
         "padding_bottom": 36
       }
     }
   },
-  "order": [
-    "main",
-    "form"
-  ]
+  "order": ["form", "info"]
 }

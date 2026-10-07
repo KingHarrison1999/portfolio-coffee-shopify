@@ -1,0 +1,93 @@
+/* Dripster contact form (sections/cb-contact-form.liquid). Builds on Dawn's section-contact-form.css. */
+
+.cb-contact__title {
+  margin: 0 0 2.4rem;
+  font-weight: var(--font-heading-weight);
+}
+
+.cb-contact__intro {
+  margin: -0.8rem 0 2.4rem;
+}
+
+.cb-contact__intro > :first-child {
+  margin-top: 0;
+}
+
+.cb-contact__intro > :last-child {
+  margin-bottom: 0;
+}
+
+/* Enquiry type dropdown: same frame and spacing as the text fields */
+.cb-contact__select {
+  margin-bottom: 1.5rem;
+}
+
+.cb-contact__select .select {
+  width: 100%;
+}
+
+.cb-contact__select .select__select {
+  height: 4.6rem;
+  padding-left: 1.5rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.cb-contact .text-area {
+  min-height: 9.4rem;
+}
+
+/* Terms checkbox: small native box with a linked label */
+.cb-contact__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.cb-contact__checkbox {
+  flex-shrink: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.25rem 0 0;
+  accent-color: rgb(var(--color-foreground));
+}
+
+.cb-contact__consent a {
+  color: inherit;
+  text-underline-offset: 0.2rem;
+}
+
+.cb-contact__button.contact__button {
+  margin-top: 3.2rem;
+}
+
+.cb-contact__button .button {
+  min-width: 11.2rem;
+  min-height: 4.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-contact__title {
+    margin-bottom: 3.6rem;
+  }
+
+  .cb-contact__intro {
+    margin: -1.6rem 0 3.6rem;
+  }
+
+  .cb-contact__select {
+    margin-bottom: 2rem;
+  }
+
+  .cb-contact__consent {
+    margin-top: 0;
+  }
+
+  .cb-contact__button.contact__button {
+    margin-top: 4rem;
+  }
+}

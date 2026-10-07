@@ -39,7 +39,7 @@ Everything to do in the Shopify admin and theme editor so the theme looks finish
 
 ### Pages
 
-10. **Create the Contact page:** Online Store > Pages > Add page, title `Contact` (handle `contact`), theme template `page.contact`, and paste the "Contact details" section of `content/coffee/contact.md` into the content.
+10. **Create the Contact page:** Online Store > Pages > Add page, title `Contact` (handle `contact`), and under Theme template choose `page.contact`. Leave the content empty: the template does not show it, and all the copy is edited in the theme editor. Form submissions are emailed to the store's contact email (Settings > General > Store details).
 
 ### Navigation
 
@@ -77,5 +77,6 @@ Online Store > Themes > Customise.
 21. **Feature banner:** the "Getting the most from your beans" slide > Image (and optionally Mobile image).
 22. **Steps with image ("Never run out"):** Image, plus an optional Illustration beside the heading (transparent PNG or SVG).
 23. **Link tiles ("Explore"):** an Image on each of the 5 tiles (`Shop coffee`, `Our story`, `Start a subscription`, `Read the guides`, `Get in touch`), and set the `Get in touch` tile's link to the Contact page (tiles with no link are not clickable).
-24. **Optional:** Product carousel > Background image (texture behind the cards), and Badge blocks in the Dripster footer for certification logos.
-25. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.
+24. **Contact page:** switch the page selector to Pages > `page.contact`, then Info with image ("Contact details") > Image (a portrait photo works best).
+25. **Optional:** Product carousel > Background image (texture behind the cards), and Badge blocks in the Dripster footer for certification logos.
+26. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.
