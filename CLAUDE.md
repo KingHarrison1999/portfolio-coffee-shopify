@@ -30,3 +30,11 @@ The layout and structure of this theme are based on darkwoodscoffee.co.uk, which
 - Put translatable strings in `locales/en.default.json` and schema labels in `locales/en.default.schema.json`.
 - Run `npm run check` (Theme Check) and `npm run format` before committing.
 - Preview locally with `shopify theme dev`.
+
+## Commands
+
+These keep commands matching the allow list in `.claude/settings.json`, so they run without a permission prompt.
+
+- Always use the Bash tool, not PowerShell.
+- Run every command from the project root. Never add a `cd` prefix.
+- Run git commands as separate, simple commands: `git add`, then `git commit -m "..."`, then `git push`. Do not chain them with `&&` or `;`, and do not use heredocs for commit messages.
