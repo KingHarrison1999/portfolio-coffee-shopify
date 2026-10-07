@@ -1,0 +1,303 @@
+{% comment %}
+  Dripster content card over image: a full-width background image with a pale card on top.
+  The card holds blocks in order: text (heading and rich text), tasting notes (from the product
+  metafield custom.tasting_notes) and brew method icons. All brew method blocks are shown
+  together as one row, where the first of them sits. On mobile the card sits inside the image with a border of image showing.
+  Styles live in assets/cb-content-card-over-image.css. No JavaScript.
+{% endcomment %}
+
+{{ 'cb-content-card-over-image.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="cb-card-over-image color-{{ section.settings.color_scheme }} gradient isolate">
+  {%- if section.settings.background_image != blank -%}
+    <div class="cb-card-over-image__background" aria-hidden="true">
+      {{
+        section.settings.background_image
+        | image_url: width: 2400
+        | image_tag: loading: 'lazy', widths: '750, 1100, 1500, 2000, 2400', sizes: '100vw', alt: ''
+      }}
+    </div>
+  {%- endif -%}
+
+  <div class="cb-card-over-image__inner page-width section-{{ section.id }}-padding">
+    <div class="cb-card-over-image__card cb-card-over-image__card--{{ section.settings.card_position }} color-{{ section.settings.card_color_scheme }}">
+      {%- liquid
+        assign brew_row_rendered = false
+        assign tasting_notes = product.metafields.custom.tasting_notes.value
+      -%}
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'text' -%}
+            <div class="cb-card-over-image__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}
+                <h2 class="cb-card-over-image__heading h3">{{ block.settings.heading | escape }}</h2>
+                <hr class="cb-card-over-image__rule">
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="cb-card-over-image__text rte">{{ block.settings.text }}</div>
+              {%- endif -%}
+            </div>
+          {%- when 'tasting_notes' -%}
+            {%- if tasting_notes != blank or block.settings.text != blank -%}
+              <div class="cb-card-over-image__block" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="cb-card-over-image__heading h3">{{ block.settings.heading | escape }}</h2>
+                  <hr class="cb-card-over-image__rule">
+                {%- endif -%}
+                <div class="cb-card-over-image__text rte">
+                  {%- if tasting_notes != blank -%}
+                    <p class="cb-card-over-image__notes">{{ tasting_notes | escape }}</p>
+                  {%- endif -%}
+                  {{ block.settings.text }}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- when 'brew_method' -%}
+            {%- unless brew_row_rendered -%}
+              {%- assign brew_methods = section.blocks | where: 'type', 'brew_method' -%}
+              <ul class="cb-card-over-image__methods list-unstyled" role="list">
+                {%- for method in brew_methods -%}
+                  <li class="cb-card-over-image__method" {{ method.shopify_attributes }}>
+                    {%- if method.settings.image != blank -%}
+                      {{
+                        method.settings.image
+                        | image_url: width: 120
+                        | image_tag: loading: 'lazy', class: 'cb-card-over-image__method-image', alt: ''
+                      }}
+                    {%- else -%}
+                      {% render 'cb-brew-icon', icon: method.settings.icon %}
+                    {%- endif -%}
+                    <span class="cb-card-over-image__method-label{% unless section.settings.show_method_labels %} visually-hidden{% endunless %}">
+                      {{- method.settings.label | escape -}}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- assign brew_row_rendered = true -%}
+            {%- endunless -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_content_card_over_image.name",
+  "tag": "section",
+  "class": "section cb-content-card-over-image-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:sections.cb_content_card_over_image.settings.background_image.label",
+      "info": "t:sections.cb_content_card_over_image.settings.background_image.info"
+    },
+    {
+      "type": "select",
+      "id": "card_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.cb_content_card_over_image.settings.card_position.options__1.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.cb_content_card_over_image.settings.card_position.options__2.label"
+        }
+      ],
+      "default": "right",
+      "label": "t:sections.cb_content_card_over_image.settings.card_position.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_method_labels",
+      "default": false,
+      "label": "t:sections.cb_content_card_over_image.settings.show_method_labels.label",
+      "info": "t:sections.cb_content_card_over_image.settings.show_method_labels.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.cb_content_card_over_image.settings.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "t:sections.cb_content_card_over_image.settings.card_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:sections.cb_content_card_over_image.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "How to brew",
+          "label": "t:sections.cb_content_card_over_image.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Start with whatever kit you already have. All of our coffees are roasted to work as filter and as espresso.</p>",
+          "label": "t:sections.cb_content_card_over_image.blocks.text.settings.text.label",
+          "info": "t:sections.cb_content_card_over_image.blocks.text.settings.text.info"
+        }
+      ]
+    },
+    {
+      "type": "tasting_notes",
+      "name": "t:sections.cb_content_card_over_image.blocks.tasting_notes.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.cb_content_card_over_image.blocks.tasting_notes.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Tasting notes",
+          "label": "t:sections.cb_content_card_over_image.blocks.tasting_notes.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.cb_content_card_over_image.blocks.tasting_notes.settings.text.label",
+          "info": "t:sections.cb_content_card_over_image.blocks.tasting_notes.settings.text.info"
+        }
+      ]
+    },
+    {
+      "type": "brew_method",
+      "name": "t:sections.cb_content_card_over_image.blocks.brew_method.name",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "pour_over",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__1.label"
+            },
+            {
+              "value": "espresso",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__2.label"
+            },
+            {
+              "value": "aeropress",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__3.label"
+            },
+            {
+              "value": "moka_pot",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__4.label"
+            },
+            {
+              "value": "cafetiere",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__5.label"
+            },
+            {
+              "value": "chemex",
+              "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.options__6.label"
+            }
+          ],
+          "default": "pour_over",
+          "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.icon.label"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Pour-over",
+          "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.label.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.image.label",
+          "info": "t:sections.cb_content_card_over_image.blocks.brew_method.settings.image.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_content_card_over_image.presets.name",
+      "blocks": [
+        {
+          "type": "text"
+        },
+        {
+          "type": "brew_method",
+          "settings": {
+            "icon": "pour_over",
+            "label": "Pour-over"
+          }
+        },
+        {
+          "type": "brew_method",
+          "settings": {
+            "icon": "espresso",
+            "label": "Espresso"
+          }
+        },
+        {
+          "type": "brew_method",
+          "settings": {
+            "icon": "cafetiere",
+            "label": "Cafetière"
+          }
+        },
+        {
+          "type": "tasting_notes"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

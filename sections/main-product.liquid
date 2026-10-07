@@ -1,6 +1,6 @@
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
+  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} cb-product-main{% if section.settings.decorative_shape == 'circle-left' %} cb-seam-circle cb-seam-circle--above{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
@@ -15,6 +15,7 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {{ 'cb-product.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -75,6 +76,13 @@
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
+      {%- if section.settings.show_back_link -%}
+        {% render 'cb-product-back-link',
+          label: section.settings.back_link_label,
+          url: section.settings.back_link_url,
+          product: product
+        %}
+      {%- endif -%}
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
@@ -97,6 +105,8 @@
                   >
                     {{- block.settings.text -}}
                   </p>
+                {%- when 'cb_tasting_note', 'cb_coffee_details' -%}
+                  {% render 'cb-product-meta', block: block, product: product %}
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
@@ -791,6 +801,53 @@
           ],
           "default": "body",
           "label": "t:sections.main-product.blocks.text.settings.text_style.label"
+        }
+      ]
+    },
+    {
+      "type": "cb_tasting_note",
+      "name": "t:sections.main-product.blocks.cb_tasting_note.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.cb_tasting_note.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Tasting notes",
+          "label": "t:sections.main-product.blocks.cb_tasting_note.settings.label.label",
+          "info": "t:sections.main-product.blocks.cb_tasting_note.settings.label.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rule",
+          "default": true,
+          "label": "t:sections.main-product.blocks.cb_tasting_note.settings.show_rule.label"
+        }
+      ]
+    },
+    {
+      "type": "cb_coffee_details",
+      "name": "t:sections.main-product.blocks.cb_coffee_details.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.main-product.blocks.cb_coffee_details.settings.paragraph.content"
+        },
+        {
+          "type": "text",
+          "id": "origin_label",
+          "default": "Origin",
+          "label": "t:sections.main-product.blocks.cb_coffee_details.settings.origin_label.label"
+        },
+        {
+          "type": "text",
+          "id": "roast_label",
+          "default": "Roast",
+          "label": "t:sections.main-product.blocks.cb_coffee_details.settings.roast_label.label"
         }
       ]
     },
@@ -2296,6 +2353,45 @@
       "id": "enable_video_looping",
       "default": false,
       "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.settings.header__cb.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_back_link",
+      "default": true,
+      "label": "t:sections.main-product.settings.show_back_link.label"
+    },
+    {
+      "type": "text",
+      "id": "back_link_label",
+      "default": "Back to the shop",
+      "label": "t:sections.main-product.settings.back_link_label.label"
+    },
+    {
+      "type": "url",
+      "id": "back_link_url",
+      "label": "t:sections.main-product.settings.back_link_url.label",
+      "info": "t:sections.main-product.settings.back_link_url.info"
+    },
+    {
+      "type": "select",
+      "id": "decorative_shape",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-product.settings.decorative_shape.options__1.label"
+        },
+        {
+          "value": "circle-left",
+          "label": "t:sections.main-product.settings.decorative_shape.options__2.label"
+        }
+      ],
+      "default": "none",
+      "label": "t:sections.main-product.settings.decorative_shape.label",
+      "info": "t:sections.main-product.settings.decorative_shape.info"
     },
     {
       "type": "header",

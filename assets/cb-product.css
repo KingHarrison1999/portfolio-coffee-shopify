@@ -1,0 +1,298 @@
+/*
+  Dripster restyle for Dawn's main product section (sections/main-product.liquid).
+  Markup and JavaScript are Dawn's, so variant switching, price updates and add to cart are unchanged.
+  The yellow seam circle is the shared .cb-seam-circle helper in cb-base.css.
+*/
+
+.cb-product__back {
+  display: inline-block;
+  margin-bottom: var(--cb-space-3);
+  font-size: 1.4rem;
+  color: rgb(var(--color-foreground));
+}
+
+/* Gallery: white frame round the main image, framed thumbnails underneath */
+
+.cb-product-main .product__media-item .product-media-container {
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.cb-product-main .thumbnail-list {
+  margin-top: var(--cb-space-3);
+}
+
+.cb-product-main .thumbnail {
+  padding: 0.6rem;
+  background-color: #fff;
+  border: 0.2rem solid transparent;
+}
+
+.cb-product-main .thumbnail[aria-current] {
+  border-color: rgb(var(--color-foreground));
+  box-shadow: none;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-product-main .product__media-item .product-media-container {
+    padding: 3rem;
+  }
+}
+
+/* Info column: title and price share the first row, everything else spans the full width */
+
+.cb-product-main .product__info-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--cb-space-3);
+  align-items: start;
+}
+
+.cb-product-main .product__info-container > * {
+  grid-column: 1 / -1;
+}
+
+.cb-product-main .product__info-container > .product__title {
+  grid-column: 1;
+  margin: 0;
+}
+
+.cb-product-main .product__info-container > .product__title + [id^='price-'] {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+.cb-product-main .product__title h1 {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  font-size: 1.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cb-product-main .price--large,
+.cb-product-main .price--large .price-item {
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.cb-product-main .product__info-container > .product__title + [id^='price-'] .price {
+  text-align: right;
+}
+
+.cb-product-main .product__tax {
+  margin-top: var(--cb-space-2);
+  font-size: 1.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-product-main .product__title h1 {
+    font-size: 2.2rem;
+  }
+
+  .cb-product-main .price--large,
+  .cb-product-main .price--large .price-item {
+    font-size: 2.4rem;
+  }
+}
+
+/* Tasting note line above the title, with a rule under it */
+
+.cb-product__tasting-note {
+  margin: 0 0 var(--cb-space-3);
+}
+
+.cb-product__tasting-note--rule {
+  padding-bottom: var(--cb-space-3);
+  border-bottom: 0.2rem solid rgb(var(--color-foreground));
+}
+
+/* Origin and roast level */
+
+.cb-product__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cb-space-2) var(--cb-space-4);
+  margin: var(--cb-space-3) 0 0;
+}
+
+.cb-product__detail {
+  display: flex;
+  gap: var(--cb-space-2);
+  align-items: baseline;
+}
+
+.cb-product__detail dt {
+  font-size: 1.2rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.cb-product__detail dd {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Variant dropdowns side by side, with a navy border and a round yellow caret */
+
+.cb-product-main variant-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cb-space-3) var(--cb-space-4);
+}
+
+.cb-product-main variant-selects > fieldset,
+.cb-product-main variant-selects > script {
+  grid-column: 1 / -1;
+}
+
+.cb-product-main .product-form__input--dropdown {
+  margin-bottom: 0;
+}
+
+.cb-product-main .form__label {
+  font-size: 1.3rem;
+  margin-bottom: var(--cb-space-2);
+}
+
+.cb-product-main .product-form__input--dropdown .select:after,
+.cb-product-main .product-form__input--dropdown .select:hover:after {
+  box-shadow: 0 0 0 0.2rem rgb(var(--color-foreground));
+  border-radius: 0;
+}
+
+.cb-product-main .product-form__input--dropdown .select__select {
+  height: 4.6rem;
+  padding-right: 5rem;
+  font-size: 1.3rem;
+}
+
+.cb-product-main .product-form__input--dropdown .select .svg-wrapper {
+  top: calc(50% - 1.5rem);
+  right: 0.8rem;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+}
+
+.cb-product-main .product-form__input--dropdown .select .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Quantity: half width, under the second dropdown when there are two */
+
+.cb-product-main .product-form__quantity {
+  width: calc(50% - var(--cb-space-4) / 2);
+}
+
+.cb-product-main
+  .product__info-container:has(.product-form__input--dropdown + .product-form__input--dropdown)
+  .product-form__quantity {
+  margin-left: auto;
+}
+
+.cb-product-main .quantity {
+  width: 100%;
+  min-height: 4.6rem;
+  align-items: center;
+}
+
+.cb-product-main .quantity:after,
+.cb-product-main .quantity:hover:after {
+  box-shadow: 0 0 0 0.2rem rgb(var(--color-foreground));
+  border-radius: 0;
+}
+
+.cb-product-main .quantity__button {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 var(--cb-space-2);
+  border-radius: 50%;
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+}
+
+.cb-product-main .quantity__button .icon {
+  width: 1.2rem;
+}
+
+.cb-product-main .quantity__button.disabled {
+  opacity: 0.45;
+}
+
+.cb-product-main .quantity__input {
+  font-size: 1.4rem;
+}
+
+/* Add to cart: full-width navy button, even when dynamic checkout makes Dawn use its outline style */
+
+.cb-product-main .product-form__submit.button {
+  --color-button: var(--cb-color-navy-rgb);
+  --color-button-text: 255, 255, 255;
+  --alpha-button-background: 1;
+  --alpha-button-border: 1;
+  min-height: 4.6rem;
+  background-color: var(--cb-color-navy);
+  color: #fff;
+}
+
+.cb-product-main .product-form__submit.button:disabled {
+  opacity: 0.6;
+}
+
+/* "The information" row: small bold caps title, navy round caret, navy rules */
+
+.cb-product-main .product__accordion {
+  border-top: 0.1rem solid rgb(var(--color-foreground));
+  border-bottom: 0.1rem solid rgb(var(--color-foreground));
+}
+
+.cb-product-main .product__accordion + .product__accordion {
+  border-top: 0;
+}
+
+.cb-product-main .product__accordion summary {
+  padding: var(--cb-space-3) 5rem var(--cb-space-3) var(--cb-space-3);
+}
+
+.cb-product-main .product__accordion .accordion__title {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.3rem;
+  letter-spacing: var(--cb-letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.cb-product-main .product__accordion summary > .icon-caret {
+  box-sizing: border-box;
+  top: calc(50% - 1.5rem);
+  right: var(--cb-space-3);
+  width: 3rem;
+  height: 3rem;
+  padding: 0.9rem;
+  border-radius: 50%;
+  background-color: var(--cb-color-navy);
+  color: #fff;
+}
+
+.cb-product-main .product__accordion .accordion__content {
+  padding: 0 var(--cb-space-3) var(--cb-space-3);
+  font-size: 1.4rem;
+}
+
+/* Product description, when the block is used in the info column */
+
+.cb-product-main .product__description {
+  font-size: 1.4rem;
+  line-height: 1.5;
+}

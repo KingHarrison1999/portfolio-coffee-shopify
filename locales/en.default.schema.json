@@ -1975,6 +1975,35 @@
     "main-product": {
       "name": "Product information",
       "blocks": {
+        "cb_tasting_note": {
+          "name": "Tasting notes",
+          "settings": {
+            "paragraph": {
+              "content": "Shows the product metafield custom.tasting_notes. Hidden when the product has none."
+            },
+            "label": {
+              "label": "Label for screen readers",
+              "info": "Read out before the notes. Not shown on screen."
+            },
+            "show_rule": {
+              "label": "Show rule below"
+            }
+          }
+        },
+        "cb_coffee_details": {
+          "name": "Origin and roast",
+          "settings": {
+            "paragraph": {
+              "content": "Shows the product metafields custom.origin and custom.roast_level. Each one is hidden when the product has none."
+            },
+            "origin_label": {
+              "label": "Origin label"
+            },
+            "roast_label": {
+              "label": "Roast level label"
+            }
+          }
+        },
         "text": {
           "name": "Text",
           "settings": {
@@ -2457,6 +2486,29 @@
         },
         "enable_video_looping": {
           "label": "Loop video"
+        },
+        "header__cb": {
+          "content": "Dripster"
+        },
+        "show_back_link": {
+          "label": "Show back link"
+        },
+        "back_link_label": {
+          "label": "Back link label"
+        },
+        "back_link_url": {
+          "label": "Back link",
+          "info": "Leave blank to go back to the collection the shopper came from."
+        },
+        "decorative_shape": {
+          "label": "Decorative shape",
+          "info": "The circle continues into an About this product section placed directly below, if that section also has its circle turned on.",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Circle on the left"
+          }
         }
       }
     },
@@ -2865,6 +2917,10 @@
         },
         "show_secondary_image": {
           "label": "Show second image on hover"
+        },
+        "show_tasting_notes": {
+          "label": "Show tasting notes",
+          "info": "Uses the product metafield custom.tasting_notes."
         },
         "show_vendor": {
           "label": "Vendor"
@@ -3963,6 +4019,135 @@
       },
       "presets": {
         "name": "Category buttons"
+      }
+    },
+    "cb_product_about": {
+      "name": "About this product",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "append_product_title": {
+          "label": "Add the product title after the heading",
+          "info": "For example, \"About\" becomes \"About Hilltop House Blend\"."
+        },
+        "body": {
+          "label": "Text",
+          "info": "Leave blank to show the product description. You can also connect a product metafield."
+        },
+        "illustration": {
+          "label": "Illustration",
+          "info": "Shown beside the text on desktop and hidden on mobile. A transparent PNG works best."
+        },
+        "header__background": {
+          "content": "Background"
+        },
+        "decorative_shape": {
+          "label": "Decorative shape",
+          "info": "Continues the circle from the product information section above, if its circle is turned on too.",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Circle on the left"
+          }
+        }
+      },
+      "presets": {
+        "name": "About this product"
+      }
+    },
+    "cb_content_card_over_image": {
+      "name": "Content card over image",
+      "settings": {
+        "background_image": {
+          "label": "Background image",
+          "info": "Fills the section behind the card. Without one, the section uses its colour scheme."
+        },
+        "card_position": {
+          "label": "Card position on desktop",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Right"
+          }
+        },
+        "show_method_labels": {
+          "label": "Show brew method labels",
+          "info": "When hidden, labels are still read out by screen readers."
+        },
+        "color_scheme": {
+          "label": "Section colour scheme"
+        },
+        "card_color_scheme": {
+          "label": "Card colour scheme"
+        }
+      },
+      "blocks": {
+        "text": {
+          "name": "Text",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text",
+              "info": "You can connect a product metafield so each product has its own text."
+            }
+          }
+        },
+        "tasting_notes": {
+          "name": "Tasting notes",
+          "settings": {
+            "paragraph": {
+              "content": "Shows the product metafield custom.tasting_notes. Hidden when the product has none and the text below is empty."
+            },
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Extra text",
+              "info": "Shown after the tasting notes."
+            }
+          }
+        },
+        "brew_method": {
+          "name": "Brew method",
+          "settings": {
+            "icon": {
+              "label": "Icon",
+              "options__1": {
+                "label": "Pour-over"
+              },
+              "options__2": {
+                "label": "Espresso"
+              },
+              "options__3": {
+                "label": "AeroPress"
+              },
+              "options__4": {
+                "label": "Moka pot"
+              },
+              "options__5": {
+                "label": "Cafetière"
+              },
+              "options__6": {
+                "label": "Chemex"
+              }
+            },
+            "label": {
+              "label": "Label"
+            },
+            "image": {
+              "label": "Custom icon",
+              "info": "Replaces the built-in icon."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Content card over image"
       }
     }
   }

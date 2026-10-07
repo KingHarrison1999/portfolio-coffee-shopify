@@ -37,6 +37,10 @@
       >
         {% assign skip_card_product_styles = false %}
         {% for recommendation in recommendations.products %}
+          {%- assign card_note = '' -%}
+          {%- if section.settings.show_tasting_notes -%}
+            {%- assign card_note = recommendation.metafields.custom.tasting_notes.value -%}
+          {%- endif -%}
           <li class="grid__item">
             {% render 'card-product',
               card_product: recommendation,
@@ -46,6 +50,7 @@
               show_vendor: section.settings.show_vendor,
               show_rating: section.settings.show_rating,
               skip_styles: skip_card_product_styles,
+              card_note: card_note,
               product_view_context: 'recommendation'
             %}
           </li>
@@ -135,7 +140,7 @@
           "value": "2",
           "label": "t:sections.related-products.settings.columns_mobile.options__2.label"
         }
-      ]    
+      ]
     },
     {
       "type": "color_scheme",
@@ -213,6 +218,13 @@
       "id": "show_secondary_image",
       "default": false,
       "label": "t:sections.related-products.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tasting_notes",
+      "default": true,
+      "label": "t:sections.related-products.settings.show_tasting_notes.label",
+      "info": "t:sections.related-products.settings.show_tasting_notes.info"
     },
     {
       "type": "checkbox",

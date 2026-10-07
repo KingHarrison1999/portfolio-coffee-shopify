@@ -124,6 +124,45 @@ button.shopify-payment-button__button--unbranded {
   margin: var(--cb-space-3) 0;
 }
 
+/*
+  Seam circle: one large yellow circle shared by two stacked sections (desktop only).
+  The section above uses --above and the section below uses --below. Both place the centre the
+  same distance below the seam and the same distance from the left of the page content,
+  so the two halves line up whatever height each section is.
+  Drawn as a background so it needs no extra stacking context.
+*/
+.cb-seam-circle {
+  --cb-seam-circle-radius: min(52rem, 40vw);
+  --cb-seam-circle-x: calc(max(0px, (100% - var(--page-width)) / 2) + 5rem + min(37.5rem, 28vw));
+  --cb-seam-circle-y: min(14rem, 10vw);
+}
+
+@media screen and (min-width: 750px) {
+  .cb-seam-circle.gradient,
+  .cb-seam-circle {
+    background-color: rgb(var(--color-background));
+    background-attachment: scroll;
+  }
+
+  .cb-seam-circle--above,
+  .cb-seam-circle--above.gradient {
+    background-image: radial-gradient(
+      circle var(--cb-seam-circle-radius) at var(--cb-seam-circle-x) calc(100% + var(--cb-seam-circle-y)),
+      var(--cb-color-yellow) calc(var(--cb-seam-circle-radius) - 0.5px),
+      transparent var(--cb-seam-circle-radius)
+    );
+  }
+
+  .cb-seam-circle--below,
+  .cb-seam-circle--below.gradient {
+    background-image: radial-gradient(
+      circle var(--cb-seam-circle-radius) at var(--cb-seam-circle-x) var(--cb-seam-circle-y),
+      var(--cb-color-yellow) calc(var(--cb-seam-circle-radius) - 0.5px),
+      transparent var(--cb-seam-circle-radius)
+    );
+  }
+}
+
 /* Logo: uploaded image, or the two-line text logo (snippets/cb-logo.liquid) */
 
 .cb-logo {

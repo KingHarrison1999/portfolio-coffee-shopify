@@ -1,0 +1,51 @@
+{% comment %}
+  Dripster brew method line icons, drawn in the current text colour.
+
+  Accepts:
+  - icon: {String} pour_over, espresso, aeropress, moka_pot, cafetiere or chemex
+
+  Usage:
+  {% render 'cb-brew-icon', icon: block.settings.icon %}
+{% endcomment %}
+<svg
+  class="cb-brew-icon"
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case icon -%}
+    {%- when 'espresso' -%}
+      <path d="M6 18h20v6a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/>
+      <path d="M26 21h16"/>
+      <path d="M12 30v5M20 30v5"/>
+      <path d="M10 40h12"/>
+    {%- when 'aeropress' -%}
+      <path d="M18 5h12v9H18z"/>
+      <path d="M16 14h16v24H16z"/>
+      <path d="M20 22h8M20 28h8"/>
+      <path d="M12 38h24v4H12z"/>
+    {%- when 'moka_pot' -%}
+      <path d="M22 7V4h4v3"/>
+      <path d="M16 7h16l-2 14H18z"/>
+      <path d="M18 21h12l4 19H14z"/>
+      <path d="M32 10h5l-3 9"/>
+    {%- when 'cafetiere' -%}
+      <path d="M24 5v9M19 5h10"/>
+      <path d="M14 14h18v24a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z"/>
+      <path d="M14 22h18"/>
+      <path d="M32 18h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>
+    {%- when 'chemex' -%}
+      <path d="M14 5h20l-8 15v4l10 17H12l10-17v-4z"/>
+      <path d="M20 20h8v5h-8z"/>
+    {%- else -%}
+      <path d="M8 10h32"/>
+      <path d="M10 10l9 14h10l9-14"/>
+      <path d="M20 24v4h8v-4"/>
+      <path d="M14 32h20v3a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z"/>
+  {%- endcase -%}
+</svg>

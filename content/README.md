@@ -9,6 +9,7 @@ Placeholder copy for the Dripster Coffee Co. site, a specialty coffee roaster in
 | `products.csv` | 8 coffees as a Shopify product import CSV     |
 | `home.md`      | Homepage copy, section by section             |
 | `shop.md`      | Shop page: categories, carousels, collections |
+| `product.md`   | Product page copy shared by every product     |
 | `about.md`     | About page                                    |
 | `contact.md`   | Contact page, form copy and FAQs              |
 

@@ -1,0 +1,88 @@
+/* Dripster "About this coffee" (sections/cb-product-about.liquid) */
+
+.cb-product-about__inner {
+  display: grid;
+  gap: var(--cb-space-5);
+}
+
+.cb-product-about__panel {
+  color: rgb(var(--color-foreground));
+}
+
+/* Mobile: text in a yellow panel with a curved lower corner, like the edge of the circle */
+.cb-product-about--shape .cb-product-about__panel {
+  padding: var(--cb-space-5) var(--cb-space-4) var(--cb-space-6);
+  background-color: var(--cb-color-yellow);
+  color: var(--cb-color-navy);
+  border-bottom-left-radius: 45% 10rem;
+}
+
+.cb-product-about__heading {
+  margin: 0;
+  font-weight: var(--font-heading-weight);
+}
+
+.cb-product-about__rule {
+  margin: var(--cb-space-3) calc(var(--cb-space-2) * -1) var(--cb-space-4);
+  border: 0;
+  border-top: 0.1rem solid currentColor;
+}
+
+.cb-product-about__body {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.cb-product-about__body > :first-child {
+  margin-top: 0;
+}
+
+.cb-product-about__body > :last-child {
+  margin-bottom: 0;
+}
+
+.cb-product-about__illustration {
+  display: none;
+}
+
+.cb-product-about__illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 44rem;
+  object-fit: contain;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-product-about__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--cb-space-6);
+  }
+
+  /* Desktop: the circle is the section background, so the panel itself is see-through */
+  .cb-product-about--shape .cb-product-about__panel {
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  .cb-product-about__text {
+    max-width: 40rem;
+    padding-left: var(--cb-space-5);
+  }
+
+  .cb-product-about__rule {
+    margin-left: calc(var(--cb-space-3) * -1);
+  }
+
+  .cb-product-about__illustration {
+    display: block;
+  }
+
+  .cb-product-about__illustration img {
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+}

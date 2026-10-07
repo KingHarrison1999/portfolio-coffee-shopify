@@ -1,0 +1,48 @@
+{% comment %}
+  Dripster product metafield blocks for sections/main-product.liquid.
+  Kept in a snippet so main-product stays within Theme Check's Liquid complexity limit.
+
+  Accepts:
+  - block: {Object} A cb_tasting_note or cb_coffee_details block
+  - product: {Object} The product
+
+  Usage:
+  {% render 'cb-product-meta', block: block, product: product %}
+{% endcomment %}
+
+{%- case block.type -%}
+  {%- when 'cb_tasting_note' -%}
+    {%- assign tasting_note = product.metafields.custom.tasting_notes.value -%}
+    {%- if tasting_note != blank -%}
+      <p
+        class="cb-product__tasting-note cb-caps{% if block.settings.show_rule %} cb-product__tasting-note--rule{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.label != blank -%}
+          <span class="visually-hidden">{{ block.settings.label | escape }}: </span>
+        {%- endif -%}
+        {{- tasting_note | escape -}}
+      </p>
+    {%- endif -%}
+  {%- when 'cb_coffee_details' -%}
+    {%- liquid
+      assign origin = product.metafields.custom.origin.value
+      assign roast_level = product.metafields.custom.roast_level.value
+    -%}
+    {%- if origin != blank or roast_level != blank -%}
+      <dl class="cb-product__details" {{ block.shopify_attributes }}>
+        {%- if origin != blank -%}
+          <div class="cb-product__detail">
+            <dt>{{ block.settings.origin_label | escape }}</dt>
+            <dd>{{ origin | escape }}</dd>
+          </div>
+        {%- endif -%}
+        {%- if roast_level != blank -%}
+          <div class="cb-product__detail">
+            <dt>{{ block.settings.roast_label | escape }}</dt>
+            <dd>{{ roast_level | escape }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+{%- endcase -%}

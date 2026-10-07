@@ -1,0 +1,107 @@
+/* Dripster content card over image (sections/cb-content-card-over-image.liquid) */
+
+.cb-card-over-image {
+  position: relative;
+}
+
+.cb-card-over-image__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.cb-card-over-image__background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Extra side padding on mobile so a border of image shows round the card */
+.cb-card-over-image__inner {
+  padding-left: 2.8rem;
+  padding-right: 2.8rem;
+}
+
+.cb-card-over-image__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cb-space-5);
+  padding: var(--cb-space-5) var(--cb-space-4);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+
+.cb-card-over-image__heading {
+  margin: 0;
+  font-weight: var(--font-heading-weight);
+}
+
+.cb-card-over-image__rule {
+  margin: var(--cb-space-3) 0;
+  border: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.35);
+}
+
+.cb-card-over-image__text {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.cb-card-over-image__text > :first-child {
+  margin-top: 0;
+}
+
+.cb-card-over-image__text > :last-child {
+  margin-bottom: 0;
+}
+
+/* Brew method icons in one row */
+
+.cb-card-over-image__methods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--cb-space-3);
+  margin: 0;
+}
+
+.cb-card-over-image__method {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cb-space-1);
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.cb-brew-icon,
+.cb-card-over-image__method-image {
+  display: block;
+  width: 3.2rem;
+  height: 3.2rem;
+  object-fit: contain;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-card-over-image__inner {
+    display: flex;
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+
+  .cb-card-over-image__card {
+    width: min(60rem, 55%);
+    padding: var(--cb-space-6) var(--cb-space-6) var(--cb-space-7);
+  }
+
+  .cb-card-over-image__card--right {
+    margin-left: auto;
+  }
+
+  .cb-brew-icon,
+  .cb-card-over-image__method-image {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+}
