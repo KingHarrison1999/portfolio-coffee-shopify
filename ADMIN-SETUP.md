@@ -66,17 +66,56 @@ Online Store > Themes > Customise.
     - "Single origins" > Collection > `Single origins`
     - "Tasting sets" > Collection > `Tasting sets`
 
+### Product page
+
+Switch the page selector to Products > Default product. Every product uses this one template, so changes here apply to all of them.
+
+18. **Product information** (main section):
+    - **Back link:** on by default with the label "Back to the shop". Leave Back link blank so it returns shoppers to the collection they came from, or pick a page to always send them there.
+    - **Tasting notes** and **Origin and roast** blocks: nothing to fill in here. They show the `custom.tasting_notes`, `custom.origin` and `custom.roast_level` metafields from step 2, and hide themselves on products without them.
+    - **The information** (collapsible tab): delivery and packaging copy. Update it if your delivery times, free delivery threshold or packaging change.
+    - **Decorative shape:** "Circle on the left" draws a circle that carries on into the About section below. Turn it off in both sections or neither, or the circle looks cut off.
+    - **Media:** thumbnail slider with lightbox zoom. Images are shown whole, not cropped, so keep product photos square (see the image table).
+19. **Disclosures:** Dawn's section for product disclosures (`shopify.disclosure` metafields). It shows nothing unless you add disclosures in the admin, so leave it as it is.
+20. **About** (About this product): leave Text blank to show each product's own description. Add an Illustration if you want one beside the text (see the image table).
+21. **How to brew** (Content card over image):
+    - Edit the "How to brew" text block if your brewing advice changes.
+    - Brew method blocks: add, remove or reorder the six methods. Each uses a built-in icon; upload a Custom icon only to replace it. Turn on Show method labels to print the name under each icon.
+    - Tasting notes block: shows the `custom.tasting_notes` metafield. Extra text is optional and appears after the notes on every product.
+    - Add a Background image (see the image table). Without one, the section uses its colour scheme.
+22. **You may also like** (Related products): shows 3 products picked automatically by Shopify. To choose them yourself, install the free Shopify Search & Discovery app and set product recommendations there.
+23. **Explore** (Link tiles): the same 5 tiles as the home page, set separately. Add an image to each tile and set the links for `Our story`, `Start a subscription`, `Read the guides` and `Get in touch` once those pages exist (`Get in touch` goes to the Contact page). Tiles with no link are not clickable.
+
 ### Logo
 
-18. **Header logo:** Theme settings > Logo > Logo (and Favicon). Until then the text logo from Theme settings > Dripster brand (`Dripster` / `Coffee Co.`) is used.
-19. **Footer logo:** Footer > Dripster footer > Logo for dark backgrounds (a light version of the logo; leave blank to use the text logo).
+24. **Header logo:** Theme settings > Logo > Logo (and Favicon). Until then the text logo from Theme settings > Dripster brand (`Dripster` / `Coffee Co.`) is used.
+25. **Footer logo:** Footer > Dripster footer > Logo for dark backgrounds (a light version of the logo; leave blank to use the text logo).
 
-### Section images (Home page)
+### Images
 
-20. **Hero:** Image (and optionally Mobile image, or Background video instead).
-21. **Feature banner:** the "Getting the most from your beans" slide > Image (and optionally Mobile image).
-22. **Steps with image ("Never run out"):** Image, plus an optional Illustration beside the heading (transparent PNG or SVG).
-23. **Link tiles ("Explore"):** an Image on each of the 5 tiles (`Shop coffee`, `Our story`, `Start a subscription`, `Read the guides`, `Get in touch`), and set the `Get in touch` tile's link to the Contact page (tiles with no link are not clickable).
-24. **Contact page:** switch the page selector to Pages > `page.contact`, then Info with image ("Contact details") > Image (a portrait photo works best).
-25. **Optional:** Product carousel > Background image (texture behind the cards), and Badge blocks in the Dripster footer for certification logos.
-26. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.
+26. **Upload every image below.** In the theme editor, select the section or block, then click Select image on the setting named in the table. Uploads go to Content > Files, so an image used in two places only needs uploading once. Most images are cropped to fill their space, so keep the subject near the centre.
+
+    | Image                        | Where to upload it                                                                    | Shape                                    | Needed?  |
+    | ---------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------- | -------- |
+    | Product photos (9)           | Admin: Products > each product > Media (step 5 and step 6)                            | Square                                   | Yes      |
+    | Logo                         | Theme settings > Logo > Logo                                                          | Landscape (transparent PNG or SVG)       | Optional |
+    | Favicon                      | Theme settings > Logo > Favicon                                                       | Square, at least 32 x 32px               | Optional |
+    | Footer logo                  | Footer > Dripster footer > Logo for dark backgrounds                                  | Landscape (light, transparent PNG / SVG) | Optional |
+    | Footer badges                | Footer > Dripster footer > Badge blocks > Image                                       | Square (transparent PNG or SVG)          | Optional |
+    | Hero                         | Home page > Hero > Image                                                              | Landscape, at least 2400px wide          | Yes      |
+    | Hero (mobile)                | Home page > Hero > Mobile image                                                       | Square                                   | Optional |
+    | Feature banner               | Home page > Feature banner > "Getting the most from your beans" slide > Image         | Landscape, at least 2400px wide          | Yes      |
+    | Feature banner (mobile)      | Home page > Feature banner > same slide > Mobile image                                | Square                                   | Optional |
+    | "Never run out" photo        | Home page > Steps with image > Image                                                  | Landscape                                | Yes      |
+    | "Never run out" illustration | Home page > Steps with image > Illustration                                           | Square (transparent PNG or SVG)          | Optional |
+    | Carousel background          | Home page and Shop page > Product carousel > Background image                         | Landscape                                | Optional |
+    | Explore tiles (5)            | Home page > Link tiles > each tile > Image                                            | Portrait                                 | Yes      |
+    | Explore tiles (5)            | Default product > Link tiles > each tile > Image (the same 5 images as the home page) | Portrait                                 | Yes      |
+    | About illustration           | Default product > About > Illustration                                                | Portrait (transparent PNG)               | Optional |
+    | How to brew background       | Default product > Content card over image > Background image                          | Landscape, at least 2400px wide          | Yes      |
+    | Brew method icons (6)        | Default product > Content card over image > each Brew method > Custom icon            | Square (transparent PNG or SVG)          | Optional |
+    | Contact photo                | Pages > `page.contact` > Info with image > Image                                      | Portrait (4:5)                           | Yes      |
+
+    Optional images can be left blank: the section falls back to its colour scheme, the text logo or the built-in icons. The Hero can use a Background video instead of an image.
+
+27. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.

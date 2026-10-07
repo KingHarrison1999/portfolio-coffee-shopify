@@ -12,3 +12,7 @@ node_modules
 *.zip
 # Layout reference screenshots (third-party branding, not for the repo)
 images/
+
+# Local editor settings and Shopify CLI store config
+.vscode/
+shopify.theme.toml
