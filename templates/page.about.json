@@ -1,0 +1,442 @@
+{
+  "sections": {
+    "hero": {
+      "type": "cb-hero",
+      "settings": {
+        "image": "",
+        "image_mobile": "",
+        "video": "",
+        "overlay_opacity": 10,
+        "height_desktop": 720,
+        "height_mobile": 400,
+        "color_scheme": "scheme-5",
+        "heading": "our story",
+        "heading_size": "h0",
+        "heading_is_page_title": true,
+        "content_position": "bottom-left",
+        "text": "",
+        "button_label_1": "",
+        "button_link_1": "",
+        "button_label_2": "",
+        "button_link_2": "",
+        "tagline": "Roasted in Bristol . . .",
+        "tagline_accent": false,
+        "mobile_tagline_position": "below",
+        "strap_color_scheme": "scheme-4"
+      }
+    },
+    "intro": {
+      "type": "cb-info-with-image",
+      "blocks": {
+        "intro_text": {
+          "type": "text",
+          "settings": {
+            "subheading": "",
+            "text": "<p>Dripster is a small specialty coffee roastery in Bristol. We buy green coffee from producers we know by name, roast it in small batches twice a week and send it out while it's at its best. Our roastery sits in an old print works near the harbourside, and most of what we do still happens within a few metres of the roaster.</p>",
+            "text_size": "large"
+          }
+        }
+      },
+      "block_order": [
+        "intro_text"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_uppercase": false,
+        "image": "",
+        "image_position": "right",
+        "desktop_image_layout": "fill",
+        "mobile_image_ratio": "wide",
+        "color_scheme": "scheme-3",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "how_we_work": {
+      "type": "cb-info-with-image",
+      "blocks": {
+        "how_text": {
+          "type": "text",
+          "settings": {
+            "subheading": "",
+            "text": "<p>\"Specialty\" gets used a lot, and it can mean very little. We'd rather tell you exactly what we do and let the coffee speak for itself.</p><p>We buy through a small group of importers who visit the farms they work with, so we know where every lot was grown, who grew it and how it was processed. Where we can, we go back to the same producers each harvest. A buyer they can count on lets them plan ahead and invest in quality, and it lets us follow a farm's coffee from one year to the next.</p><p>We pay well above the commodity price for every coffee we buy, and we print the farm, region and process on every bag.</p><p>In the roastery, each coffee gets its own profile. We keep single origins light enough to taste where they came from, and take our blends a little further for sweetness and body. Every batch is cupped before it's packed. If it doesn't taste right, it doesn't go out.</p>",
+            "text_size": "normal"
+          }
+        },
+        "how_button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop our coffee",
+            "link": "/collections/coffee",
+            "accent": true
+          }
+        }
+      },
+      "block_order": [
+        "how_text",
+        "how_button"
+      ],
+      "settings": {
+        "heading": "Good coffee, done properly",
+        "heading_uppercase": true,
+        "image": "",
+        "image_position": "left",
+        "desktop_image_layout": "fill",
+        "mobile_image_ratio": "landscape",
+        "color_scheme": "scheme-3",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "history": {
+      "type": "cb-info-with-image",
+      "blocks": {
+        "history_text": {
+          "type": "text",
+          "settings": {
+            "subheading": "",
+            "text": "<p>Dripster began in 2019 with a second-hand 1kg roaster in a garage that smelt permanently of toast. We were home brewers who wanted to know why some coffees tasted of berries and others tasted of very little at all.</p><p>Most of the answer, it turned out, was where the coffee came from and how fresh it was when it reached the cup. So we started buying better green coffee, roasting it carefully and giving bags away to friends. Friends told their friends, a couple of Bristol cafés asked about wholesale, and the garage stopped being big enough.</p><p>In 2022 we moved into the roastery we use today, with a 12kg roaster, a cupping table and room to pack orders properly. We roast every Tuesday and Thursday and post the next working day.</p><p>We're still small. There are six of us, and we roast, pack and post everything ourselves. If you'd like to see it for yourself, we hold open days a few times a year: <a href=\"/pages/contact\" title=\"Contact\">get in touch</a> to hear about the next one.</p>",
+            "text_size": "normal"
+          }
+        }
+      },
+      "block_order": [
+        "history_text"
+      ],
+      "settings": {
+        "heading": "History",
+        "heading_uppercase": true,
+        "image": "",
+        "image_position": "right",
+        "desktop_image_layout": "fill",
+        "mobile_image_ratio": "wide",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "awards_intro": {
+      "type": "cb-heading-with-text",
+      "settings": {
+        "heading": "Our awards",
+        "text": "<p>Each year we send a few of our coffees to independent blind-tasting competitions. The judges don't know whose coffee they're drinking, so the only thing being judged is what's in the cup.</p><p>We don't roast to win prizes, but it's good to know the coffees we're proud of hold up against the rest. Every award below belongs as much to the producers who grew the coffee as it does to us.</p>",
+        "color_scheme": "scheme-1",
+        "padding_top": 28,
+        "padding_bottom": 48
+      }
+    },
+    "awards_2026": {
+      "type": "cb-awards-grid",
+      "blocks": {
+        "award_1": {
+          "type": "award",
+          "settings": {
+            "stars": 3,
+            "name": "Kenya Kirinyaga AA",
+            "detail": "Kirinyaga, washed"
+          }
+        },
+        "award_2": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Ethiopia Gedeo Washed",
+            "detail": "Gedeo, washed"
+          }
+        },
+        "award_3": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Hilltop House Blend",
+            "detail": "Brazil and Colombia"
+          }
+        },
+        "award_4": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Colombia Huila Las Flores",
+            "detail": "Huila, washed"
+          }
+        },
+        "award_5": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Night Shift Espresso",
+            "detail": "Brazil, Guatemala, India"
+          }
+        },
+        "award_6": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Peru Swiss Water Decaf",
+            "detail": "Cajamarca, Swiss Water"
+          }
+        }
+      },
+      "block_order": [
+        "award_1",
+        "award_2",
+        "award_3",
+        "award_4",
+        "award_5",
+        "award_6"
+      ],
+      "settings": {
+        "heading": "2026 awards",
+        "star_size": "large",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 36
+      }
+    },
+    "awards_2025": {
+      "type": "cb-awards-grid",
+      "blocks": {
+        "award_1": {
+          "type": "award",
+          "settings": {
+            "stars": 3,
+            "name": "Ethiopia Gedeo Washed",
+            "detail": "Gedeo, washed"
+          }
+        },
+        "award_2": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Guatemala Huehuetenango",
+            "detail": "Huehuetenango, washed"
+          }
+        },
+        "award_3": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Colombia Huila Las Flores",
+            "detail": "Huila, washed"
+          }
+        },
+        "award_4": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Sumatra Gayo",
+            "detail": "Aceh, wet-hulled"
+          }
+        },
+        "award_5": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Hilltop House Blend",
+            "detail": "Brazil and Colombia"
+          }
+        },
+        "award_6": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Night Shift Espresso",
+            "detail": "Brazil, Guatemala, India"
+          }
+        }
+      },
+      "block_order": [
+        "award_1",
+        "award_2",
+        "award_3",
+        "award_4",
+        "award_5",
+        "award_6"
+      ],
+      "settings": {
+        "heading": "2025 awards",
+        "star_size": "small",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "awards_2024": {
+      "type": "cb-awards-grid",
+      "blocks": {
+        "award_1": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Kenya Kirinyaga AA",
+            "detail": "Kirinyaga, washed"
+          }
+        },
+        "award_2": {
+          "type": "award",
+          "settings": {
+            "stars": 2,
+            "name": "Guatemala Huehuetenango",
+            "detail": "Huehuetenango, washed"
+          }
+        },
+        "award_3": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Hilltop House Blend",
+            "detail": "Brazil and Colombia"
+          }
+        },
+        "award_4": {
+          "type": "award",
+          "settings": {
+            "stars": 1,
+            "name": "Sumatra Gayo",
+            "detail": "Aceh, wet-hulled"
+          }
+        }
+      },
+      "block_order": [
+        "award_1",
+        "award_2",
+        "award_3",
+        "award_4"
+      ],
+      "settings": {
+        "heading": "2024 awards",
+        "star_size": "small",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "photos": {
+      "type": "cb-feature-banner",
+      "blocks": {
+        "photo_1": {
+          "type": "slide",
+          "settings": {
+            "image": "",
+            "image_mobile": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "photo_2": {
+          "type": "slide",
+          "settings": {
+            "image": "",
+            "image_mobile": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "photo_3": {
+          "type": "slide",
+          "settings": {
+            "image": "",
+            "image_mobile": "",
+            "heading": "",
+            "text": "",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3"
+      ],
+      "settings": {
+        "content_position": "middle",
+        "heading_size": "h1",
+        "overlay_opacity": 0,
+        "height_desktop": 560,
+        "height_mobile": 340,
+        "color_scheme": "scheme-1",
+        "controls_color_scheme": "scheme-1",
+        "accessibility_label": "Photos of the roastery"
+      }
+    },
+    "link_tiles": {
+      "type": "cb-link-tiles",
+      "blocks": {
+        "tile_shop": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Shop coffee",
+            "link": "shopify://collections/all"
+          }
+        },
+        "tile_story": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Our story",
+            "link": "/pages/about"
+          }
+        },
+        "tile_subscribe": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Start a subscription",
+            "link": ""
+          }
+        },
+        "tile_guides": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Read the guides",
+            "link": ""
+          }
+        },
+        "tile_contact": {
+          "type": "tile",
+          "settings": {
+            "image": "",
+            "label": "Get in touch",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_shop",
+        "tile_story",
+        "tile_subscribe",
+        "tile_guides",
+        "tile_contact"
+      ],
+      "settings": {
+        "heading": "Explore",
+        "columns_desktop": 5,
+        "image_ratio": "0.7",
+        "duotone": true,
+        "color_scheme": "scheme-3",
+        "decorative_shape": "circle-left",
+        "padding_top": 84,
+        "padding_bottom": 84
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "how_we_work",
+    "history",
+    "awards_intro",
+    "awards_2026",
+    "awards_2025",
+    "awards_2024",
+    "photos",
+    "link_tiles"
+  ]
+}

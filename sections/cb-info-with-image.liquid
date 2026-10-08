@@ -1,6 +1,7 @@
 {% comment %}
   Dripster info with image: a text column (heading, then blocks for subheadings with text, an
-  address and contact lines) beside a tall image that runs to the edge of the screen.
+  address, contact lines and a button) beside an image that runs to the edge of the screen.
+  The image keeps a 4:5 shape or, on desktop, fills the height of the text column.
   On mobile the image comes first. Styles live in assets/cb-info-with-image.css.
 {% endcomment %}
 
@@ -22,7 +23,7 @@
 
 <div
   id="CbInfo-{{ section.id }}"
-  class="cb-info cb-info--image-{{ section.settings.image_position }} color-{{ section.settings.color_scheme }} gradient"
+  class="cb-info cb-info--image-{{ section.settings.image_position }} cb-info--desktop-{{ section.settings.desktop_image_layout }} cb-info--mobile-{{ section.settings.mobile_image_ratio }} color-{{ section.settings.color_scheme }} gradient"
 >
   <div class="cb-info__media">
     {%- if section.settings.image != blank -%}
@@ -42,7 +43,9 @@
 
   <div class="cb-info__content">
     {%- if section.settings.heading != blank -%}
-      <h2 class="cb-info__heading">{{ section.settings.heading | escape }}</h2>
+      <h2 class="cb-info__heading{% if section.settings.heading_uppercase %} cb-info__heading--caps{% endif %}">
+        {{- section.settings.heading | escape -}}
+      </h2>
     {%- endif -%}
 
     {%- for block in section.blocks -%}
@@ -53,7 +56,9 @@
               <h3 class="cb-info__subheading cb-heading-caps">{{ block.settings.subheading | escape }}</h3>
             {%- endif -%}
             {%- if block.settings.text != blank -%}
-              <div class="cb-info__text rte">{{ block.settings.text }}</div>
+              <div class="cb-info__text cb-info__text--{{ block.settings.text_size }} rte">
+                {{ block.settings.text }}
+              </div>
             {%- endif -%}
           </div>
 
@@ -85,6 +90,22 @@
               {{- value | escape -}}
             {%- endif -%}
           </p>
+
+        {%- when 'button' -%}
+          {%- if block.settings.label != blank -%}
+            <div class="cb-info__block cb-info__block--button" {{ block.shopify_attributes }}>
+              <a
+                {% if block.settings.link != blank %}
+                  href="{{ block.settings.link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+                class="button{% if block.settings.accent %} cb-button--accent{% endif %}"
+              >
+                {{- block.settings.label | escape -}}
+              </a>
+            </div>
+          {%- endif -%}
       {%- endcase -%}
     {%- endfor -%}
   </div>
@@ -105,6 +126,12 @@
       "id": "heading",
       "default": "Contact details",
       "label": "t:sections.cb_info_with_image.settings.heading.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_uppercase",
+      "default": false,
+      "label": "t:sections.cb_info_with_image.settings.heading_uppercase.label"
     },
     {
       "type": "header",
@@ -130,6 +157,42 @@
       ],
       "default": "right",
       "label": "t:sections.cb_info_with_image.settings.image_position.label"
+    },
+    {
+      "type": "select",
+      "id": "desktop_image_layout",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:sections.cb_info_with_image.settings.desktop_image_layout.options__1.label"
+        },
+        {
+          "value": "fill",
+          "label": "t:sections.cb_info_with_image.settings.desktop_image_layout.options__2.label"
+        }
+      ],
+      "default": "portrait",
+      "label": "t:sections.cb_info_with_image.settings.desktop_image_layout.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:sections.cb_info_with_image.settings.mobile_image_ratio.options__1.label"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.cb_info_with_image.settings.mobile_image_ratio.options__2.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.cb_info_with_image.settings.mobile_image_ratio.options__3.label"
+        }
+      ],
+      "default": "portrait",
+      "label": "t:sections.cb_info_with_image.settings.mobile_image_ratio.label"
     },
     {
       "type": "color_scheme",
@@ -178,6 +241,22 @@
           "id": "text",
           "default": "<p>Add some text, with links if you need them.</p>",
           "label": "t:sections.cb_info_with_image.blocks.text.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "normal",
+              "label": "t:sections.cb_info_with_image.blocks.text.settings.text_size.options__1.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.cb_info_with_image.blocks.text.settings.text_size.options__2.label"
+            }
+          ],
+          "default": "normal",
+          "label": "t:sections.cb_info_with_image.blocks.text.settings.text_size.label"
         }
       ]
     },
@@ -235,6 +314,30 @@
           "id": "bold",
           "default": false,
           "label": "t:sections.cb_info_with_image.blocks.contact_line.settings.bold.label"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.cb_info_with_image.blocks.button.name",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Shop coffee",
+          "label": "t:sections.cb_info_with_image.blocks.button.settings.label.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.cb_info_with_image.blocks.button.settings.link.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "accent",
+          "default": true,
+          "label": "t:sections.cb_info_with_image.blocks.button.settings.accent.label"
         }
       ]
     }

@@ -70,8 +70,45 @@
   color: rgb(var(--color-foreground));
 }
 
+.cb-info__heading--caps {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .cb-info__text {
   color: rgba(var(--color-foreground), 0.85);
+}
+
+/* Large text, for a short introductory paragraph */
+.cb-info__text--large {
+  font-size: 1.6rem;
+  line-height: 1.45;
+}
+
+.cb-info__block--button {
+  margin-top: 3.2rem;
+}
+
+/* Fill layout: the image runs edge to edge, so the section padding goes round the text instead */
+.cb-info--desktop-fill {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.cb-info--desktop-fill .cb-info__content {
+  padding-top: calc(4.8rem + var(--cb-info-padding-top));
+  padding-bottom: calc(2.4rem + var(--cb-info-padding-bottom));
+}
+
+/* Image shape on mobile (4:5 unless a wider shape is chosen) */
+@media screen and (max-width: 749px) {
+  .cb-info--mobile-landscape .cb-info__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .cb-info--mobile-wide .cb-info__media {
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .cb-info__text > :first-child {
@@ -128,5 +165,29 @@
 
   .cb-info__heading {
     font-size: 2.2rem;
+  }
+
+  .cb-info__heading--caps {
+    font-size: 2rem;
+  }
+
+  .cb-info__text--large {
+    font-size: 1.8rem;
+  }
+
+  /* Fill: the image stretches to the height of the text column instead of keeping its shape */
+  .cb-info--desktop-fill {
+    align-items: stretch;
+  }
+
+  .cb-info--desktop-fill .cb-info__media {
+    aspect-ratio: auto;
+    min-height: 32rem;
+  }
+
+  .cb-info--desktop-fill .cb-info__content {
+    align-self: center;
+    padding-top: calc(4rem + var(--cb-info-padding-top));
+    padding-bottom: calc(4rem + var(--cb-info-padding-bottom));
   }
 }

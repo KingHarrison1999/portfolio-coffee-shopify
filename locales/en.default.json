@@ -378,6 +378,12 @@
       "max_error": "This item has a maximum of {{ max }}",
       "step_error": "You can only add this item in increments of {{ step }}"
     },
+    "cb_awards_grid": {
+      "stars": {
+        "one": "{{ count }} star",
+        "other": "{{ count }} stars"
+      }
+    },
     "cb_footer": {
       "copyright": "© {{ year }} {{ shop_name }}",
       "social_empty": "Add your social media links under Theme settings > Social media."

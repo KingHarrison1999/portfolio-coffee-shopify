@@ -90,11 +90,11 @@
 }
 
 @media screen and (max-width: 749px) {
-  .cb-hero--has-tagline .cb-hero__media {
+  .cb-hero--tagline-overlay .cb-hero__media {
     padding-bottom: 6rem;
   }
 
-  .cb-hero--has-tagline .cb-hero__strap {
+  .cb-hero--tagline-overlay .cb-hero__strap {
     position: absolute;
     left: 0;
     right: 0;
@@ -127,7 +127,7 @@
 }
 
 @media screen and (max-width: 749px) {
-  .cb-hero--has-tagline .cb-hero__video-toggle {
+  .cb-hero--tagline-overlay .cb-hero__video-toggle {
     top: 1.5rem;
     bottom: auto;
   }
@@ -150,5 +150,17 @@
 
   .cb-hero__strap {
     padding: 1.6rem 5rem;
+  }
+
+  /* Title in the bottom-left corner of the media, lined up with the page content (About page) */
+  .cb-hero--content-bottom-left .cb-hero__media {
+    align-items: flex-end;
+  }
+
+  .cb-hero--content-bottom-left .cb-hero__content {
+    align-items: flex-start;
+    width: 100%;
+    padding-bottom: 8rem;
+    text-align: left;
   }
 }

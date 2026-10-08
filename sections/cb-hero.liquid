@@ -28,7 +28,7 @@
 
 <div
   id="CbHero-{{ section.id }}"
-  class="cb-hero{% if has_content %} cb-hero--has-content{% endif %}{% if section.settings.tagline != blank %} cb-hero--has-tagline{% endif %}"
+  class="cb-hero cb-hero--content-{{ section.settings.content_position }}{% if has_content %} cb-hero--has-content{% endif %}{% if section.settings.tagline != blank %} cb-hero--has-tagline{% if section.settings.mobile_tagline_position == 'overlay' %} cb-hero--tagline-overlay{% endif %}{% endif %}"
 >
   <div class="cb-hero__media color-{{ section.settings.color_scheme }} gradient">
     {%- if has_video -%}
@@ -97,7 +97,16 @@
     {%- if has_content -%}
       <div class="cb-hero__content page-width">
         {%- if section.settings.heading != blank -%}
-          <h2 class="cb-hero__heading {{ section.settings.heading_size }}">{{ section.settings.heading | escape }}</h2>
+          {%- liquid
+            # On pages such as About the hero title is the page's main heading. The homepage keeps h2, as the header logo is its h1.
+            assign heading_tag = 'h2'
+            if section.settings.heading_is_page_title
+              assign heading_tag = 'h1'
+            endif
+          -%}
+          <{{ heading_tag }} class="cb-hero__heading {{ section.settings.heading_size }}">
+            {{- section.settings.heading | escape -}}
+          </{{ heading_tag }}>
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <p class="cb-hero__text">{{ section.settings.text | escape }}</p>
@@ -278,6 +287,30 @@
       "label": "t:sections.cb_hero.settings.heading_size.label"
     },
     {
+      "type": "checkbox",
+      "id": "heading_is_page_title",
+      "default": false,
+      "label": "t:sections.cb_hero.settings.heading_is_page_title.label",
+      "info": "t:sections.cb_hero.settings.heading_is_page_title.info"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.cb_hero.settings.content_position.options__1.label"
+        },
+        {
+          "value": "bottom-left",
+          "label": "t:sections.cb_hero.settings.content_position.options__2.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.cb_hero.settings.content_position.label",
+      "info": "t:sections.cb_hero.settings.content_position.info"
+    },
+    {
       "type": "textarea",
       "id": "text",
       "default": "We buy green coffee from farms we know, roast it in small batches every week and post it to you within days of roasting.",
@@ -321,6 +354,22 @@
       "id": "tagline_accent",
       "default": true,
       "label": "t:sections.cb_hero.settings.tagline_accent.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_tagline_position",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "t:sections.cb_hero.settings.mobile_tagline_position.options__1.label"
+        },
+        {
+          "value": "below",
+          "label": "t:sections.cb_hero.settings.mobile_tagline_position.options__2.label"
+        }
+      ],
+      "default": "overlay",
+      "label": "t:sections.cb_hero.settings.mobile_tagline_position.label"
     },
     {
       "type": "color_scheme",

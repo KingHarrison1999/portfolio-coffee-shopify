@@ -1,0 +1,90 @@
+/* Dripster awards grid (sections/cb-awards-grid.liquid) */
+
+.cb-awards {
+  --cb-awards-star-size: 1.8rem;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-awards--stars-large {
+  --cb-awards-star-size: 2.8rem;
+}
+
+.cb-awards__heading {
+  margin: 0 0 2.4rem;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  font-size: 1.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-awards__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.2rem 1.6rem;
+  margin: 0;
+}
+
+/* Stars use the brand gold, which keeps 3:1 contrast on the cream background */
+.cb-awards__stars {
+  display: flex;
+  gap: 0.2rem;
+  margin: 0 0 1.6rem;
+  color: var(--cb-color-gold);
+  line-height: 0;
+}
+
+.cb-awards__star {
+  width: var(--cb-awards-star-size);
+  height: var(--cb-awards-star-size);
+}
+
+.cb-awards__name {
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  font-size: 1.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-awards__detail {
+  margin: 0.8rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-awards {
+    --cb-awards-star-size: 2rem;
+  }
+
+  .cb-awards--stars-large {
+    --cb-awards-star-size: 3rem;
+  }
+
+  .cb-awards__heading {
+    margin-bottom: 3.2rem;
+    font-size: 2rem;
+  }
+
+  .cb-awards__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4rem 2.4rem;
+    padding-left: 1.4rem;
+  }
+
+  .cb-awards__name {
+    font-size: 2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .cb-awards__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

@@ -16,7 +16,7 @@
         "button_label_1": "Shop coffee",
         "button_link_1": "shopify://collections/all",
         "button_label_2": "Our story",
-        "button_link_2": "",
+        "button_link_2": "/pages/about",
         "tagline": "Small-batch coffee, roasted in the UK",
         "tagline_accent": true,
         "strap_color_scheme": "scheme-3"
@@ -147,7 +147,7 @@
           "settings": {
             "image": "",
             "label": "Our story",
-            "link": ""
+            "link": "/pages/about"
           }
         },
         "tile_subscribe": {

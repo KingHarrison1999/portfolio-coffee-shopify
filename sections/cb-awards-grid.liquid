@@ -1,0 +1,169 @@
+{% comment %}
+  Dripster awards grid: an uppercase heading (for example a year), then a grid of awards, each with
+  1 to 3 stars, a name and a small detail line. 6 across on desktop, 2 on mobile.
+  Add one section per year so new years can be added from the theme editor.
+  Styles live in assets/cb-awards-grid.css. No JavaScript.
+{% endcomment %}
+
+{{ 'cb-awards-grid.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="cb-awards cb-awards--stars-{{ section.settings.star_size }} page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cb-awards__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="cb-awards__list list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          <li class="cb-awards__item" {{ block.shopify_attributes }}>
+            <p class="cb-awards__stars">
+              {%- for i in (1..block.settings.stars) -%}
+                <svg class="cb-awards__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/>
+                </svg>
+              {%- endfor -%}
+              <span class="visually-hidden">
+                {{- 'sections.cb_awards_grid.stars' | t: count: block.settings.stars -}}
+              </span>
+            </p>
+            {%- if block.settings.name != blank -%}
+              <h3 class="cb-awards__name">{{ block.settings.name | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.detail != blank -%}
+              <p class="cb-awards__detail">{{ block.settings.detail | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_awards_grid.name",
+  "tag": "section",
+  "class": "section cb-awards-grid-section",
+  "max_blocks": 24,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "2026 awards",
+      "label": "t:sections.cb_awards_grid.settings.heading.label"
+    },
+    {
+      "type": "select",
+      "id": "star_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:sections.cb_awards_grid.settings.star_size.options__1.label"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.cb_awards_grid.settings.star_size.options__2.label"
+        }
+      ],
+      "default": "small",
+      "label": "t:sections.cb_awards_grid.settings.star_size.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "award",
+      "name": "t:sections.cb_awards_grid.blocks.award.name",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 3,
+          "step": 1,
+          "default": 1,
+          "label": "t:sections.cb_awards_grid.blocks.award.settings.stars.label"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "default": "Coffee name",
+          "label": "t:sections.cb_awards_grid.blocks.award.settings.name.label"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "t:sections.cb_awards_grid.blocks.award.settings.detail.label",
+          "info": "t:sections.cb_awards_grid.blocks.award.settings.detail.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_awards_grid.presets.name",
+      "blocks": [
+        {
+          "type": "award",
+          "settings": {
+            "stars": 2
+          }
+        },
+        {
+          "type": "award"
+        },
+        {
+          "type": "award"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

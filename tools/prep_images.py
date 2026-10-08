@@ -93,6 +93,16 @@ SPECS: dict[str, Spec] = {
         for method in BREW_METHODS
     },
     "contact": Spec("Contact page photo (4:5)", 1200, 1500),
+    # About page. Prefixed so they don't clash with the product page's about-illustration.
+    "about-page-hero": Spec("About page hero", 2400, 1200),
+    "about-page-hero-mobile": Spec("About page hero, mobile", 1200, 1200, required=False),
+    "about-page-intro": Spec("About page intro photo", 1600, 800),
+    "about-page-how-we-work": Spec("About page How we work photo", 1500, 1500),
+    "about-page-history": Spec("About page History photo", 1500, 1500),
+    **{
+        f"about-page-photo-{number}": Spec(f"About page slideshow photo {number}", 2400, 1000)
+        for number in (1, 2, 3)
+    },
 }
 
 # Any number of footer badges: badge-<name>, for example badge-organic.

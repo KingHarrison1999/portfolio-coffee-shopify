@@ -1,0 +1,57 @@
+/* Dripster heading with text (sections/cb-heading-with-text.liquid) */
+
+.cb-heading-text {
+  color: rgb(var(--color-foreground));
+}
+
+.cb-heading-text__heading {
+  margin: 0 0 3.2rem;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  font-size: 1.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+/* Indented on mobile too, as in the layout reference */
+.cb-heading-text__text {
+  max-width: 44rem;
+  padding-left: 3.6rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+}
+
+.cb-heading-text__text > :first-child {
+  margin-top: 0;
+}
+
+.cb-heading-text__text > :last-child {
+  margin-bottom: 0;
+}
+
+.cb-heading-text__text p + p {
+  margin-top: 1.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-heading-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .cb-heading-text__heading {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  .cb-heading-text__text {
+    margin-top: 3.2rem;
+    padding-left: 3.2rem;
+  }
+}

@@ -3750,6 +3750,20 @@
             "label": "Large"
           }
         },
+        "heading_is_page_title": {
+          "label": "Use as the page's main heading",
+          "info": "Turn on when the hero title is the page title, for example on the About page. Leave off on the homepage."
+        },
+        "content_position": {
+          "label": "Heading and buttons position on desktop",
+          "info": "On mobile they are always centred.",
+          "options__1": {
+            "label": "Centre"
+          },
+          "options__2": {
+            "label": "Bottom left"
+          }
+        },
         "text": {
           "label": "Text"
         },
@@ -3775,6 +3789,15 @@
         "tagline_accent": {
           "label": "Use yellow accent for the tagline",
           "info": "Turn off if the strap uses a light colour scheme."
+        },
+        "mobile_tagline_position": {
+          "label": "Tagline position on mobile",
+          "options__1": {
+            "label": "Over the bottom of the image"
+          },
+          "options__2": {
+            "label": "Below the image"
+          }
         },
         "strap_color_scheme": {
           "label": "Strap colour scheme"
@@ -4197,6 +4220,9 @@
         "heading": {
           "label": "Heading"
         },
+        "heading_uppercase": {
+          "label": "Uppercase heading"
+        },
         "header__image": {
           "content": "Image"
         },
@@ -4211,6 +4237,27 @@
           "options__2": {
             "label": "Left"
           }
+        },
+        "desktop_image_layout": {
+          "label": "Image on desktop",
+          "options__1": {
+            "label": "Portrait (4:5)"
+          },
+          "options__2": {
+            "label": "Fill the height of the text"
+          }
+        },
+        "mobile_image_ratio": {
+          "label": "Image shape on mobile",
+          "options__1": {
+            "label": "Portrait (4:5)"
+          },
+          "options__2": {
+            "label": "Landscape (4:3)"
+          },
+          "options__3": {
+            "label": "Wide (2:1)"
+          }
         }
       },
       "blocks": {
@@ -4222,6 +4269,15 @@
             },
             "text": {
               "label": "Text"
+            },
+            "text_size": {
+              "label": "Text size",
+              "options__1": {
+                "label": "Normal"
+              },
+              "options__2": {
+                "label": "Large"
+              }
             }
           }
         },
@@ -4259,10 +4315,75 @@
               "label": "Bold text"
             }
           }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "accent": {
+              "label": "Use the yellow accent style"
+            }
+          }
         }
       },
       "presets": {
         "name": "Info with image"
+      }
+    },
+    "cb_heading_with_text": {
+      "name": "Heading with text",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        }
+      },
+      "presets": {
+        "name": "Heading with text"
+      }
+    },
+    "cb_awards_grid": {
+      "name": "Awards grid",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "star_size": {
+          "label": "Star size",
+          "options__1": {
+            "label": "Small"
+          },
+          "options__2": {
+            "label": "Large"
+          }
+        }
+      },
+      "blocks": {
+        "award": {
+          "name": "Award",
+          "settings": {
+            "stars": {
+              "label": "Stars"
+            },
+            "name": {
+              "label": "Name"
+            },
+            "detail": {
+              "label": "Detail",
+              "info": "For example the farm or process."
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Awards grid"
       }
     }
   }
