@@ -171,6 +171,18 @@
     if section.settings.enable_language_selector and localization.available_languages.size > 1
       assign language_selector = true
     endif
+
+    # Country and currency bar pinned to the bottom of the mobile menu. Only useful when there is a choice.
+    assign country_bar = false
+    if section.settings.show_mobile_country_bar and localization.available_countries.size > 1
+      assign country_bar = true
+    endif
+
+    # The bar replaces Dawn's in-drawer country selector, so the drawer never shows two
+    assign drawer_country_selector = country_selector
+    if country_bar
+      assign drawer_country_selector = false
+    endif
   -%}
   {%- comment -%}
     header--has-account is deliberately left off: on mobile the account link lives in the menu drawer,
@@ -179,7 +191,7 @@
   <header class="header cb-header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}{% if section.settings.show_menu_dividers %} cb-header--menu-dividers{% endif %}">
     {%- liquid
       if section.settings.menu != blank
-        render 'cb-header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
+        render 'cb-header-drawer', show_country_selector: drawer_country_selector, show_language_selector: language_selector, show_social_links: social_links, show_country_bar: country_bar
       endif
     -%}
 
@@ -609,6 +621,13 @@
       "default": true,
       "label": "t:sections.header.settings.enable_country_selector.label",
       "info": "t:sections.header.settings.enable_country_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_country_bar",
+      "default": true,
+      "label": "t:sections.header.settings.show_mobile_country_bar.label",
+      "info": "t:sections.header.settings.show_mobile_country_bar.info"
     },
     {
       "type": "checkbox",

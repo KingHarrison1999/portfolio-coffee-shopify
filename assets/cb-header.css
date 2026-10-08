@@ -151,3 +151,57 @@
   width: 2rem;
   height: 2rem;
 }
+
+/*
+  Country and currency bar pinned to the bottom of the mobile menu drawer (snippets/cb-header-drawer.liquid).
+  The drawer becomes a column: the menu scrolls above, the bar stays put below. The country list itself is
+  Dawn's: a bottom sheet on phones, a list that opens upwards on larger screens.
+*/
+
+.cb-menu-drawer--has-country-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-menu-drawer--has-country-bar .menu-drawer__inner-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+.cb-menu-drawer__country-bar {
+  flex-shrink: 0;
+  background-color: var(--cb-color-cream);
+  border-top: 0.1rem solid rgba(var(--cb-color-navy-rgb), 0.15);
+}
+
+.cb-menu-drawer__country-bar .localization-form {
+  margin: 0;
+  padding: 0;
+}
+
+.cb-menu-drawer__country-bar .disclosure__button.localization-form__select {
+  min-height: 4.8rem;
+  margin: 0;
+  padding: 1.2rem 5.2rem 1.2rem 3.2rem;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--cb-color-navy);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+/* Dawn draws an input-style border round the selector; the bar does not need one */
+.cb-menu-drawer__country-bar .localization-form__select::before,
+.cb-menu-drawer__country-bar .localization-form__select::after {
+  display: none;
+}
+
+.cb-menu-drawer__country-bar .localization-form__select .icon-caret {
+  right: 3.2rem;
+}
+
+.cb-menu-drawer__country-bar .localization-form__select:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}

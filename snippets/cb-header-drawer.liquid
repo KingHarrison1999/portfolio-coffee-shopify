@@ -6,6 +6,7 @@
   @param {boolean} [show_country_selector] - Whether to render the country selector in the drawer.
   @param {boolean} [show_language_selector] - Whether to render the language selector in the drawer.
   @param {boolean} [show_social_links] - Whether to render social links list in the drawer.
+  @param {boolean} [show_country_bar] - Whether to pin the country and currency selector to the bottom of the drawer.
 
   @example
   {% render 'header-drawer', show_language_selector: true %}
@@ -24,7 +25,7 @@
     </summary>
     <div
       id="menu-drawer"
-      class="gradient menu-drawer cb-menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}"
+      class="gradient menu-drawer cb-menu-drawer{% if show_country_bar %} cb-menu-drawer--has-country-bar{% endif %} motion-reduce color-{{ section.settings.menu_color_scheme }}"
     >
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
@@ -294,6 +295,22 @@
           </div>
         </div>
       </div>
+      {%- if show_country_bar -%}
+        {%- comment -%}
+          Outside the scrolling menu so it stays at the bottom of the drawer. Uses Dawn's localization
+          form, so choosing a country changes the store's real country and currency.
+        {%- endcomment -%}
+        <div class="cb-menu-drawer__country-bar">
+          <localization-form>
+            {%- form 'localization', id: 'HeaderCountryBarForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="HeaderCountryBarLabel">{{ 'localization.country_label' | t }}</h2>
+                {%- render 'country-localization', localPosition: 'HeaderCountryBar' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        </div>
+      {%- endif -%}
     </div>
   </details>
 </header-drawer>

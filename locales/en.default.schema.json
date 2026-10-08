@@ -1199,6 +1199,10 @@
           "label": "Country/region selector",
           "info": "[Manage countries/regions](/admin/settings/markets)"
         },
+        "show_mobile_country_bar": {
+          "label": "Show country and currency bar in the mobile menu",
+          "info": "Pinned to the bottom of the mobile menu. Only shows when the store sells to more than one country (Settings > Markets)."
+        },
         "enable_language_selector": {
           "label": "Language selector",
           "info": "[Manage languages](/admin/settings/languages)"
