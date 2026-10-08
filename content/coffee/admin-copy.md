@@ -39,7 +39,7 @@ We only deliver to UK addresses at the moment.
 
 **Late, lost or damaged parcels**
 
-If your order hasn't arrived seven working days after dispatch, or it arrives damaged, email hello@coffeebrand.example with your order number and we'll send a replacement or refund you.
+If your order hasn't arrived seven working days after dispatch, or it arrives damaged, email hello@dripstercoffee.example with your order number and we'll send a replacement or refund you.
 
 ---
 
@@ -51,7 +51,7 @@ If your order hasn't arrived seven working days after dispatch, or it arrives da
 
 **Something wrong with your order?**
 
-If your coffee arrives damaged, you've been sent the wrong thing, or there's a problem with a bag, email hello@coffeebrand.example within 30 days of delivery. Tell us your order number and what's wrong (a photo helps). We'll send a replacement or give you a full refund, whichever you prefer. You won't need to send anything back.
+If your coffee arrives damaged, you've been sent the wrong thing, or there's a problem with a bag, email hello@dripstercoffee.example within 30 days of delivery. Tell us your order number and what's wrong (a photo helps). We'll send a replacement or give you a full refund, whichever you prefer. You won't need to send anything back.
 
 **Changing your mind**
 
@@ -75,7 +75,7 @@ Refunds go back to your original payment method within 14 days of us agreeing th
 
 **Questions**
 
-Email hello@coffeebrand.example or call 01632 960 418, Monday to Friday, 9am to 5pm.
+Email hello@dripstercoffee.example or call 01632 960 418, Monday to Friday, 9am to 5pm.
 
 ---
 

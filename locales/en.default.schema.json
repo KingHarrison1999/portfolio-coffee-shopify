@@ -292,6 +292,10 @@
         "social_vimeo_link": {
           "label": "Vimeo",
           "info": "https://vimeo.com/shopify"
+        },
+        "social_linkedin_link": {
+          "label": "LinkedIn",
+          "info": "https://linkedin.com/company/shopify"
         }
       }
     },
@@ -3555,12 +3559,6 @@
         "newsletter_button_label": {
           "label": "Button label"
         },
-        "header__badges": {
-          "content": "Badges"
-        },
-        "badge_height": {
-          "label": "Badge height"
-        },
         "header__legal": {
           "content": "Legal bar"
         },
@@ -3574,6 +3572,13 @@
         "copyright_text": {
           "label": "Copyright text",
           "info": "Leave blank to show the year and store name."
+        },
+        "header__social": {
+          "content": "Social media"
+        },
+        "show_social": {
+          "label": "Show social media icons",
+          "info": "Add or change the links in Theme settings > Social media."
         }
       },
       "blocks": {
@@ -3596,33 +3601,6 @@
             },
             "text": {
               "label": "Text"
-            }
-          }
-        },
-        "social": {
-          "name": "Social links",
-          "settings": {
-            "heading": {
-              "label": "Heading"
-            },
-            "paragraph": {
-              "content": "Lists the social accounts added under Theme settings > Social media."
-            }
-          }
-        },
-        "badge": {
-          "name": "Badge",
-          "settings": {
-            "image": {
-              "label": "Image",
-              "info": "Use a transparent PNG or SVG, such as a certification logo."
-            },
-            "label": {
-              "label": "Badge name",
-              "info": "Read out by screen readers when the image has no alt text, for example \"Soil Association organic\"."
-            },
-            "link": {
-              "label": "Link"
             }
           }
         }

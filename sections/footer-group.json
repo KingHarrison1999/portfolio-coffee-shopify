@@ -23,17 +23,11 @@
           "type": "text",
           "settings": {
             "heading": "Get in touch",
-            "text": "<p>hello@coffeebrand.example<br>01632 960 418</p>"
-          }
-        },
-        "social": {
-          "type": "social",
-          "settings": {
-            "heading": "Follow"
+            "text": "<p>hello@dripstercoffee.example<br>01632 960 418</p>"
           }
         }
       },
-      "block_order": ["menu-shop", "menu-help", "contact", "social"],
+      "block_order": ["menu-shop", "menu-help", "contact"],
       "settings": {
         "color_scheme": "scheme-3",
         "logo_width": 200,
@@ -41,7 +35,7 @@
         "newsletter_heading": "Join the list",
         "newsletter_text": "<p>New coffees, brewing tips and the odd discount. One email a fortnight, at most.</p>",
         "newsletter_button_label": "Subscribe",
-        "badge_height": 64,
+        "show_social": true,
         "legal_menu": "",
         "show_policies": true,
         "copyright_text": "",

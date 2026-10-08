@@ -10,7 +10,7 @@
 
 ## Contact details
 
-**Email:** hello@coffeebrand.example
+**Email:** hello@dripstercoffee.example
 **Phone:** 01632 960 418
 **Hours:** Monday to Friday, 9am to 5pm. We aim to reply within one working day.
 

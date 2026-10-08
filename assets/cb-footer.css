@@ -74,17 +74,19 @@
   color: rgb(var(--color-foreground));
 }
 
-/* Link columns */
+/* Link columns: centred as a group, with the same gap between each. Wraps onto a second row on phones. */
 
 .cb-footer__columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
   text-align: left;
 }
 
 .cb-footer__column {
-  padding-left: 1.6rem;
+  flex: 0 1 auto;
+  min-width: 12rem;
 }
 
 .cb-footer__links {
@@ -116,9 +118,9 @@
   font-style: italic;
 }
 
-/* Certification badges */
+/* Social icons: white on the footer's dark scheme (they use its text colour), yellow on hover */
 
-.cb-footer__badges {
+.cb-footer__social {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -127,29 +129,34 @@
   margin-top: 5rem;
 }
 
-.cb-footer__badge img,
-.cb-footer__badge-placeholder svg {
-  display: block;
-  width: auto;
-  height: var(--cb-footer-badge-height);
-  max-width: 12rem;
-  object-fit: contain;
+.cb-footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  color: rgb(var(--color-foreground));
+  transition: color var(--duration-short) ease;
 }
 
-.cb-footer__badge-placeholder svg {
-  width: var(--cb-footer-badge-height);
-  background-color: rgba(var(--color-foreground), 0.1);
-  fill: rgba(var(--color-foreground), 0.4);
+.cb-footer__social-link .svg-wrapper {
+  width: 2.8rem;
+  height: 2.8rem;
 }
 
-.cb-footer__badge-link {
-  display: block;
+.cb-footer__social-link:hover {
+  color: var(--cb-color-yellow);
 }
 
-.cb-footer__badge-link:focus-visible {
+.cb-footer__social-link:focus-visible {
   outline: 0.2rem solid rgb(var(--color-foreground));
-  outline-offset: 0.4rem;
+  outline-offset: 0.2rem;
   box-shadow: none;
+}
+
+.cb-footer__social-hint {
+  margin-top: 5rem;
+  text-align: center;
 }
 
 /* Legal bar */
@@ -193,11 +200,12 @@
 
 @media screen and (min-width: 750px) {
   .cb-footer__columns {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    column-gap: 6.4rem;
   }
 
-  .cb-footer__column {
-    padding-left: 0;
+  .cb-footer__social-link .svg-wrapper {
+    width: 3.2rem;
+    height: 3.2rem;
   }
 
   .cb-footer__legal {
@@ -207,7 +215,7 @@
   }
 }
 
-/* Desktop: brand column on the left, links and badges on the right */
+/* Desktop: brand column on the left, links and social icons on the right */
 
 @media screen and (min-width: 990px) {
   .cb-footer__main {
@@ -226,16 +234,15 @@
   }
 
   .cb-footer__columns {
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: 3.2rem 2.4rem;
+    row-gap: 3.2rem;
   }
 
   .cb-footer__links {
     gap: 0.8rem;
   }
 
-  .cb-footer__badges {
-    justify-content: flex-end;
+  .cb-footer__social,
+  .cb-footer__social-hint {
     margin-top: 4.8rem;
   }
 }

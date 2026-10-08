@@ -58,7 +58,7 @@
           "type": "contact_line",
           "settings": {
             "label": "Email:",
-            "value": "hello@coffeebrand.example",
+            "value": "hello@dripstercoffee.example",
             "link_type": "email",
             "bold": false
           }

@@ -1,6 +1,6 @@
 {% comment %}
-  Dripster footer: logo and newsletter sign-up on the left, link columns with a row of
-  certification badges on the right, and a legal bar along the bottom. Styles live in assets/cb-footer.css.
+  Dripster footer: logo and newsletter sign-up on the left, centred link columns with a row of
+  social icons underneath on the right, and a legal bar along the bottom. Styles live in assets/cb-footer.css.
 {% endcomment %}
 
 {{ 'cb-footer.css' | asset_url | stylesheet_tag }}
@@ -8,7 +8,6 @@
 {%- style -%}
   .cb-footer-{{ section.id }} {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    --cb-footer-badge-height: {{ section.settings.badge_height | times: 0.8 | round: 0 }}px;
   }
 
   .cb-footer-{{ section.id }} .cb-footer__main {
@@ -18,7 +17,6 @@
   @media screen and (min-width: 750px) {
     .cb-footer-{{ section.id }} {
       padding-top: {{ section.settings.padding_top }}px;
-      --cb-footer-badge-height: {{ section.settings.badge_height }}px;
     }
 
     .cb-footer-{{ section.id }} .cb-footer__main {
@@ -28,14 +26,9 @@
 {%- endstyle -%}
 
 {%- liquid
-  assign social_platforms = 'instagram,facebook,tiktok,youtube,pinterest,twitter,snapchat,tumblr,vimeo' | split: ','
+  # Order of the footer's social icons. Each needs a social_<name>_link theme setting and an icon-<name>.svg asset.
+  assign social_platforms = 'facebook,instagram,linkedin,tiktok,youtube' | split: ','
   assign current_year = 'now' | date: '%Y'
-  assign has_badges = false
-  for block in section.blocks
-    if block.type == 'badge'
-      assign has_badges = true
-    endif
-  endfor
 -%}
 
 <footer class="cb-footer cb-footer-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
@@ -154,88 +147,51 @@
                   <div class="cb-footer__text rte">{{ block.settings.text }}</div>
                 {%- endif -%}
               </div>
-
-            {%- when 'social' -%}
-              <div class="cb-footer__column" {{ block.shopify_attributes }}>
-                {%- if block.settings.heading != blank -%}
-                  <h2 class="cb-footer__heading">{{ block.settings.heading | escape }}</h2>
-                {%- endif -%}
-                {%- capture social_links -%}
-                  {%- for platform in social_platforms -%}
-                    {%- assign setting_key = 'social_' | append: platform | append: '_link' -%}
-                    {%- assign social_url = settings[setting_key] -%}
-                    {%- if social_url != blank -%}
-                      {%- liquid
-                        case platform
-                          when 'instagram'
-                            assign social_label = 'general.social.links.instagram' | t
-                          when 'facebook'
-                            assign social_label = 'general.social.links.facebook' | t
-                          when 'tiktok'
-                            assign social_label = 'general.social.links.tiktok' | t
-                          when 'youtube'
-                            assign social_label = 'general.social.links.youtube' | t
-                          when 'pinterest'
-                            assign social_label = 'general.social.links.pinterest' | t
-                          when 'twitter'
-                            assign social_label = 'general.social.links.twitter' | t
-                          when 'snapchat'
-                            assign social_label = 'general.social.links.snapchat' | t
-                          when 'tumblr'
-                            assign social_label = 'general.social.links.tumblr' | t
-                          when 'vimeo'
-                            assign social_label = 'general.social.links.vimeo' | t
-                        endcase
-                      -%}
-                      <li>
-                        <a href="{{ social_url }}" class="cb-footer__link link link--text">
-                          {{- social_label -}}
-                        </a>
-                      </li>
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- endcapture -%}
-                {%- if social_links != blank -%}
-                  <ul class="cb-footer__links list-unstyled" role="list">
-                    {{ social_links }}
-                  </ul>
-                {%- elsif request.design_mode -%}
-                  <p class="cb-footer__hint">{{ 'sections.cb_footer.social_empty' | t }}</p>
-                {%- endif -%}
-              </div>
           {%- endcase -%}
         {%- endfor -%}
       </div>
 
-      {%- if has_badges -%}
-        <ul class="cb-footer__badges list-unstyled" role="list">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'badge' -%}
-              <li class="cb-footer__badge" {{ block.shopify_attributes }}>
-                {%- capture badge_image -%}
-                  {%- if block.settings.image != blank -%}
-                    {%- assign badge_alt = block.settings.image.alt | default: block.settings.label | escape -%}
-                    {{
-                      block.settings.image
-                      | image_url: width: 300
-                      | image_tag: loading: 'lazy', widths: '100, 150, 200, 300', sizes: '150px', alt: badge_alt
-                    }}
-                  {%- elsif request.design_mode -%}
-                    <span class="cb-footer__badge-placeholder">
-                      {{- 'image' | placeholder_svg_tag: 'placeholder-svg' -}}
-                    </span>
-                  {%- endif -%}
-                {%- endcapture -%}
-                {%- comment -%} Only link a real image, so the live site never shows an empty link {%- endcomment -%}
-                {%- if block.settings.link != blank and block.settings.image != blank -%}
-                  <a href="{{ block.settings.link }}" class="cb-footer__badge-link">{{ badge_image }}</a>
-                {%- else -%}
-                  {{ badge_image }}
-                {%- endif -%}
+      {%- comment -%}
+        Social icons under the link columns. Links come from Theme settings > Social media,
+        so they are shared with the rest of the theme.
+      {%- endcomment -%}
+      {%- if section.settings.show_social -%}
+        {%- capture social_items -%}
+          {%- for platform in social_platforms -%}
+            {%- assign setting_key = 'social_' | append: platform | append: '_link' -%}
+            {%- assign social_url = settings[setting_key] -%}
+            {%- if social_url != blank -%}
+              {%- liquid
+                case platform
+                  when 'facebook'
+                    assign social_label = 'general.social.links.facebook' | t
+                  when 'instagram'
+                    assign social_label = 'general.social.links.instagram' | t
+                  when 'linkedin'
+                    assign social_label = 'general.social.links.linkedin' | t
+                  when 'tiktok'
+                    assign social_label = 'general.social.links.tiktok' | t
+                  when 'youtube'
+                    assign social_label = 'general.social.links.youtube' | t
+                endcase
+                assign icon_file = 'icon-' | append: platform | append: '.svg'
+              -%}
+              <li>
+                <a href="{{ social_url }}" class="cb-footer__social-link">
+                  <span class="svg-wrapper" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
+                  <span class="visually-hidden">{{ social_label }}</span>
+                </a>
               </li>
             {%- endif -%}
           {%- endfor -%}
-        </ul>
+        {%- endcapture -%}
+        {%- if social_items != blank -%}
+          <ul class="cb-footer__social list-unstyled" role="list">
+            {{ social_items }}
+          </ul>
+        {%- elsif request.design_mode -%}
+          <p class="cb-footer__hint cb-footer__social-hint">{{ 'sections.cb_footer.social_empty' | t }}</p>
+        {%- endif -%}
       {%- endif -%}
     </div>
   </div>
@@ -340,17 +296,14 @@
     },
     {
       "type": "header",
-      "content": "t:sections.cb_footer.settings.header__badges.content"
+      "content": "t:sections.cb_footer.settings.header__social.content"
     },
     {
-      "type": "range",
-      "id": "badge_height",
-      "min": 32,
-      "max": 96,
-      "step": 4,
-      "unit": "px",
-      "default": 64,
-      "label": "t:sections.cb_footer.settings.badge_height.label"
+      "type": "checkbox",
+      "id": "show_social",
+      "default": true,
+      "label": "t:sections.cb_footer.settings.show_social.label",
+      "info": "t:sections.cb_footer.settings.show_social.info"
     },
     {
       "type": "header",
@@ -431,48 +384,8 @@
         {
           "type": "richtext",
           "id": "text",
-          "default": "<p>hello@coffeebrand.example<br>01632 960 418</p>",
+          "default": "<p>hello@dripstercoffee.example<br>01632 960 418</p>",
           "label": "t:sections.cb_footer.blocks.text.settings.text.label"
-        }
-      ]
-    },
-    {
-      "type": "social",
-      "name": "t:sections.cb_footer.blocks.social.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "default": "Follow",
-          "label": "t:sections.cb_footer.blocks.social.settings.heading.label"
-        },
-        {
-          "type": "paragraph",
-          "content": "t:sections.cb_footer.blocks.social.settings.paragraph.content"
-        }
-      ]
-    },
-    {
-      "type": "badge",
-      "name": "t:sections.cb_footer.blocks.badge.name",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:sections.cb_footer.blocks.badge.settings.image.label",
-          "info": "t:sections.cb_footer.blocks.badge.settings.image.info"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:sections.cb_footer.blocks.badge.settings.label.label",
-          "info": "t:sections.cb_footer.blocks.badge.settings.label.info"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "t:sections.cb_footer.blocks.badge.settings.link.label"
         }
       ]
     }
