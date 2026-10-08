@@ -41,7 +41,7 @@ We roast on Tuesdays and Thursdays and post the next working day. Most UK orders
 Yes. Reply to your order confirmation email before your roast day and we'll update it.
 
 **Do you supply cafés and offices?**
-We do. Email wholesale@coffeebrand.example and tell us a bit about your business.
+We do. Email wholesale@dripstercoffee.example and tell us a bit about your business.
 
 **Do you deliver outside the UK?**
 Not at the moment, but we hope to soon.

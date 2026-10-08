@@ -118,30 +118,42 @@
   font-style: italic;
 }
 
-/* Social icons: white on the footer's dark scheme (they use its text colour), yellow on hover */
+/*
+  Social icons: white on the footer's dark scheme (they use its text colour), yellow on hover.
+  Sized and spaced like the badge row in the layout reference: 70px icons about 30px apart.
+  On phones the row sits about 100px below the last link, and wraps onto two centred rows.
+*/
 
 .cb-footer__social {
+  --cb-footer-icon-size: 7rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 2.4rem 2.8rem;
-  margin-top: 5rem;
+  gap: 3.2rem 3rem;
+  margin: var(--cb-space-7) 0 0.8rem;
 }
 
 .cb-footer__social-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 4.8rem;
-  height: 4.8rem;
+  width: var(--cb-footer-icon-size);
+  height: var(--cb-footer-icon-size);
   color: rgb(var(--color-foreground));
   transition: color var(--duration-short) ease;
 }
 
 .cb-footer__social-link .svg-wrapper {
-  width: 2.8rem;
-  height: 2.8rem;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dawn's icons leave a 10% margin inside their 20px box, so draw them at 125% to make the icon itself fill the link */
+.cb-footer__social-link .svg-wrapper > svg {
+  flex-shrink: 0;
+  width: 125%;
+  height: 125%;
 }
 
 .cb-footer__social-link:hover {
@@ -155,7 +167,7 @@
 }
 
 .cb-footer__social-hint {
-  margin-top: 5rem;
+  margin-top: var(--cb-space-7);
   text-align: center;
 }
 
@@ -203,11 +215,6 @@
     column-gap: 6.4rem;
   }
 
-  .cb-footer__social-link .svg-wrapper {
-    width: 3.2rem;
-    height: 3.2rem;
-  }
-
   .cb-footer__legal {
     flex: 1;
     justify-content: space-between;
@@ -241,8 +248,18 @@
     gap: 0.8rem;
   }
 
+  /*
+    Desktop: the icon row sits at the bottom of the link area, so it lines up with the newsletter
+    button beside it (just above its bottom edge), as the badge row does in the layout reference.
+  */
+  .cb-footer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4.8rem;
+  }
+
   .cb-footer__social,
   .cb-footer__social-hint {
-    margin-top: 4.8rem;
+    margin: auto 0 0.5rem;
   }
 }
