@@ -131,7 +131,7 @@ Click through these by hand before publishing, on desktop and on a phone. Turn o
 28. **Header:** the logo goes to the homepage, and every menu link (Shop, Coffee, Tasting sets, Contact) opens the right page.
 29. **Header dropdown:** Shop opens its submenu on hover and with the keyboard (Tab, then Enter), and Escape closes it.
 30. **Header icons:** search shows suggestions as you type, account opens the login page, and the cart count updates after adding a product.
-31. **Mobile menu:** the menu button opens the drawer, Shop opens its submenu, the back button returns, and the account link is at the bottom.
+31. **Mobile menu:** the menu button opens the drawer, Shop opens its submenu, the back button returns, and the account link and social icons are at the bottom.
 32. **Keyboard:** Tab from the top of the page shows the "Skip to content" link first, then a visible focus ring on every link and button.
 33. **Hero:** the image (or video) fills the space, the tagline strap shows, and on mobile the tagline sits over the bottom of the image.
 34. **Homepage carousels:** both show products from the right collection, the arrows move one card at a time, and "Shop all" opens the collection.
@@ -148,7 +148,9 @@ Click through these by hand before publishing, on desktop and on a phone. Turn o
 45. **Checkout:** a test order with test card number 1 (Bogus Gateway) completes, delivery is free over £30 and £3.95 under it, and the confirmation email arrives.
 46. **Contact form:** submitting without an email shows an error, a full submission shows the success message, and the email reaches the store's inbox.
 47. **Footer newsletter:** signing up shows the success message, and the address appears in Customers with email marketing subscribed.
-48. **Footer links:** every menu, policy, social and badge link works, and the copyright year is correct.
-49. **Theme editor, editing:** change a heading and an image on the homepage, and the preview updates without a reload.
-50. **Theme editor, sections:** add, move, hide and remove a section, and add, reorder and delete blocks inside one (for example a carousel or Explore tile).
-51. **Theme editor, scripts:** after moving the carousels and feature banner, their arrows still work in the preview.
+48. **Footer links:** every menu and policy link works, Get in touch shows hello@dripstercoffee.example, and the copyright year is correct.
+49. **Footer social icons:** Facebook, Instagram, LinkedIn, TikTok and YouTube show in that order, each opens your real profile (not the placeholder homepage), hover turns them yellow, Tab shows a focus ring, and on a phone they wrap onto two centred rows.
+50. **Theme editor, editing:** change a heading and an image on the homepage, and the preview updates without a reload.
+51. **Theme editor, sections:** add, move, hide and remove a section, and add, reorder and delete blocks inside one (for example a carousel or Explore tile).
+52. **Theme editor, scripts:** after moving the carousels and feature banner, their arrows still work in the preview.
+53. **Theme editor, social links:** changing a link in Theme settings > Social media updates its footer icon, and turning off Footer > Show social media icons hides the row.
