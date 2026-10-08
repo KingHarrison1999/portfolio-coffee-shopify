@@ -12,7 +12,7 @@ Everything to do in the Shopify admin and theme editor so the theme looks finish
    - Name `Origin`, key `custom.origin`
    - Name `Tasting notes`, key `custom.tasting_notes`
 3. **Import products:** Products > Import > upload `content/coffee/products.csv` (9 products, vendor `Dripster Coffee Co.`: 8 coffees with type `Coffee`, and the Tasting Set with type `Tasting set`).
-4. **Check the import:** open one coffee and confirm Roast level, Origin and Tasting notes are filled in under Metafields.
+4. **Check the import:** open one coffee and confirm Roast level, Origin and Tasting notes are filled in under Metafields, and that Search engine listing shows its SEO title and description (these come from the CSV, so there is nothing to paste).
 5. **Add product images:** add at least one square image to each product: `tasting-set`, `hilltop-house-blend`, `night-shift-espresso`, `ethiopia-gedeo-washed`, `colombia-huila-las-flores`, `kenya-kirinyaga-aa`, `guatemala-huehuetenango`, `sumatra-gayo`, `peru-swiss-water-decaf` (placeholders are fine until brand photography exists).
 6. **Check the tasting set:** the import creates it with the full description, option `Size` / `3 x 100g` and a placeholder price of £15.00. Change the price if needed. Its metafields are left blank because it changes every week, so the product page hides the Origin, Roast and Tasting notes blocks. Optional: fill Tasting notes (`custom.tasting_notes`) so the card shows a line under the title.
 

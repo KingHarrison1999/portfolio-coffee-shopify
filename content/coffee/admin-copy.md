@@ -123,9 +123,9 @@ Shopify shows titles up to about 70 characters and descriptions up to about 160.
 
 ### Products
 
-**Where:** Products > each product > Search engine listing > Edit
+**Where:** nothing to paste. These are already in the `SEO title` and `SEO description` columns of `products.csv`, so they arrive with the product import. If you change one here, change it in the CSV too.
 
-Use the pattern **Title:** `[Product name] | Dripster Coffee Co.` for every product. Meta descriptions:
+Every product uses the title pattern `[Product name] | Dripster Coffee Co.`. Meta descriptions:
 
 | Product                   | Meta description                                                                                                                                |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
