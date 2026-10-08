@@ -123,3 +123,32 @@ Switch the page selector to Products > Default product. Every product uses this 
     - Contact page: `contact`
 
 27. **Save**, then check Home, `/collections/all`, `/collections/coffee`, one product page and `/pages/contact` on desktop and mobile.
+
+## Launch tests
+
+Click through these by hand before publishing, on desktop and on a phone. Turn on test payments first (Settings > Payments > Bogus Gateway, or Shopify Payments test mode) so checkout can be completed.
+
+28. **Header:** the logo goes to the homepage, and every menu link (Shop, Coffee, Tasting sets, Contact) opens the right page.
+29. **Header dropdown:** Shop opens its submenu on hover and with the keyboard (Tab, then Enter), and Escape closes it.
+30. **Header icons:** search shows suggestions as you type, account opens the login page, and the cart count updates after adding a product.
+31. **Mobile menu:** the menu button opens the drawer, Shop opens its submenu, the back button returns, and the account link is at the bottom.
+32. **Keyboard:** Tab from the top of the page shows the "Skip to content" link first, then a visible focus ring on every link and button.
+33. **Hero:** the image (or video) fills the space, the tagline strap shows, and on mobile the tagline sits over the bottom of the image.
+34. **Homepage carousels:** both show products from the right collection, the arrows move one card at a time, and "Shop all" opens the collection.
+35. **Feature banner:** the text and button sit over the image on desktop and below it on mobile, and the button link works.
+36. **Never run out and Explore:** the subscription button and all five Explore tiles go where they should, and tiles without a link do nothing.
+37. **Shop page:** the category buttons go to Coffee and Tasting sets, and each of the three carousels shows the right products.
+38. **Collection pages:** `/collections/coffee` shows 8 products, filters and sorting change the grid, and pagination works if there is more than one page.
+39. **Product page details:** title, price, tasting notes, origin and roast show, and the back link returns to the collection you came from.
+40. **Product variants:** the Size dropdown shows the right value, and the price matches the admin.
+41. **Product quantity:** the minus and plus buttons change the number, minus stops at 1, and typing a number works.
+42. **Add to cart:** the button adds the chosen quantity, the cart pop-up shows the product, and "View cart" opens the cart.
+43. **Product extras:** "The information" opens and closes, the image zooms in the lightbox, and the Tasting Set page hides its empty origin and roast blocks.
+44. **Cart:** changing the quantity updates the totals, the remove icon deletes the line, and an empty cart shows the "Continue shopping" link.
+45. **Checkout:** a test order with test card number 1 (Bogus Gateway) completes, delivery is free over £30 and £3.95 under it, and the confirmation email arrives.
+46. **Contact form:** submitting without an email shows an error, a full submission shows the success message, and the email reaches the store's inbox.
+47. **Footer newsletter:** signing up shows the success message, and the address appears in Customers with email marketing subscribed.
+48. **Footer links:** every menu, policy, social and badge link works, and the copyright year is correct.
+49. **Theme editor, editing:** change a heading and an image on the homepage, and the preview updates without a reload.
+50. **Theme editor, sections:** add, move, hide and remove a section, and add, reorder and delete blocks inside one (for example a carousel or Explore tile).
+51. **Theme editor, scripts:** after moving the carousels and feature banner, their arrows still work in the preview.
