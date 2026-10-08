@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Bash(py -c ' *)",
       "Bash(git *)",
@@ -16,8 +15,11 @@
       "Bash(find *)",
       "Bash(mkdir *)",
       "Bash(mv *)",
-      "Bash(cp *)"
+      "Bash(cp *)",
+      "Bash(py --list)",
+      "Bash(npm run *)"
     ],
-    "ask": ["Bash(rm *)", "Bash(rmdir *)", "Bash(find * -delete*)", "Bash(find * -exec rm*)"]
+    "ask": ["Bash(rm *)", "Bash(rmdir *)", "Bash(find * -delete*)", "Bash(find * -exec rm*)"],
+    "defaultMode": "acceptEdits"
   }
 }

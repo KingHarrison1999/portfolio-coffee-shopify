@@ -167,7 +167,8 @@
 .cb-product-main .product-form__input--dropdown .select__select {
   height: 4.6rem;
   padding-right: 5rem;
-  font-size: 1.3rem;
+  /* At least 16px, or iPhone Safari zooms the page in when the dropdown is tapped */
+  font-size: max(1.6rem, 16px);
 }
 
 .cb-product-main .product-form__input--dropdown .select .svg-wrapper {

@@ -1,5 +1,49 @@
 node_modules
+package-lock.json
 *.min.js
 *.min.css
+
+# Shopify rewrites these itself when settings are saved in the admin or theme editor
 config/settings_data.json
 locales/*.json
+
+# Stock Dawn files we have not changed. Formatting them would bury our edits in noise,
+# so each theme folder is ignored and only our own files are added back below.
+# When you edit a stock Dawn file, add it to the matching list.
+LICENSE.md
+.theme-check.yml
+.github/
+
+assets/*
+!assets/cb-*
+
+config/*
+!config/settings_schema.json
+
+layout/*
+!layout/password.liquid
+!layout/theme.liquid
+
+sections/*
+!sections/cb-*
+!sections/announcement-bar.liquid
+!sections/footer-group.json
+!sections/header-group.json
+!sections/main-article.liquid
+!sections/main-collection-banner.liquid
+!sections/main-collection-product-grid.liquid
+!sections/main-list-collections.liquid
+!sections/main-product.liquid
+!sections/main-search.liquid
+!sections/related-products.liquid
+
+snippets/*
+!snippets/cb-*
+!snippets/card-product.liquid
+
+templates/*
+!templates/collection.json
+!templates/collection.shop.json
+!templates/index.json
+!templates/page.contact.json
+!templates/product.json

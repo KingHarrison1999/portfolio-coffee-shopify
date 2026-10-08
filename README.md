@@ -13,12 +13,12 @@ shopify theme dev --store your-store.myshopify.com
 
 ## Scripts
 
-| Command                | What it does                                  |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Runs a local preview with hot reload          |
-| `npm run check`        | Runs Shopify Theme Check                      |
-| `npm run format`       | Formats the code with Prettier                |
-| `npm run format:check` | Checks formatting without changing any files  |
+| Command                | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Runs a local preview with hot reload         |
+| `npm run check`        | Runs Shopify Theme Check                     |
+| `npm run format`       | Formats the code with Prettier               |
+| `npm run format:check` | Checks formatting without changing any files |
 
 ## Structure
 
