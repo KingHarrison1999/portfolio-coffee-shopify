@@ -1,7 +1,6 @@
 # Dripster Coffee Co.: a custom Shopify theme
 
 **Live store:** [LIVE LINK]
-**Code:** [GitHub repository](https://github.com/KingHarrison1999/portfolio-coffee-shopify)
 
 ![Homepage on desktop and phone](SCREENSHOT: homepage)
 
