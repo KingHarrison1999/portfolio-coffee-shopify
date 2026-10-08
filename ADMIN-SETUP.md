@@ -11,14 +11,10 @@ Everything to do in the Shopify admin and theme editor so the theme looks finish
    - Name `Roast level`, key `custom.roast_level`
    - Name `Origin`, key `custom.origin`
    - Name `Tasting notes`, key `custom.tasting_notes`
-3. **Import products:** Products > Import > upload `content/coffee/products.csv` (8 coffees, type `Coffee`, vendor `Dripster Coffee Co.`).
-4. **Check the import:** open one product and confirm Roast level, Origin and Tasting notes are filled in under Metafields.
-5. **Add product images:** add at least one square image to each product: `hilltop-house-blend`, `night-shift-espresso`, `ethiopia-gedeo-washed`, `colombia-huila-las-flores`, `kenya-kirinyaga-aa`, `guatemala-huehuetenango`, `sumatra-gayo`, `peru-swiss-water-decaf` (placeholders are fine until brand photography exists).
-6. **Create the tasting set:** Products > Add product:
-   - Title `Tasting Set` (handle `tasting-set`), vendor `Dripster Coffee Co.`, type `Tasting set`, tag `Tasting set`.
-   - Description: "Three 100g bags, chosen to show you just how different coffee can be. A good place to start, and a good present."
-   - Option `Size`, value `3 x 100g`, a price of your choice, and a square image.
-   - Optional: fill Tasting notes (`custom.tasting_notes`) so the card shows a line under the title.
+3. **Import products:** Products > Import > upload `content/coffee/products.csv` (9 products, vendor `Dripster Coffee Co.`: 8 coffees with type `Coffee`, and the Tasting Set with type `Tasting set`).
+4. **Check the import:** open one coffee and confirm Roast level, Origin and Tasting notes are filled in under Metafields.
+5. **Add product images:** add at least one square image to each product: `tasting-set`, `hilltop-house-blend`, `night-shift-espresso`, `ethiopia-gedeo-washed`, `colombia-huila-las-flores`, `kenya-kirinyaga-aa`, `guatemala-huehuetenango`, `sumatra-gayo`, `peru-swiss-water-decaf` (placeholders are fine until brand photography exists).
+6. **Check the tasting set:** the import creates it with the full description, option `Size` / `3 x 100g` and a placeholder price of £15.00. Change the price if needed. Its metafields are left blank because it changes every week, so the product page hides the Origin, Roast and Tasting notes blocks. Optional: fill Tasting notes (`custom.tasting_notes`) so the card shows a line under the title.
 
 ### Collections
 

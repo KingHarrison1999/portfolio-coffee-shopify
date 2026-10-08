@@ -35,7 +35,7 @@ Every carousel uses the same button label.
 | Single origins  | `single-origins`  | Shown         |
 | Tasting sets    | `tasting-sets`    | Shown         |
 
-**Everyday coffee** holds the blends and the decaf (Hilltop House Blend, Night Shift Espresso, Peru Swiss Water Decaf). **Single origins** holds the rest of `products.csv`. **Coffee** is an automated collection of every product with the type "Coffee".
+**Everyday coffee** holds the blends and the decaf (Hilltop House Blend, Night Shift Espresso, Peru Swiss Water Decaf). **Single origins** holds the other five coffees, and **Tasting sets** holds the Tasting Set. **Coffee** is an automated collection of every product with the type "Coffee".
 
 ---
 
