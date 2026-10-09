@@ -7,6 +7,14 @@ Photos are centre-cropped to their shape and saved as compressed JPGs.
 Logos, icons, badges and illustrations keep their transparency, so they are
 scaled to fit (never cropped) and saved as PNGs.
 
+Lifestyle photos (not product photos) also get one shared colour grade, so
+pictures from different photographers look like a set: brightness and
+contrast are pulled towards the same level, saturation is trimmed slightly,
+the whole image is warmed towards the brand cream and deep shadows are
+cooled towards the brand navy. The settings live in GRADE below.
+
+The raw files are only ever read, never changed.
+
 Name each raw file after the image it is for (any of .jpg, .jpeg, .png,
 .webp, .tif or .tiff). Run with --list to print every expected file name.
 
@@ -17,15 +25,33 @@ Usage, from the project root:
 """
 
 import argparse
+import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageEnhance, ImageOps, ImageStat
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 RAW_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 JPG_QUALITY = 82
+
+# Shared colour grade for lifestyle photos. Every value is deliberately subtle.
+GRADE = {
+    # Brightness and contrast: each photo moves this far (0 to 1) towards the targets.
+    "match_strength": 0.6,
+    "target_brightness": 122,  # mean luminance, 0 to 255
+    "target_contrast": 56,  # standard deviation of luminance
+    "max_contrast_change": 0.25,  # never stretch or flatten contrast by more than 25%
+    # Brightness moves the mid-tones with a gamma curve, so pure white and pure black stay put.
+    "max_gamma_change": 0.3,  # gamma stays between 0.7 and 1.3
+    # 1.0 leaves colour as it is; lower values mute it.
+    "saturation": 0.88,
+    # Split tone: the most each channel moves at pure white or pure black.
+    # The warmth builds steadily from black to white, so mid-tones are warmed too.
+    "warmth": {"red": 12, "green": 4, "blue": -12},  # towards cream
+    "shadow_tint": {"red": -2, "green": 0, "blue": 5},  # towards navy, deep shadows only
+}
 
 
 @dataclass(frozen=True)
@@ -38,6 +64,8 @@ class Spec:
     # "fit_square": as "fit", then centre on a transparent square canvas.
     mode: str = "crop"
     required: bool = True
+    # Lifestyle photos get the shared colour grade. Product photos, logos and icons do not.
+    grade: bool = False
 
     @property
     def shape(self) -> str:
@@ -69,38 +97,48 @@ SPECS: dict[str, Spec] = {
     "logo": Spec("Header logo", 1200, 400, mode="fit", required=False),
     "favicon": Spec("Favicon", 512, 512, mode="fit_square", required=False),
     "footer-logo": Spec("Footer logo (light version)", 1200, 400, mode="fit", required=False),
-    "hero": Spec("Home page hero", 2400, 1200),
-    "hero-mobile": Spec("Home page hero, mobile", 1200, 1200, required=False),
-    "feature-banner": Spec("Feature banner slide", 2400, 1200),
-    "feature-banner-mobile": Spec("Feature banner slide, mobile", 1200, 1200, required=False),
-    "never-run-out": Spec("Steps with image photo", 1800, 1200),
+    "hero": Spec("Home page hero", 2400, 1200, grade=True),
+    "hero-mobile": Spec("Home page hero, mobile", 1200, 1200, required=False, grade=True),
+    "feature-banner": Spec("Feature banner slide", 2400, 1200, grade=True),
+    "feature-banner-mobile": Spec(
+        "Feature banner slide, mobile", 1200, 1200, required=False, grade=True
+    ),
+    "never-run-out": Spec("Steps with image photo", 1800, 1200, grade=True),
     "never-run-out-illustration": Spec(
         "Steps with image illustration", 800, 800, mode="fit_square", required=False
     ),
-    "carousel-background": Spec("Product carousel background", 2400, 1200, required=False),
+    "carousel-background": Spec(
+        "Product carousel background", 2400, 1200, required=False, grade=True
+    ),
     **{
-        f"tile-{tile}": Spec(f"Explore tile: {tile} (home and product page)", 1000, 1430)
+        f"tile-{tile}": Spec(
+            f"Explore tile: {tile} (home and product page)", 1000, 1430, grade=True
+        )
         for tile in TILES
     },
     "about-illustration": Spec(
         "Product page About illustration", 800, 1100, mode="fit", required=False
     ),
-    "how-to-brew-background": Spec("Product page How to brew background", 2400, 1200),
+    "how-to-brew-background": Spec("Product page How to brew background", 2400, 1200, grade=True),
     **{
         f"icon-{method}": Spec(
             f"Brew method icon: {method}", 256, 256, mode="fit_square", required=False
         )
         for method in BREW_METHODS
     },
-    "contact": Spec("Contact page photo (4:5)", 1200, 1500),
+    "contact": Spec("Contact page photo (4:5)", 1200, 1500, grade=True),
     # About page. Prefixed so they don't clash with the product page's about-illustration.
-    "about-page-hero": Spec("About page hero", 2400, 1200),
-    "about-page-hero-mobile": Spec("About page hero, mobile", 1200, 1200, required=False),
-    "about-page-intro": Spec("About page intro photo", 1600, 800),
-    "about-page-how-we-work": Spec("About page How we work photo", 1500, 1500),
-    "about-page-history": Spec("About page History photo", 1500, 1500),
+    "about-page-hero": Spec("About page hero", 2400, 1200, grade=True),
+    "about-page-hero-mobile": Spec(
+        "About page hero, mobile", 1200, 1200, required=False, grade=True
+    ),
+    "about-page-intro": Spec("About page intro photo", 1600, 800, grade=True),
+    "about-page-how-we-work": Spec("About page How we work photo", 1500, 1500, grade=True),
+    "about-page-history": Spec("About page History photo", 1500, 1500, grade=True),
     **{
-        f"about-page-photo-{number}": Spec(f"About page slideshow photo {number}", 2400, 1000)
+        f"about-page-photo-{number}": Spec(
+            f"About page slideshow photo {number}", 2400, 1000, grade=True
+        )
         for number in (1, 2, 3)
     },
 }
@@ -157,6 +195,56 @@ def to_rgb(image: Image.Image) -> Image.Image:
     return image.convert("RGB")
 
 
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(high, value))
+
+
+def match_brightness_contrast(image: Image.Image) -> Image.Image:
+    """Move the photo's brightness and contrast part of the way towards the shared targets.
+
+    Contrast is stretched or flattened around the photo's own mean, then a gamma curve moves the
+    mid-tones towards the target brightness while keeping pure white and pure black where they are.
+    The same curve is applied to all three channels, so colours keep their hue.
+    """
+    stats = ImageStat.Stat(image.convert("L"))
+    mean, spread = clamp(stats.mean[0], 1.0, 254.0), max(stats.stddev[0], 1.0)
+    strength = GRADE["match_strength"]
+
+    gain = 1 + strength * (GRADE["target_contrast"] / spread - 1)
+    gain = clamp(gain, 1 - GRADE["max_contrast_change"], 1 + GRADE["max_contrast_change"])
+
+    target = mean + strength * (GRADE["target_brightness"] - mean)
+    gamma = math.log(target / 255) / math.log(mean / 255)
+    gamma = clamp(gamma, 1 - GRADE["max_gamma_change"], 1 + GRADE["max_gamma_change"])
+
+    table = []
+    for value in range(256):
+        contrasted = clamp((value - mean) * gain + mean, 0, 255)
+        table.append(round(255 * (contrasted / 255) ** gamma))
+    return image.point(table * 3)
+
+
+def split_tone(image: Image.Image) -> Image.Image:
+    """Warm the image towards cream and cool the deep shadows towards navy.
+
+    The warmth grows steadily from black to white. The navy tint only reaches the darkest tones.
+    """
+    tables = []
+    for channel in ("red", "green", "blue"):
+        warm, tint = GRADE["warmth"][channel], GRADE["shadow_tint"][channel]
+        for value in range(256):
+            level = value / 255
+            tables.append(round(clamp(value + warm * level + tint * (1 - level) ** 3, 0, 255)))
+    return image.point(tables)
+
+
+def colour_grade(image: Image.Image) -> Image.Image:
+    """The shared look for lifestyle photos. Expects an RGB image."""
+    image = match_brightness_contrast(image)
+    image = ImageEnhance.Color(image).enhance(GRADE["saturation"])
+    return split_tone(image)
+
+
 def prepare(source: Path, stem: str, spec: Spec, out_dir: Path) -> tuple[Path, list[str]]:
     warnings = []
     with Image.open(source) as opened:
@@ -166,6 +254,8 @@ def prepare(source: Path, stem: str, spec: Spec, out_dir: Path) -> tuple[Path, l
 
     if spec.mode == "crop":
         image = crop_to_fill(to_rgb(image), spec.width, spec.height)
+        if spec.grade:
+            image = colour_grade(image)
         if image.width < spec.width:
             warnings.append(
                 f"smaller than the recommended {spec.width} x {spec.height}px, "
@@ -193,7 +283,11 @@ def print_list() -> None:
     for stem, spec in SPECS.items():
         output = "png" if spec.mode != "crop" else "jpg"
         need = "required" if spec.required else "optional"
-        print(f"  {stem:<36} {spec.shape:<9} -> {spec.width} x {spec.height} {output}  ({need})")
+        graded = ", colour graded" if spec.grade else ""
+        print(
+            f"  {stem:<36} {spec.shape:<9} -> {spec.width} x {spec.height} {output}"
+            f"  ({need}{graded})"
+        )
     print(f"  {BADGE_PREFIX + '<name>':<36} square    -> 400 x 400 png  (optional, any number)")
 
 
@@ -210,6 +304,9 @@ def main() -> int:
 
     if not args.src.is_dir():
         print(f"No folder at {args.src}. Create it and add your images, or pass --src.")
+        return 1
+    if args.out.resolve() == args.src.resolve():
+        print("Use a different output folder from the source, so the originals are never changed.")
         return 1
     args.out.mkdir(parents=True, exist_ok=True)
 
