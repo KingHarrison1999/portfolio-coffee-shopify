@@ -3,7 +3,7 @@
     "hero": {
       "type": "cb-hero",
       "settings": {
-        "image": "",
+        "image": "shopify://shop_images/hero.jpg",
         "image_mobile": "",
         "video": "",
         "overlay_opacity": 30,
@@ -72,7 +72,7 @@
         "slide_brew_guides": {
           "type": "slide",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/feature-banner.jpg",
             "image_mobile": "",
             "heading": "Getting the most from your beans",
             "text": "Whether you use a cafetière, an AeroPress or an espresso machine, our brew guides walk you through the basics in a few minutes.",
@@ -137,7 +137,7 @@
         "tile_shop": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-shop-coffee.jpg",
             "label": "Shop coffee",
             "link": "shopify://collections/all"
           }

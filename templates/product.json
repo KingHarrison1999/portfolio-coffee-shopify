@@ -219,7 +219,7 @@
         "tile_shop": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-shop-coffee.jpg",
             "label": "Shop coffee",
             "link": "shopify://collections/all"
           }
