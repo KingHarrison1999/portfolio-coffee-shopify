@@ -123,7 +123,7 @@
         "heading": "Never run out",
         "illustration": "",
         "intro": "",
-        "image": "",
+        "image": "shopify://shop_images/never-run-out.jpg",
         "image_position": "right",
         "image_height_mobile": 380,
         "button_label": "Start a subscription",
@@ -145,7 +145,7 @@
         "tile_story": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-our-story.jpg",
             "label": "Our story",
             "link": "/pages/about"
           }
@@ -161,7 +161,7 @@
         "tile_guides": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-read-the-guides.jpg",
             "label": "Read the guides",
             "link": ""
           }

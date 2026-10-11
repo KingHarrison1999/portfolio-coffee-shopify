@@ -378,7 +378,7 @@
         "tile_story": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-our-story.jpg",
             "label": "Our story",
             "link": "/pages/about"
           }
@@ -394,7 +394,7 @@
         "tile_guides": {
           "type": "tile",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/tile-read-the-guides.jpg",
             "label": "Read the guides",
             "link": ""
           }
