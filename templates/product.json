@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -11,10 +20,12 @@
           }
         },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "coffee_details": {
           "type": "cb_coffee_details",
@@ -31,7 +42,8 @@
           }
         },
         "quantity_selector": {
-          "type": "quantity_selector"
+          "type": "quantity_selector",
+          "settings": {}
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -70,13 +82,13 @@
       "settings": {
         "enable_sticky_info": false,
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "thumbnail_slider",
         "media_size": "large",
         "constrain_to_viewport": false,
         "media_fit": "contain",
-        "image_zoom": "lightbox",
+        "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
         "hide_variants": false,
         "enable_video_looping": false,
         "show_back_link": true,
@@ -90,6 +102,10 @@
     "disclosures": {
       "type": "disclosures",
       "settings": {
+        "heading": "Disclosures",
+        "heading_size": "h2",
+        "open_by_default": false,
+        "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -101,7 +117,6 @@
         "append_product_title": true,
         "heading_size": "h2",
         "body": "",
-        "illustration": "",
         "color_scheme": "scheme-1",
         "decorative_shape": "circle-left",
         "padding_top": 80,
@@ -122,48 +137,42 @@
           "type": "brew_method",
           "settings": {
             "icon": "pour_over",
-            "label": "Pour-over",
-            "image": ""
+            "label": "Pour-over"
           }
         },
         "method_espresso": {
           "type": "brew_method",
           "settings": {
             "icon": "espresso",
-            "label": "Espresso",
-            "image": ""
+            "label": "Espresso"
           }
         },
         "method_aeropress": {
           "type": "brew_method",
           "settings": {
             "icon": "aeropress",
-            "label": "AeroPress",
-            "image": ""
+            "label": "AeroPress"
           }
         },
         "method_moka_pot": {
           "type": "brew_method",
           "settings": {
             "icon": "moka_pot",
-            "label": "Moka pot",
-            "image": ""
+            "label": "Moka pot"
           }
         },
         "method_cafetiere": {
           "type": "brew_method",
           "settings": {
             "icon": "cafetiere",
-            "label": "Cafetière",
-            "image": ""
+            "label": "Cafetière"
           }
         },
         "method_chemex": {
           "type": "brew_method",
           "settings": {
             "icon": "chemex",
-            "label": "Chemex",
-            "image": ""
+            "label": "Chemex"
           }
         },
         "tasting_notes": {
@@ -185,7 +194,6 @@
         "tasting_notes"
       ],
       "settings": {
-        "background_image": "",
         "card_position": "right",
         "show_method_labels": false,
         "color_scheme": "scheme-3",
@@ -201,6 +209,7 @@
         "heading_size": "h2",
         "products_to_show": 3,
         "columns_desktop": 3,
+        "columns_mobile": "1",
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
@@ -208,7 +217,6 @@
         "show_tasting_notes": true,
         "show_vendor": false,
         "show_rating": false,
-        "columns_mobile": "1",
         "padding_top": 48,
         "padding_bottom": 48
       }
@@ -235,7 +243,6 @@
         "tile_subscribe": {
           "type": "tile",
           "settings": {
-            "image": "",
             "label": "Start a subscription",
             "link": ""
           }
@@ -251,9 +258,8 @@
         "tile_contact": {
           "type": "tile",
           "settings": {
-            "image": "",
             "label": "Get in touch",
-            "link": ""
+            "link": "shopify://pages/contact"
           }
         }
       },

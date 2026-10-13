@@ -18,6 +18,11 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  /* Dripster: hide the whole section, colour band included, until recommendations load, and keep it hidden if there are none. */
+  #shopify-section-{{ section.id }}:not(:has(.grid__item)) {
+    display: none;
+  }
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">

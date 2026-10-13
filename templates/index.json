@@ -1,17 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "cb-hero",
       "settings": {
         "image": "shopify://shop_images/hero.jpg",
-        "image_mobile": "",
-        "video": "",
         "overlay_opacity": 30,
         "height_desktop": 560,
         "height_mobile": 360,
         "color_scheme": "scheme-5",
         "heading": "",
         "heading_size": "h1",
+        "heading_is_page_title": false,
+        "content_position": "center",
         "text": "We buy green coffee from farms we know, roast it in small batches every week and post it to you within days of roasting.",
         "button_label_1": "Shop coffee",
         "button_link_1": "shopify://collections/all",
@@ -19,6 +28,7 @@
         "button_link_2": "/pages/about",
         "tagline": "Small-batch coffee, roasted in the UK",
         "tagline_accent": true,
+        "mobile_tagline_position": "overlay",
         "strap_color_scheme": "scheme-3"
       }
     },
@@ -29,7 +39,7 @@
         "intro": "A short list, changed with the seasons. Everything here was roasted in the last seven days.",
         "button_label": "See all coffee",
         "button_link": "",
-        "collection": "",
+        "collection": "coffee",
         "products_to_show": 8,
         "columns_desktop": 3,
         "columns_mobile": "1",
@@ -39,7 +49,6 @@
         "quick_add": "none",
         "color_scheme": "scheme-1",
         "decorative_shape": "circle-right",
-        "background_image": "",
         "padding_top": 64,
         "padding_bottom": 64
       }
@@ -49,9 +58,9 @@
       "settings": {
         "heading": "Single origins",
         "intro": "Coffees from a single farm or co-operative, bought in small lots and roasted to show off where they were grown. They change through the year, so try them while they're here.",
-        "button_label": "See all coffee",
+        "button_label": "See all single origins",
         "button_link": "",
-        "collection": "",
+        "collection": "single-origins",
         "products_to_show": 8,
         "columns_desktop": 3,
         "columns_mobile": "1",
@@ -61,7 +70,6 @@
         "quick_add": "none",
         "color_scheme": "scheme-4",
         "decorative_shape": "none",
-        "background_image": "",
         "padding_top": 64,
         "padding_bottom": 80
       }
@@ -73,7 +81,6 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/feature-banner.jpg",
-            "image_mobile": "",
             "heading": "Getting the most from your beans",
             "text": "Whether you use a cafetière, an AeroPress or an espresso machine, our brew guides walk you through the basics in a few minutes.",
             "button_label": "Read the guides",
@@ -121,7 +128,6 @@
       "block_order": ["step_pick", "step_decide", "step_pause"],
       "settings": {
         "heading": "Never run out",
-        "illustration": "",
         "intro": "",
         "image": "shopify://shop_images/never-run-out.jpg",
         "image_position": "right",
@@ -153,7 +159,6 @@
         "tile_subscribe": {
           "type": "tile",
           "settings": {
-            "image": "",
             "label": "Start a subscription",
             "link": ""
           }
@@ -169,9 +174,8 @@
         "tile_contact": {
           "type": "tile",
           "settings": {
-            "image": "",
             "label": "Get in touch",
-            "link": ""
+            "link": "shopify://pages/contact"
           }
         }
       },

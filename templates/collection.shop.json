@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "category_buttons": {
@@ -36,7 +45,7 @@
         "intro": "",
         "button_label": "See all",
         "button_link": "/collections/everyday-coffee",
-        "collection": "",
+        "collection": "everyday-coffee",
         "products_to_show": 12,
         "columns_desktop": 4,
         "columns_mobile": "1",
@@ -46,7 +55,6 @@
         "quick_add": "none",
         "color_scheme": "scheme-1",
         "decorative_shape": "none",
-        "background_image": "",
         "padding_top": 44,
         "padding_bottom": 36
       }
@@ -58,7 +66,7 @@
         "intro": "",
         "button_label": "See all",
         "button_link": "/collections/single-origins",
-        "collection": "",
+        "collection": "single-origins",
         "products_to_show": 12,
         "columns_desktop": 4,
         "columns_mobile": "1",
@@ -68,7 +76,6 @@
         "quick_add": "none",
         "color_scheme": "scheme-1",
         "decorative_shape": "none",
-        "background_image": "",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -80,7 +87,7 @@
         "intro": "",
         "button_label": "See all",
         "button_link": "/collections/tasting-sets",
-        "collection": "",
+        "collection": "tasting-sets",
         "products_to_show": 12,
         "columns_desktop": 4,
         "columns_mobile": "1",
@@ -90,7 +97,6 @@
         "quick_add": "none",
         "color_scheme": "scheme-1",
         "decorative_shape": "none",
-        "background_image": "",
         "padding_top": 36,
         "padding_bottom": 72
       }

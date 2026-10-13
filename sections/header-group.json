@@ -1,25 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
-      "settings": {
-        "color_scheme": "scheme-4",
-        "show_line_separator": false,
-        "show_social": false,
-        "auto_rotate": true,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": false
-      },
       "blocks": {
         "announcement-delivery": {
           "type": "announcement",
           "settings": {
             "text": "Free UK delivery on orders over £30",
-            "text_alignment": "center",
-            "color_scheme": "scheme-4",
             "link": ""
           }
         },
@@ -27,32 +25,39 @@
           "type": "announcement",
           "settings": {
             "text": "Roasted every Tuesday and Thursday",
-            "text_alignment": "center",
-            "color_scheme": "scheme-4",
             "link": ""
           }
         }
       },
-      "block_order": ["announcement-delivery", "announcement-roasting"]
+      "block_order": ["announcement-delivery", "announcement-roasting"],
+      "settings": {
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-4",
+        "show_line_separator": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
     },
     "header": {
       "type": "cb-header",
       "settings": {
-        "color_scheme": "scheme-1",
-        "menu_color_scheme": "scheme-1",
         "logo_position": "middle-left",
+        "mobile_logo_position": "center",
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
+        "show_menu_dividers": true,
+        "show_icons_divider": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
         "enable_country_selector": false,
         "enable_language_selector": false,
-        "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 28,
-        "padding_bottom": 28,
-        "show_menu_dividers": true,
-        "show_icons_divider": true
+        "padding_bottom": 28
       }
     }
   },
