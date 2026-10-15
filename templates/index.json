@@ -12,7 +12,7 @@
     "hero": {
       "type": "cb-hero",
       "settings": {
-        "image": "shopify://shop_images/hero.jpg",
+        "image": "shopify://shop_images/hero-v2.jpg",
         "overlay_opacity": 30,
         "height_desktop": 560,
         "height_mobile": 360,
@@ -129,7 +129,7 @@
       "settings": {
         "heading": "Never run out",
         "intro": "",
-        "image": "shopify://shop_images/never-run-out.jpg",
+        "image": "shopify://shop_images/never-run-out-v2.jpg",
         "image_position": "right",
         "image_height_mobile": 380,
         "button_label": "Start a subscription",
@@ -151,7 +151,7 @@
         "tile_story": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/tile-our-story.jpg",
+            "image": "shopify://shop_images/tile-our-story-v2.jpg",
             "label": "Our story",
             "link": "/pages/about"
           }
@@ -160,7 +160,8 @@
           "type": "tile",
           "settings": {
             "label": "Start a subscription",
-            "link": ""
+            "link": "",
+            "image": "shopify://shop_images/tile-start-a-subscription.jpg"
           }
         },
         "tile_guides": {
@@ -175,7 +176,8 @@
           "type": "tile",
           "settings": {
             "label": "Get in touch",
-            "link": "shopify://pages/contact"
+            "link": "shopify://pages/contact",
+            "image": "shopify://shop_images/tile-get-in-touch.jpg"
           }
         }
       },
