@@ -128,26 +128,36 @@
   scroll-snap-align: start;
 }
 
-/* Arrows: Dawn's slider buttons, moved over the middle of the product images */
+/*
+  Arrows: Dawn's slider buttons, kept clear of the product images so they never cover the bag.
+  Mobile: hidden, the cards are swiped. Tablet and up: previous in the left page gutter, next in
+  the right, both level with the middle of the images. Dawn's slider-component (global.js)
+  disables previous on the first card and next on the last, and disabled arrows are hidden.
+*/
 
 .cb-carousel__buttons {
-  position: absolute;
-  top: 0.5rem;
-  left: var(--cb-gutter);
-  right: var(--cb-gutter);
-  aspect-ratio: calc(var(--cb-cols) * var(--cb-media-ratio)) / 1;
-  justify-content: space-between;
-  pointer-events: none;
+  display: none;
 }
 
 .cb-carousel__arrow.slider-button {
-  pointer-events: auto;
-  width: 3.6rem;
-  height: 3.6rem;
-  margin: 0 -1.2rem;
+  position: absolute;
+  top: 50%;
+  width: 4rem;
+  height: 4rem;
+  transform: translateY(-50%);
   border-radius: 50%;
   background-color: var(--cb-color-yellow);
   color: var(--cb-color-navy);
+  pointer-events: auto;
+}
+
+/* 4rem circle inside the 5rem gutter, 0.6rem clear of the card edge */
+.cb-carousel__arrow.slider-button--prev {
+  left: -4.6rem;
+}
+
+.cb-carousel__arrow.slider-button--next {
+  right: -4.6rem;
 }
 
 .cb-carousel__arrow .icon {
@@ -156,26 +166,30 @@
 }
 
 .cb-carousel__arrow.slider-button[disabled] {
-  opacity: 0.45;
-  cursor: default;
-}
-
-.cb-carousel__arrow.slider-button[disabled] .icon {
-  color: inherit;
+  visibility: hidden;
 }
 
 @media screen and (min-width: 750px) {
-  .cb-carousel__arrow.slider-button {
-    width: 4rem;
-    height: 4rem;
-    margin: 0 -2rem;
+  /*
+    A strip starting at the first card and exactly as tall as one card image. Its width is the
+    track minus the gaps between cards, so aspect-ratio gives the image height. The width is set
+    explicitly: an absolutely positioned box sized by aspect-ratio with an auto width shrinks to
+    its content in some browsers, which stacked both arrows in one place.
+  */
+  .cb-carousel__buttons {
+    --cb-gaps: calc((var(--cb-cols) - 1) * var(--cb-gap));
+    display: block;
+    position: absolute;
+    top: 0;
+    left: var(--cb-gutter);
+    width: calc(100% - 2 * var(--cb-gutter) - var(--cb-gaps));
+    aspect-ratio: calc(var(--cb-cols) * var(--cb-media-ratio)) / 1;
+    pointer-events: none;
   }
-}
 
-/* Hide arrows when every card already fits */
-@media screen and (max-width: 749px) {
-  .cb-carousel--fits-mobile .cb-carousel__buttons {
-    display: none;
+  /* The strip stops short of the track's right edge by the gaps, so add them back */
+  .cb-carousel__arrow.slider-button--next {
+    right: calc(-4.6rem - var(--cb-gaps));
   }
 }
 
