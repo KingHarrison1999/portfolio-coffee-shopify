@@ -177,9 +177,11 @@
                 assign icon_file = 'icon-' | append: platform | append: '.svg'
               -%}
               <li>
-                <a href="{{ social_url }}" class="cb-footer__social-link">
+                <a href="{{ social_url }}" class="cb-footer__social-link" target="_blank" rel="noopener">
                   <span class="svg-wrapper" aria-hidden="true">{{- icon_file | inline_asset_content -}}</span>
-                  <span class="visually-hidden">{{ social_label }}</span>
+                  <span class="visually-hidden">
+                    {{- social_label }}. {{ 'accessibility.link_messages.new_window' | t -}}
+                  </span>
                 </a>
               </li>
             {%- endif -%}
