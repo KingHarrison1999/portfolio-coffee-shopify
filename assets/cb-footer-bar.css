@@ -1,0 +1,47 @@
+/* Bottom copyright bar (.hk-footer), copied from the shared footer bar
+   (Web-Portfolio/shared-footer/footer-bar.css), which comes from P1 (marketplace).
+
+   Changes from the shared file, so the bar renders as it does in P1:
+     - The global * { box-sizing } and body { font-family } rules are left out, as the
+       shared README says to do when the host site sets its own body font. The font
+       moves onto .hk-footer instead, so the rest of the theme keeps its own font.
+     - rem sizes are written in px. P1's root font size is 16px, but Dawn's is about
+       10px, so 0.5rem and 1rem would come out smaller here.
+     - The bar sets its own font size and line height (P1's body values: 16px, normal),
+       because Dawn's body sets different ones. */
+
+/* Font: same Google Fonts URL as the shared file. */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+.hk-footer {
+  background-color: #000;
+  color: #fff;
+  border-top: 1px solid #2a2a2a;
+  margin: 0;
+  font-family:
+    'Source Sans 3',
+    'Inter',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.hk-footer .copyright {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  box-sizing: border-box;
+}
+
+.hk-footer .copyright p {
+  color: #ffffff;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0;
+}

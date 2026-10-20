@@ -3575,7 +3575,7 @@
         },
         "copyright_text": {
           "label": "Copyright text",
-          "info": "Leave blank to show the year and store name."
+          "info": "Leave blank for the standard text. The year and © always show in front of it."
         },
         "header__social": {
           "content": "Social media"

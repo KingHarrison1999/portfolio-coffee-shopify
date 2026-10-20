@@ -1,9 +1,11 @@
 {% comment %}
   Dripster footer: logo and newsletter sign-up on the left, centred link columns with a row of
-  social icons underneath on the right, and a legal bar along the bottom. Styles live in assets/cb-footer.css.
+  social icons underneath on the right, a legal bar of policy links, and a black copyright bar along the bottom.
+  Styles live in assets/cb-footer.css and assets/cb-footer-bar.css.
 {% endcomment %}
 
 {{ 'cb-footer.css' | asset_url | stylesheet_tag }}
+{{ 'cb-footer-bar.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .cb-footer-{{ section.id }} {
@@ -224,14 +226,26 @@
           {%- endif -%}
         </ul>
       {%- endif -%}
-      <p class="cb-footer__copyright">
-        {%- if section.settings.copyright_text != blank -%}
-          {{ section.settings.copyright_text | escape }}
-        {%- else -%}
-          {{ 'sections.cb_footer.copyright' | t: year: current_year, shop_name: shop.name }}
-        {%- endif -%}
-      </p>
     </div>
+  </div>
+</footer>
+
+{%- comment -%}
+  Copyright bar shared with the other portfolio sites (styles in assets/cb-footer-bar.css).
+  It sits outside the footer element above, as a footer cannot contain another footer.
+{%- endcomment -%}
+{%- liquid
+  if section.settings.copyright_text != blank
+    assign copyright_text = section.settings.copyright_text | escape
+  else
+    assign copyright_text = 'sections.cb_footer.copyright' | t
+  endif
+-%}
+<footer class="hk-footer">
+  <div class="copyright">
+    <p>
+      <span class="hk-footer-year">{{ current_year }}</span> © {{ copyright_text }}
+    </p>
   </div>
 </footer>
 

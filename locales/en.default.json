@@ -385,7 +385,7 @@
       }
     },
     "cb_footer": {
-      "copyright": "© {{ year }} {{ shop_name }}",
+      "copyright": "Copyright Dripster Coffee Co. - All Rights Reserved. Built by Harrison King.",
       "social_empty": "Add your social media links under Theme settings > Social media."
     },
     "cb_hero": {
