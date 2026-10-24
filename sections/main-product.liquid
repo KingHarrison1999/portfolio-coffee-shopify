@@ -13,8 +13,16 @@
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
-  {{ 'component-rating.css' | asset_url | stylesheet_tag }}
-  {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {%- liquid
+    # Dripster: skip render-blocking styles for features this product doesn't use
+    assign media_types = product.media | map: 'media_type' | uniq | join: ','
+  -%}
+  {%- if product.metafields.reviews.rating.value != blank -%}
+    {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  {%- if media_types contains 'video' or media_types contains 'model' -%}
+    {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
   {{ 'cb-product.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}

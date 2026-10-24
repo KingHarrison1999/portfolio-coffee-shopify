@@ -15,7 +15,8 @@
   endif
 -%}
 
-{% if social_icons %}
+{% comment %} Dripster: only load the social list styles when the icons are actually shown, so they don't block rendering for nothing {% endcomment %}
+{% if section.settings.show_social and social_icons %}
   {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
 {% endif %}
 

@@ -160,7 +160,8 @@
                 {% assign skip_card_product_styles = false %}
                 {%- for product in collection.products -%}
                   {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
+                  {%- comment -%} Dripster: keep the whole first desktop row eager, not just the first two cards {%- endcomment -%}
+                  {%- if forloop.index > section.settings.columns_desktop -%}
                     {%- assign lazy_load = true -%}
                   {%- endif -%}
                   {%- assign card_note = '' -%}
