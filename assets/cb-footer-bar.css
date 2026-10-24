@@ -8,10 +8,21 @@
      - rem sizes are written in px. P1's root font size is 16px, but Dawn's is about
        10px, so 0.5rem and 1rem would come out smaller here.
      - The bar sets its own font size and line height (P1's body values: 16px, normal),
-       because Dawn's body sets different ones. */
+       because Dawn's body sets different ones.
+     - The Google Fonts @import is gone. It made the page wait on a chain of three requests
+       to Google. The one weight the bar uses (Source Sans 3, 400, Latin subset, SIL Open Font
+       Licence) is served from the theme's assets on the Shopify CDN instead. */
 
-/* Font: same Google Fonts URL as the shared file. */
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('cb-source-sans-3-400-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 .hk-footer {
   background-color: #000;

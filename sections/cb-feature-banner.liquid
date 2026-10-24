@@ -60,8 +60,10 @@
                 >
                 {%- liquid
                   assign loading = 'lazy'
+                  assign fetch_priority = 'auto'
                   if forloop.first and section.index == 1
                     assign loading = 'eager'
+                    assign fetch_priority = 'high'
                   endif
                 -%}
                 {{
@@ -72,6 +74,7 @@
                     widths: '750, 1100, 1500, 2000, 2400, 3000',
                     sizes: '100vw',
                     loading: loading,
+                    fetchpriority: fetch_priority,
                     alt: block.settings.image.alt
                 }}
               </picture>
