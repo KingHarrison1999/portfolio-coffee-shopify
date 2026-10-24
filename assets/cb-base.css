@@ -201,3 +201,10 @@ button.shopify-payment-button__button--unbranded {
   letter-spacing: 0.4em;
   margin-right: -0.4em;
 }
+
+/* Tiles and buttons with no link yet keep the normal hand cursor (Dawn shows not-allowed on links without an href) */
+a.cb-tiles__tile:not([href]),
+a.cb-banner__button:not([href]),
+a.cb-steps__button:not([href]) {
+  cursor: pointer;
+}

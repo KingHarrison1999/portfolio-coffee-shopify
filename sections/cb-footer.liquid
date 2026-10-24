@@ -205,15 +205,21 @@
       {%- liquid
         assign legal_links = section.settings.legal_menu.links
       -%}
-      {%- if legal_links != blank or section.settings.show_policies -%}
+      {%- liquid
+        assign show_legal = false
+        if legal_links != blank or section.settings.show_policies
+          assign show_legal = true
+        endif
+      -%}
+      {%- if show_legal or section.settings.demo_notice != blank -%}
         <ul class="cb-footer__legal list-unstyled" role="list">
-          {%- if legal_links != blank -%}
+          {%- if show_legal and legal_links != blank -%}
             {%- for link in legal_links -%}
               <li>
                 <a href="{{ link.url }}" class="cb-footer__legal-link link link--text">{{ link.title | escape }}</a>
               </li>
             {%- endfor -%}
-          {%- else -%}
+          {%- elsif show_legal -%}
             {%- for policy in shop.policies -%}
               {%- if policy != blank -%}
                 <li>
@@ -224,10 +230,13 @@
               {%- endif -%}
             {%- endfor -%}
           {%- endif -%}
+          {%- comment -%} Last item in the legal list, so it gets the same spacing as the policy links {%- endcomment -%}
+          {%- if section.settings.demo_notice != blank -%}
+            <li>
+              <p class="cb-footer__copyright">{{ section.settings.demo_notice | escape }}</p>
+            </li>
+          {%- endif -%}
         </ul>
-      {%- endif -%}
-      {%- if section.settings.demo_notice != blank -%}
-        <p class="cb-footer__copyright">{{ section.settings.demo_notice | escape }}</p>
       {%- endif -%}
     </div>
   </div>
