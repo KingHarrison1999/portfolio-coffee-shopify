@@ -226,6 +226,9 @@
           {%- endif -%}
         </ul>
       {%- endif -%}
+      {%- if section.settings.demo_notice != blank -%}
+        <p class="cb-footer__copyright">{{ section.settings.demo_notice | escape }}</p>
+      {%- endif -%}
     </div>
   </div>
 </footer>
@@ -342,6 +345,13 @@
       "id": "copyright_text",
       "label": "t:sections.cb_footer.settings.copyright_text.label",
       "info": "t:sections.cb_footer.settings.copyright_text.info"
+    },
+    {
+      "type": "text",
+      "id": "demo_notice",
+      "default": "Portfolio demo: not a real shop, no real orders",
+      "label": "t:sections.cb_footer.settings.demo_notice.label",
+      "info": "t:sections.cb_footer.settings.demo_notice.info"
     },
     {
       "type": "header",

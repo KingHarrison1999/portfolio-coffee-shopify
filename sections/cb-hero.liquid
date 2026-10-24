@@ -56,7 +56,8 @@
     {%- elsif section.settings.image != blank -%}
       {%- liquid
         assign image_mobile = section.settings.image_mobile | default: section.settings.image
-        assign image_alt = section.settings.image.alt | escape
+        # An empty alt still renders alt="", so images without alt text are skipped by screen readers
+        assign image_alt = section.settings.image.alt | escape | default: ''
 
         # Only the first section on the page is likely to be the largest thing on screen at load
         assign image_loading = 'lazy'

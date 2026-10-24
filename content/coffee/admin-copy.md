@@ -79,6 +79,50 @@ Email hello@dripstercoffee.example or call 01632 960 418, Monday to Friday, 9am 
 
 ---
 
+## Terms of service
+
+**Where:** Settings > Policies > Terms of service
+
+### Terms of service
+
+**About these terms**
+
+This website is a portfolio demo of a Shopify theme. Dripster Coffee Co. is not a real business, nothing on this site is for sale, and no orders will be processed, charged or delivered. These terms show how a real roaster's terms would be laid out.
+
+**Who we are**
+
+This site is run by Dripster Coffee Co. You can contact us at hello@dripstercoffee.example or on 01632 960 418.
+
+**Using this site**
+
+You may browse this site for personal use. Please don't copy its content for commercial use, try to break or overload it, or use it for anything unlawful.
+
+**Products and prices**
+
+Product descriptions, photos and prices are examples. Prices are shown in pounds sterling and include VAT.
+
+**Orders**
+
+Placing an order sends an offer to buy. A contract would only be formed once we confirm by email that your order has been dispatched. As this is a demo, no order will be confirmed.
+
+**Delivery, returns and refunds**
+
+See our shipping policy and refund policy. Nothing in these terms affects your statutory rights as a consumer.
+
+**Your information**
+
+See our privacy policy for how personal information is handled.
+
+**Changes to these terms**
+
+We may update these terms from time to time. The version on this page is the one that applies.
+
+**Law**
+
+These terms are governed by the law of England and Wales.
+
+---
+
 ## Tasting Set product description
 
 **Where:** Products > Tasting Set > Description
@@ -120,6 +164,14 @@ Shopify shows titles up to about 70 characters and descriptions up to about 160.
 **Title:** Contact us | Dripster Coffee Co.
 
 **Meta description:** Questions about an order, a coffee or brewing at home? Email or call the Dripster team in Bristol, Monday to Friday. We reply within one working day.
+
+### About
+
+**Where:** Online Store > Pages > About > Search engine listing > Edit
+
+**Title:** Our story | Dripster Coffee Co.
+
+**Meta description:** How a small Bristol roastery sources, roasts and posts specialty coffee every week. Meet the people behind Dripster Coffee Co. and see how we work.
 
 ### Products
 

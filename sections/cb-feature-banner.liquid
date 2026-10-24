@@ -61,6 +61,8 @@
                 {%- liquid
                   assign loading = 'lazy'
                   assign fetch_priority = 'auto'
+                  # An empty alt still renders alt="", so images without alt text are skipped by screen readers
+                  assign image_alt = block.settings.image.alt | default: ''
                   if forloop.first and section.index == 1
                     assign loading = 'eager'
                     assign fetch_priority = 'high'
@@ -75,7 +77,7 @@
                     sizes: '100vw',
                     loading: loading,
                     fetchpriority: fetch_priority,
-                    alt: block.settings.image.alt
+                    alt: image_alt
                 }}
               </picture>
             {%- else -%}

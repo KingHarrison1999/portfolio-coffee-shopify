@@ -3577,6 +3577,10 @@
           "label": "Copyright text",
           "info": "Leave blank for the standard text. The year and © always show in front of it."
         },
+        "demo_notice": {
+          "label": "Demo notice",
+          "info": "Shown in the legal bar. Leave blank to hide it."
+        },
         "header__social": {
           "content": "Social media"
         },
