@@ -200,7 +200,7 @@
         "card_color_scheme": "scheme-1",
         "padding_top": 48,
         "padding_bottom": 48,
-        "background_image": "shopify://shop_images/how-to-brew-background.jpg"
+        "background_image": "shopify://shop_images/how-to-brew-background_jpg.jpg"
       }
     },
     "related-products": {
@@ -236,7 +236,7 @@
         "tile_story": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/tile-our-story-v2.jpg",
+            "image": "shopify://shop_images/tile-our-story_jpg.jpg",
             "label": "Our story",
             "link": "/pages/about"
           }
@@ -246,7 +246,7 @@
           "settings": {
             "label": "Start a subscription",
             "link": "",
-            "image": "shopify://shop_images/tile-start-a-subscription.jpg"
+            "image": "shopify://shop_images/tile-start-a-subscription_jpg.jpg"
           }
         },
         "tile_guides": {
@@ -262,7 +262,7 @@
           "settings": {
             "label": "Get in touch",
             "link": "shopify://pages/contact",
-            "image": "shopify://shop_images/tile-get-in-touch.jpg"
+            "image": "shopify://shop_images/tile-get-in-touch_jpg.jpg"
           }
         }
       },

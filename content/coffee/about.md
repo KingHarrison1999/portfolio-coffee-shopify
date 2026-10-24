@@ -52,52 +52,15 @@ We're still small. There are six of us, and we roast, pack and post everything o
 
 ---
 
-## Our awards (Heading with text)
+## Beyond the roastery (Photo pair)
 
-**Heading:** Our awards
+**Heading:** Beyond the roastery
 
-**Text:**
+**Text:** From our cupping notes to a takeaway cup in a Bristol café, it all starts with the same small batches.
 
-Each year we send a few of our coffees to independent blind-tasting competitions. The judges don't know whose coffee they're drinking, so the only thing being judged is what's in the cup.
+**Photos (left to right):** the Dripster folder next to a coffee (`17.jpg`, trim 242 left, 425 top, 205 right, 425 bottom), then a Dripster takeaway cup on a café table (`18.jpg`, trim 183 left, 513 top, 183 right, 562 bottom). The trims remove the white bars from the Canva export. Photo shape: Landscape (4:3).
 
-We don't roast to win prizes, but it's good to know the coffees we're proud of hold up against the rest. Every award below belongs as much to the producers who grew the coffee as it does to us.
-
-> Placeholder results for the portfolio store. Replace them with real competition results, or delete the awards sections, before the store goes live.
-
----
-
-## Awards grids (one Awards grid section per year)
-
-**2026 awards** (large stars)
-
-| Stars | Name                      | Detail                   |
-| ----- | ------------------------- | ------------------------ |
-| 3     | Kenya Kirinyaga AA        | Kirinyaga, washed        |
-| 2     | Ethiopia Gedeo Washed     | Gedeo, washed            |
-| 2     | Hilltop House Blend       | Brazil and Colombia      |
-| 2     | Colombia Huila Las Flores | Huila, washed            |
-| 1     | Night Shift Espresso      | Brazil, Guatemala, India |
-| 1     | Peru Swiss Water Decaf    | Cajamarca, Swiss Water   |
-
-**2025 awards**
-
-| Stars | Name                      | Detail                   |
-| ----- | ------------------------- | ------------------------ |
-| 3     | Ethiopia Gedeo Washed     | Gedeo, washed            |
-| 2     | Guatemala Huehuetenango   | Huehuetenango, washed    |
-| 2     | Colombia Huila Las Flores | Huila, washed            |
-| 1     | Sumatra Gayo              | Aceh, wet-hulled         |
-| 1     | Hilltop House Blend       | Brazil and Colombia      |
-| 1     | Night Shift Espresso      | Brazil, Guatemala, India |
-
-**2024 awards**
-
-| Stars | Name                    | Detail                |
-| ----- | ----------------------- | --------------------- |
-| 2     | Kenya Kirinyaga AA      | Kirinyaga, washed     |
-| 2     | Guatemala Huehuetenango | Huehuetenango, washed |
-| 1     | Hilltop House Blend     | Brazil and Colombia   |
-| 1     | Sumatra Gayo            | Aceh, wet-hulled      |
+> This section replaced the placeholder awards sections. The Awards grid section is still in the theme if real competition results are added later.
 
 ---
 

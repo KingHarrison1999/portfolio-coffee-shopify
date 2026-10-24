@@ -1,0 +1,42 @@
+/*
+  Dripster photo pair (sections/cb-photo-pair.liquid).
+  The heading and copy reuse the Heading with text styles in cb-heading-with-text.css.
+*/
+
+.cb-photo-pair__intro {
+  margin-bottom: var(--cb-space-5);
+}
+
+.cb-photo-pair__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cb-space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.cb-photo-pair__item {
+  aspect-ratio: var(--cb-photo-ratio, 4 / 3);
+  overflow: hidden;
+  background-color: rgba(var(--color-foreground), 0.04);
+}
+
+.cb-photo-pair__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 750px) {
+  .cb-photo-pair__intro {
+    margin-bottom: var(--cb-space-6);
+  }
+
+  .cb-photo-pair__list {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 2.8rem;
+  }
+}

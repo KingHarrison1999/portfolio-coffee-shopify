@@ -27,7 +27,10 @@
           }
         }
       },
-      "block_order": ["category_coffee", "category_tasting_sets"],
+      "block_order": [
+        "category_coffee",
+        "category_tasting_sets"
+      ],
       "settings": {
         "heading": "Shop",
         "show_heading": false,
@@ -102,5 +105,10 @@
       }
     }
   },
-  "order": ["category_buttons", "carousel_everyday_coffee", "carousel_single_origins", "carousel_tasting_sets"]
+  "order": [
+    "category_buttons",
+    "carousel_everyday_coffee",
+    "carousel_single_origins",
+    "carousel_tasting_sets"
+  ]
 }

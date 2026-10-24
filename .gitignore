@@ -21,3 +21,6 @@ shopify.theme.toml
 images-raw/
 images-ready/
 __pycache__/
+
+# graphify knowledge graph output
+graphify-out/

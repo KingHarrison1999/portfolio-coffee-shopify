@@ -29,8 +29,8 @@
         "tagline_accent": false,
         "mobile_tagline_position": "below",
         "strap_color_scheme": "scheme-4",
-        "image": "shopify://shop_images/about-page-hero.jpg",
-        "image_mobile": "shopify://shop_images/about-page-hero-mobile.jpg"
+        "image": "shopify://shop_images/about-page-hero_jpg.jpg",
+        "image_mobile": "shopify://shop_images/about-page-hero_jpg.jpg"
       }
     },
     "intro": {
@@ -57,7 +57,7 @@
         "color_scheme": "scheme-3",
         "padding_top": 48,
         "padding_bottom": 48,
-        "image": "shopify://shop_images/about-page-intro.jpg"
+        "image": "shopify://shop_images/about-page-intro_jpg.jpg"
       }
     },
     "how_we_work": {
@@ -93,7 +93,7 @@
         "color_scheme": "scheme-3",
         "padding_top": 36,
         "padding_bottom": 36,
-        "image": "shopify://shop_images/about-page-how-we-work.jpg"
+        "image": "shopify://shop_images/about-page-how-we-work_jpg.jpg"
       }
     },
     "history": {
@@ -120,203 +120,44 @@
         "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36,
-        "image": "shopify://shop_images/about-page-history.jpg"
+        "image": "shopify://shop_images/about-page-history_jpg.jpg"
       }
     },
-    "awards_intro": {
-      "type": "cb-heading-with-text",
-      "settings": {
-        "heading": "Our awards",
-        "text": "<p>Each year we send a few of our coffees to independent blind-tasting competitions. The judges don't know whose coffee they're drinking, so the only thing being judged is what's in the cup.</p><p>We don't roast to win prizes, but it's good to know the coffees we're proud of hold up against the rest. Every award below belongs as much to the producers who grew the coffee as it does to us.</p>",
-        "color_scheme": "scheme-1",
-        "padding_top": 28,
-        "padding_bottom": 48
-      }
-    },
-    "awards_2026": {
-      "type": "cb-awards-grid",
+    "photo_pair": {
+      "type": "cb-photo-pair",
       "blocks": {
-        "award_1": {
-          "type": "award",
+        "photo_folder": {
+          "type": "photo",
           "settings": {
-            "stars": 3,
-            "name": "Kenya Kirinyaga AA",
-            "detail": "Kirinyaga, washed"
+            "image": "shopify://shop_images/17.jpg",
+            "trim_left": 242,
+            "trim_top": 425,
+            "trim_right": 205,
+            "trim_bottom": 425
           }
         },
-        "award_2": {
-          "type": "award",
+        "photo_cup": {
+          "type": "photo",
           "settings": {
-            "stars": 2,
-            "name": "Ethiopia Gedeo Washed",
-            "detail": "Gedeo, washed"
-          }
-        },
-        "award_3": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Hilltop House Blend",
-            "detail": "Brazil and Colombia"
-          }
-        },
-        "award_4": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Colombia Huila Las Flores",
-            "detail": "Huila, washed"
-          }
-        },
-        "award_5": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Night Shift Espresso",
-            "detail": "Brazil, Guatemala, India"
-          }
-        },
-        "award_6": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Peru Swiss Water Decaf",
-            "detail": "Cajamarca, Swiss Water"
+            "image": "shopify://shop_images/18.jpg",
+            "trim_left": 183,
+            "trim_top": 513,
+            "trim_right": 183,
+            "trim_bottom": 562
           }
         }
       },
       "block_order": [
-        "award_1",
-        "award_2",
-        "award_3",
-        "award_4",
-        "award_5",
-        "award_6"
+        "photo_folder",
+        "photo_cup"
       ],
       "settings": {
-        "heading": "2026 awards",
-        "star_size": "large",
-        "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 36
-      }
-    },
-    "awards_2025": {
-      "type": "cb-awards-grid",
-      "blocks": {
-        "award_1": {
-          "type": "award",
-          "settings": {
-            "stars": 3,
-            "name": "Ethiopia Gedeo Washed",
-            "detail": "Gedeo, washed"
-          }
-        },
-        "award_2": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Guatemala Huehuetenango",
-            "detail": "Huehuetenango, washed"
-          }
-        },
-        "award_3": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Colombia Huila Las Flores",
-            "detail": "Huila, washed"
-          }
-        },
-        "award_4": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Sumatra Gayo",
-            "detail": "Aceh, wet-hulled"
-          }
-        },
-        "award_5": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Hilltop House Blend",
-            "detail": "Brazil and Colombia"
-          }
-        },
-        "award_6": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Night Shift Espresso",
-            "detail": "Brazil, Guatemala, India"
-          }
-        }
-      },
-      "block_order": [
-        "award_1",
-        "award_2",
-        "award_3",
-        "award_4",
-        "award_5",
-        "award_6"
-      ],
-      "settings": {
-        "heading": "2025 awards",
-        "star_size": "small",
+        "heading": "Beyond the roastery",
+        "text": "<p>From our cupping notes to a takeaway cup in a Bristol café, it all starts with the same small batches.</p>",
+        "image_ratio": "4 / 3",
         "color_scheme": "scheme-1",
         "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "awards_2024": {
-      "type": "cb-awards-grid",
-      "blocks": {
-        "award_1": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Kenya Kirinyaga AA",
-            "detail": "Kirinyaga, washed"
-          }
-        },
-        "award_2": {
-          "type": "award",
-          "settings": {
-            "stars": 2,
-            "name": "Guatemala Huehuetenango",
-            "detail": "Huehuetenango, washed"
-          }
-        },
-        "award_3": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Hilltop House Blend",
-            "detail": "Brazil and Colombia"
-          }
-        },
-        "award_4": {
-          "type": "award",
-          "settings": {
-            "stars": 1,
-            "name": "Sumatra Gayo",
-            "detail": "Aceh, wet-hulled"
-          }
-        }
-      },
-      "block_order": [
-        "award_1",
-        "award_2",
-        "award_3",
-        "award_4"
-      ],
-      "settings": {
-        "heading": "2024 awards",
-        "star_size": "small",
-        "color_scheme": "scheme-1",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_bottom": 64
       }
     },
     "photos": {
@@ -329,7 +170,7 @@
             "text": "",
             "button_label": "",
             "button_link": "",
-            "image": "shopify://shop_images/about-page-photo-1.jpg"
+            "image": "shopify://shop_images/about-page-photo-1_jpg.jpg"
           }
         },
         "photo_2": {
@@ -339,7 +180,7 @@
             "text": "",
             "button_label": "",
             "button_link": "",
-            "image": "shopify://shop_images/about-page-photo-2.jpg"
+            "image": "shopify://shop_images/about-page-photo-2_jpg.avif"
           }
         },
         "photo_3": {
@@ -383,7 +224,7 @@
         "tile_story": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/tile-our-story-v2.jpg",
+            "image": "shopify://shop_images/tile-our-story_jpg.jpg",
             "label": "Our story",
             "link": "/pages/about"
           }
@@ -393,7 +234,7 @@
           "settings": {
             "label": "Start a subscription",
             "link": "",
-            "image": "shopify://shop_images/tile-start-a-subscription.jpg"
+            "image": "shopify://shop_images/tile-start-a-subscription_jpg.jpg"
           }
         },
         "tile_guides": {
@@ -409,7 +250,7 @@
           "settings": {
             "label": "Get in touch",
             "link": "shopify://pages/contact",
-            "image": "shopify://shop_images/tile-get-in-touch.jpg"
+            "image": "shopify://shop_images/tile-get-in-touch_jpg.jpg"
           }
         }
       },
@@ -437,10 +278,7 @@
     "intro",
     "how_we_work",
     "history",
-    "awards_intro",
-    "awards_2026",
-    "awards_2025",
-    "awards_2024",
+    "photo_pair",
     "photos",
     "link_tiles"
   ]

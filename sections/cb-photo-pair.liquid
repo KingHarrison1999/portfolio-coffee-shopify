@@ -1,0 +1,250 @@
+{% comment %}
+  Dripster photo pair: a heading and a short line of copy laid out like the Heading with text section,
+  then photos side by side (stacked on mobile). Each photo is a block. Styles live in
+  assets/cb-heading-with-text.css and assets/cb-photo-pair.css. No JavaScript.
+{% endcomment %}
+
+{{ 'cb-heading-with-text.css' | asset_url | stylesheet_tag }}
+{{ 'cb-photo-pair.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="cb-photo-pair page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="cb-heading-text cb-photo-pair__intro">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cb-heading-text__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="cb-heading-text__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul
+        class="cb-photo-pair__list list-unstyled"
+        role="list"
+        style="--cb-photo-ratio: {{ section.settings.image_ratio }};"
+      >
+        {%- for block in section.blocks -%}
+          <li class="cb-photo-pair__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- liquid
+                assign image = block.settings.image
+                assign trim_left = block.settings.trim_left | default: 0
+                assign trim_top = block.settings.trim_top | default: 0
+                assign trim_right = block.settings.trim_right | default: 0
+                assign trim_bottom = block.settings.trim_bottom | default: 0
+                assign crop_width = image.width | minus: trim_left | minus: trim_right
+                assign crop_height = image.height | minus: trim_top | minus: trim_bottom
+                assign trimmed = false
+                if trim_left > 0 or trim_top > 0 or trim_right > 0 or trim_bottom > 0
+                  if crop_width > 0 and crop_height > 0
+                    assign trimmed = true
+                  endif
+                endif
+                unless trimmed
+                  assign crop_width = image.width
+                  assign crop_height = image.height
+                endunless
+              -%}
+              {%- comment -%}
+                Built by hand rather than with image_tag so every srcset size keeps the trim
+                (Shopify's region crop), and width and height match the trimmed photo.
+              {%- endcomment -%}
+              {%- capture srcset -%}
+                {%- for size in (1..6) -%}
+                  {%- case size -%}
+                    {%- when 1 -%}{%- assign w = 400 -%}
+                    {%- when 2 -%}{%- assign w = 600 -%}
+                    {%- when 3 -%}{%- assign w = 800 -%}
+                    {%- when 4 -%}{%- assign w = 1000 -%}
+                    {%- when 5 -%}{%- assign w = 1200 -%}
+                    {%- when 6 -%}{%- assign w = 1600 -%}
+                  {%- endcase -%}
+                  {%- if w <= crop_width -%}
+                    {%- if trimmed -%}
+                      {{- image | image_url: width: w, crop: 'region', crop_left: trim_left, crop_top: trim_top, crop_width: crop_width, crop_height: crop_height -}}
+                    {%- else -%}
+                      {{- image | image_url: width: w -}}
+                    {%- endif %} {{ w }}w,
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endcapture -%}
+              {%- liquid
+                if trimmed
+                  assign src = image | image_url: width: 1200, crop: 'region', crop_left: trim_left, crop_top: trim_top, crop_width: crop_width, crop_height: crop_height
+                else
+                  assign src = image | image_url: width: 1200
+                endif
+              -%}
+              <img
+                class="cb-photo-pair__image"
+                src="{{ src }}"
+                srcset="{{ srcset | strip | remove_last: ',' }}"
+                sizes="(min-width: 1200px) 550px, (min-width: 750px) 50vw, 100vw"
+                width="{{ crop_width }}"
+                height="{{ crop_height }}"
+                alt="{{ image.alt | escape }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'cb-photo-pair__image placeholder-svg' }}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cb_photo_pair.name",
+  "tag": "section",
+  "class": "section cb-photo-pair-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Beyond the roastery",
+      "label": "t:sections.cb_photo_pair.settings.heading.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "default": "<p>Add a short line about the photos.</p>",
+      "label": "t:sections.cb_photo_pair.settings.text.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "4 / 3",
+          "label": "t:sections.cb_photo_pair.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "3 / 2",
+          "label": "t:sections.cb_photo_pair.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:sections.cb_photo_pair.settings.image_ratio.options__3.label"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:sections.cb_photo_pair.settings.image_ratio.options__4.label"
+        }
+      ],
+      "default": "4 / 3",
+      "label": "t:sections.cb_photo_pair.settings.image_ratio.label",
+      "info": "t:sections.cb_photo_pair.settings.image_ratio.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "t:sections.cb_photo_pair.blocks.photo.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.cb_photo_pair.blocks.photo.settings.image.label",
+          "info": "t:sections.cb_photo_pair.blocks.photo.settings.image.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.cb_photo_pair.blocks.photo.settings.trim_heading.content",
+          "info": "t:sections.cb_photo_pair.blocks.photo.settings.trim_heading.info"
+        },
+        {
+          "type": "number",
+          "id": "trim_left",
+          "label": "t:sections.cb_photo_pair.blocks.photo.settings.trim_left.label",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "trim_top",
+          "label": "t:sections.cb_photo_pair.blocks.photo.settings.trim_top.label",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "trim_right",
+          "label": "t:sections.cb_photo_pair.blocks.photo.settings.trim_right.label",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "trim_bottom",
+          "label": "t:sections.cb_photo_pair.blocks.photo.settings.trim_bottom.label",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cb_photo_pair.presets.name",
+      "blocks": [
+        {
+          "type": "photo"
+        },
+        {
+          "type": "photo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

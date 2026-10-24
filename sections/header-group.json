@@ -29,7 +29,10 @@
           }
         }
       },
-      "block_order": ["announcement-delivery", "announcement-roasting"],
+      "block_order": [
+        "announcement-delivery",
+        "announcement-roasting"
+      ],
       "settings": {
         "auto_rotate": true,
         "change_slides_speed": 5,
@@ -61,5 +64,8 @@
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

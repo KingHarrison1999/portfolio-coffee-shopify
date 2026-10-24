@@ -4353,6 +4353,63 @@
         "name": "Heading with text"
       }
     },
+    "cb_photo_pair": {
+      "name": "Photo pair",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "image_ratio": {
+          "label": "Photo shape",
+          "info": "Photos are cropped to this shape so they line up side by side.",
+          "options__1": {
+            "label": "Landscape (4:3)"
+          },
+          "options__2": {
+            "label": "Wide (3:2)"
+          },
+          "options__3": {
+            "label": "Square"
+          },
+          "options__4": {
+            "label": "Portrait (4:5)"
+          }
+        }
+      },
+      "blocks": {
+        "photo": {
+          "name": "Photo",
+          "settings": {
+            "image": {
+              "label": "Image",
+              "info": "Add alt text to the image in Content > Files."
+            },
+            "trim_heading": {
+              "content": "Trim edges",
+              "info": "Pixels to cut off each edge of the original image, for example white bars around a photo. Leave at 0 to show the whole image."
+            },
+            "trim_left": {
+              "label": "Trim left (px)"
+            },
+            "trim_top": {
+              "label": "Trim top (px)"
+            },
+            "trim_right": {
+              "label": "Trim right (px)"
+            },
+            "trim_bottom": {
+              "label": "Trim bottom (px)"
+            }
+          }
+        }
+      },
+      "presets": {
+        "name": "Photo pair"
+      }
+    },
     "cb_awards_grid": {
       "name": "Awards grid",
       "settings": {
