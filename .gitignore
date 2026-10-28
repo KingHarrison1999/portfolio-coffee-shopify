@@ -24,3 +24,6 @@ __pycache__/
 
 # graphify knowledge graph output
 graphify-out/
+
+# Portfolio screenshots of the live store
+portfolio-screenshots/
