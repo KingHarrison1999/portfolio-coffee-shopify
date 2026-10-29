@@ -252,6 +252,8 @@
   else
     assign copyright_text = 'sections.cb_footer.copyright' | t
   endif
+  assign credit_link = '<a href="https://progress-dev.com" target="_blank" rel="noopener">Harrison King</a>'
+  assign copyright_text = copyright_text | replace: 'Harrison King', credit_link
 -%}
 <footer class="hk-footer">
   <div class="copyright">

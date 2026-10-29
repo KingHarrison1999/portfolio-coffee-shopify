@@ -26,8 +26,8 @@
 
 .hk-footer {
   background-color: #000;
-  color: #fff;
-  border-top: 1px solid #2a2a2a;
+  color: #9ca3af;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   margin: 0;
   font-family:
     'Source Sans 3',
@@ -43,16 +43,34 @@
 }
 
 .hk-footer .copyright {
-  max-width: 1200px;
+  max-width: max(1200px, 92vw);
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 17.6px 16px;
   box-sizing: border-box;
 }
 
 .hk-footer .copyright p {
-  color: #ffffff;
+  color: #9ca3af;
+  font-size: 13.6px;
   font-weight: 400;
   letter-spacing: 0.01em;
   text-align: center;
   margin: 0;
+}
+
+.hk-footer .copyright a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hk-footer .copyright a:hover {
+  text-decoration: underline;
+}
+
+.hk-footer .copyright a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
