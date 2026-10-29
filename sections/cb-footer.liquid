@@ -252,15 +252,18 @@
   else
     assign copyright_text = 'sections.cb_footer.copyright' | t
   endif
-  assign credit_link = '<a href="https://progress-dev.com" target="_blank" rel="noopener">Harrison King</a>'
-  assign copyright_text = copyright_text | replace: 'Harrison King', credit_link
+  assign credit = '<span class="hk-footer-credit">Harrison King</span>'
+  assign copyright_text = copyright_text | replace: 'Harrison King', credit
 -%}
 <footer class="hk-footer">
-  <div class="copyright">
-    <p>
-      <span class="hk-footer-year">{{ current_year }}</span> © {{ copyright_text }}
-    </p>
-  </div>
+  <a class="hk-footer-link" href="https://progress-dev.com" target="_blank" rel="noopener">
+    <div class="copyright">
+      <p>
+        <span class="hk-footer-year">{{ current_year }}</span> © {{ copyright_text }}
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </p>
+    </div>
+  </a>
 </footer>
 
 {% schema %}

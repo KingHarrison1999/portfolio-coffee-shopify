@@ -58,7 +58,9 @@
   margin: 0;
 }
 
-.hk-footer .copyright a {
+/* The whole bar is one link, so the full width and height is clickable. */
+.hk-footer .hk-footer-link {
+  display: block;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -66,11 +68,11 @@
   cursor: pointer;
 }
 
-.hk-footer .copyright a:hover {
+.hk-footer .hk-footer-link:hover .hk-footer-credit {
   text-decoration: underline;
 }
 
-.hk-footer .copyright a:focus-visible {
+.hk-footer .hk-footer-link:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
