@@ -27,3 +27,7 @@ graphify-out/
 
 # Portfolio screenshots of the live store
 portfolio-screenshots/
+
+# Local working files, not part of the theme
+admin-copy.md
+case-study-images/
